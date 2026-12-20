@@ -1,0 +1,98 @@
+
+<section class="properties">
+  <div class="properties__search">
+    <app-search-terrain-form (search)="onSearch($event)" />
+  </div>
+
+  <app-section-divider />
+
+  <div class="properties__head">
+    <h1>Nos biens disponibles</h1>
+    <p>Découvrez notre sélection de terrains à vendre partout en Guinée.</p>
+  </div>
+
+  <!-- CHARGEMENT : CARTES SQUELETTES -->
+  @if (loading()) {
+    <div class="properties__grid">
+      @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+        <div class="skeleton-card">
+          <div class="skeleton-card__image shimmer"></div>
+
+          <div class="skeleton-card__content">
+            <div class="skeleton-line skeleton-line--title shimmer"></div>
+            <div class="skeleton-line skeleton-line--text shimmer"></div>
+            <div class="skeleton-line skeleton-line--price shimmer"></div>
+
+            <div class="skeleton-card__footer">
+              <div class="skeleton-line skeleton-line--small shimmer"></div>
+              <div class="skeleton-button shimmer"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  }
+
+  <!-- ERREUR -->
+  @else if (error()) {
+    <div class="properties__state properties__state--error">
+      <div class="properties__error-icon">!</div>
+
+      <h3>Impossible de charger les biens</h3>
+      <p>{{ error() }}</p>
+
+      <button
+        type="button"
+        class="properties__retry"
+        (click)="rechargerBiens()"
+      >
+        <span>↻</span>
+        Réessayer
+      </button>
+    </div>
+  }
+
+  <!-- BIENS DISPONIBLES -->
+  @else {
+    @if (biens().length > 0) {
+      <div class="properties__grid">
+        @for (b of biens(); track b.id) {
+          <app-property-card [bien]="b" />
+        }
+      </div>
+    } @else {
+      <div class="properties__empty">
+        <svg
+          class="properties__empty-icon"
+          width="64"
+          height="64"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+
+        <h3 class="properties__empty-title">Aucun résultat</h3>
+
+        <p class="properties__empty-text">
+          Aucun bien ne correspond à votre recherche.
+          Essayez de modifier vos critères.
+        </p>
+
+        <button
+          type="button"
+          class="properties__retry"
+          (click)="reinitialiserRecherche()"
+        >
+          ↻ Afficher tous les biens
+        </button>
+      </div>
+    }
+  }
+</section>

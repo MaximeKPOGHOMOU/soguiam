@@ -1,0 +1,44 @@
+@use 'variables' as *;
+
+.admin-topbar {
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+  padding: 0 $space-5;
+
+  &__inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__email {
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: $color-accent;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+}

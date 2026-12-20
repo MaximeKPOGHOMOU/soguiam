@@ -1,0 +1,379 @@
+@use 'variables' as *;
+
+$blue: #1e40af;
+$blue-light: #3b82f6;
+
+.clients {
+  padding: $space-6;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow-x: hidden;
+
+  @media (max-width: $bp-md) { padding: $space-4; }
+  @media (max-width: $bp-sm) { padding: $space-3; }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: $space-3;
+    flex-wrap: wrap;
+    margin-bottom: $space-5;
+
+    @media (max-width: $bp-md) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    h1 { font-size: 26px; font-weight: 800; color: $blue; margin: 0 0 4px; }
+    p  { font-size: 14px; color: $color-text-muted; margin: 0; }
+  }
+
+  &__head-right {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+    flex-wrap: wrap;
+
+    @media (max-width: $bp-sm) { flex-direction: column; align-items: stretch; }
+  }
+
+  // ============================================================
+  // RECHERCHE — bordure arrondie (pilule)
+  // ============================================================
+  &__search-box {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid $color-border;
+    border-radius: 999px;              // ✅ arrondi pilule
+    background: $color-white;
+    overflow: hidden;
+    min-width: 280px;
+    height: 44px;                      // ✅ aligné sur .vt__search / .btn-primary
+    transition: border-color .2s, box-shadow .2s;
+
+    &:focus-within {
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba($blue, .15);
+    }
+
+    @media (max-width: $bp-sm) {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  &__search-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px 0 16px;
+    background: $blue;
+    color: #fff;
+    flex-shrink: 0;
+    border-radius: 999px 0 0 999px;    // ✅ arrondi à gauche
+
+    svg {
+      display: block;
+      width: 18px;                     // ✅ aligné sur .vt__search-icon
+      height: 18px;
+    }
+  }
+
+  &__search-box:focus-within &__search-icon {
+    background: $blue;
+  }
+
+  &__search {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: none;
+    outline: none;
+    font-size: 14px;                   // ✅ aligné sur .vt__search
+    background: transparent;
+    color: $color-text;
+    border-radius: 0 999px 999px 0;    // ✅ arrondi à droite
+
+    &::placeholder { color: #94a3b8; }
+    &::-webkit-search-cancel-button { cursor: pointer; }
+  }
+
+  // ============================================================
+  // BOUTON PRINCIPAL
+  // ============================================================
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 22px;                   // ✅ aligné sur .vt__btn
+    height: 44px;                      // ✅ aligné sur .vt__btn
+    border-radius: 999px;              // ✅ arrondi pilule
+    font-size: 14px;                   // ✅ aligné sur .vt__btn
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform .15s, box-shadow .2s;
+    white-space: nowrap;
+
+    &--primary {
+      background: $blue;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba($blue, .25);
+
+      &:hover {
+        box-shadow: 0 6px 18px rgba($blue, .35);
+        transform: translateY(-1px);
+      }
+
+      &:active { transform: translateY(0); }
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: $bp-sm) {
+      height: 42px;
+      font-size: 13px;
+      padding: 0 16px;
+    }
+  }
+
+  // ============================================================
+  // ERREUR / VIDE
+  // ============================================================
+  &__error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 12px 16px;
+    border-radius: $radius-md;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: $space-4;
+  }
+
+  &__empty {
+    text-align: center;
+    color: $color-text-muted;
+    padding: $space-6;
+    background: $color-white;
+    border-radius: $radius-lg;
+  }
+
+  // ============================================================
+  // TABLE — espacement uniforme (en-tête + lignes)
+  // ============================================================
+  &__table-wrap {
+    background: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 18px rgba($blue, .08);
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    // ✅ MÊME padding pour th et td (en-tête et lignes)
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid $color-border;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #fff;
+      background: $blue;
+      border-bottom: none;
+
+      &:first-child { border-top-left-radius: $radius-lg; }
+      &:last-child  { border-top-right-radius: $radius-lg; }
+    }
+
+    tbody tr {
+      transition: background .15s;
+      &:hover { background: rgba($blue, .04); }
+    }
+  }
+
+  // ============================================================
+  // NUMÉROTATION
+  // ============================================================
+  &__th-num {
+    width: 48px;
+    text-align: center !important;
+  }
+
+  &__num {
+    text-align: center !important;
+    font-size: 13px;
+    font-weight: 700;
+    color: $blue;
+    font-variant-numeric: tabular-nums;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  // ============================================================
+  // CELLULE CLIENT
+  // ============================================================
+  &__client-cell {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba($blue, .12);
+    color: $blue;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  // ============================================================
+  // ACTIONS
+  // ============================================================
+  &__th-actions {
+    width: 100px;
+    text-align: right !important;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  &__icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform .2s ease;
+    will-change: transform;
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    &:disabled { opacity: .4; cursor: not-allowed; }
+
+    &--edit {
+      color: $blue;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px) scale(1.15);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    &--delete {
+      color: #dc2626;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px) scale(1.15);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: $bp-sm) {
+      width: 30px;
+      height: 30px;
+
+      svg { width: 14px; height: 14px; }
+    }
+  }
+
+  // ============================================================
+  // SPINNER
+  // ============================================================
+  &__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(#dc2626, .3);
+    border-top-color: #dc2626;
+    border-radius: 50%;
+    animation: clients-spin .7s linear infinite;
+  }
+}
+
+@keyframes clients-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// ✅ SKELETON — effet fantôme
+// ============================================================
+.skeleton {
+  display: inline-block;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 0%,
+    #f3f4f6 50%,
+    #e5e7eb 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  vertical-align: middle;
+
+  &--num    { width: 24px; height: 14px; }
+  &--avatar { width: 34px; height: 34px; border-radius: 50%; }
+  &--name   { width: 140px; height: 14px; }
+  &--md     { width: 120px; height: 14px; }
+  &--sm     { width: 80px;  height: 14px; }
+  &--date   { width: 90px;  height: 14px; }
+  &--btn    { width: 36px;  height: 36px; border-radius: 8px; }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ✅ Table en mode skeleton
+.clients__table--skeleton {
+  tbody tr {
+    pointer-events: none;
+    &:hover { background: transparent; }
+  }
+
+  td {
+    border-bottom: 1px solid #f1f5f9;
+  }
+}

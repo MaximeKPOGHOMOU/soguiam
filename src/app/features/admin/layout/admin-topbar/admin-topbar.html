@@ -1,0 +1,11 @@
+<header class="admin-topbar">
+  <div class="admin-topbar__inner">
+    <span class="admin-topbar__title">Administration</span>
+    <div class="admin-topbar__user">
+      <span class="admin-topbar__email">{{ auth.user()?.email }}</span>
+      <span class="admin-topbar__avatar">
+        {{ (auth.user()?.email ?? 'A').charAt(0).toUpperCase() }}
+      </span>
+    </div>
+  </div>
+</header>

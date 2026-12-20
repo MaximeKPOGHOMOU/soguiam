@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+.whatsapp-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $color-whatsapp;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+  z-index: 1000;
+  transition: transform .2s, box-shadow .2s;
+
+  // ⬇️ Cercle animé (pulse) autour du FAB
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid $color-whatsapp;
+    animation: whatsapp-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  // Le 2e cercle démarre avec un décalage pour un effet continu
+  &::after {
+    animation-delay: 1.2s;
+  }
+
+  svg {
+    width: 25px;
+    height: 25px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(37, 211, 102, .55);
+  }
+
+  &:active { transform: scale(1.02); }
+}
+
+// ⬇️ Animation : le cercle grandit et s'estompe
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: .7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

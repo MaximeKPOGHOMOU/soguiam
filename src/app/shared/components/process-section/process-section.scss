@@ -1,0 +1,203 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.process {
+ padding: 0 0 $space-5;                 // ✅ 40px haut + 40px bas (symétrique)
+  background: transparent;
+
+  // ===== En-tête =====
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-6;        // ✅ 48px (au lieu de 56px)
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0066B3;
+      position: relative;
+      padding-bottom: $space-2;         // ✅ 16px (au lieu de 24px)
+      display: table;
+      margin: $space-4 auto $space-2;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: $color-text-muted;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+  }
+
+  // ===== Timeline horizontale =====
+  &__timeline {
+    @include container;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: $space-4;
+    position: relative;
+
+    @media (max-width: $bp-lg) {
+      flex-direction: column;
+      gap: $space-5;
+    }
+  }
+}
+
+// ===== Étape =====
+.process-step {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  @media (max-width: $bp-lg) {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: $space-4;
+  }
+
+  // ===== Badge (numéro + icône) =====
+  &__badge {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: $color-white;
+    border: 2px solid $color-border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $space-4;
+    transition: border-color .25s, background .25s, transform .25s;
+    flex-shrink: 0;
+
+    @media (max-width: $bp-lg) {
+      margin-bottom: 0;
+      width: 60px;
+      height: 60px;
+    }
+  }
+
+  &__number {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: $color-accent;
+    color: $color-white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    padding: 3px 8px;
+    border-radius: $radius-pill;
+    border: 2px solid $color-white;
+  }
+
+  &__icon {
+    color: $color-accent;
+
+    svg {
+      width: 32px;
+      height: 32px;
+
+      @media (max-width: $bp-lg) {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  // ===== Contenu =====
+  &__content {
+    flex: 1;
+  }
+
+  &__meta {
+    margin-bottom: $space-2;
+  }
+
+  &__duration {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-text-muted;
+    background: rgba(0, 102, 179, .08);
+    padding: 3px 10px;
+    border-radius: $radius-pill;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0066B3;
+    margin: $space-2 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  // ===== Connecteur (flèche entre étapes) =====
+  &__connector {
+    position: absolute;
+    top: 40px;
+    right: -32px;
+    color: $color-border;
+    z-index: 1;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: $bp-lg) {
+      display: none;
+    }
+  }
+
+  // ===== Survol =====
+  &:hover {
+    .process-step__badge {
+      border-color: $color-accent;
+      background: rgba($color-accent, .06);
+      transform: scale(1.05);
+    }
+  }
+
+  // ===== Dernière étape : pas de connecteur =====
+  &--last .process-step__connector {
+    display: none;
+  }
+}

@@ -1,0 +1,230 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  background: $color-white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid $color-border;
+  transition: box-shadow .2s ease, background .2s ease, border-color .2s ease;
+
+  &:hover, &:focus-within { box-shadow: $shadow-card; }
+
+  /* Header bleu quand le menu mobile est ouvert */
+  &--menu-open {
+    @media (max-width: $bp-lg) {
+      background: #033B72;
+      border-bottom-color: transparent;
+      &:hover, &:focus-within { box-shadow: none; }
+    }
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    gap: $space-5;
+    height: 88px;
+  }
+
+  /* ===== LOGO ===== */
+  &__logo {
+    display: flex; align-items: center; flex-shrink: 0; text-decoration: none;
+    transition: opacity .25s ease, visibility .25s ease;
+    &--hidden {
+      @media (max-width: $bp-lg) { opacity: 0; visibility: hidden; pointer-events: none; position: absolute; }
+    }
+    &-img { height: 56px; width: auto; display: block; @media (max-width: $bp-sm) { height: 44px; } }
+  }
+
+  /* ===== PHONE ===== */
+  &__phone {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $color-white;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;
+    justify-content: center;
+
+    &--visible {
+      @media (max-width: $bp-lg) { display: flex; }
+    }
+  }
+
+  /* ===== NAVIGATION PC (6 ONGLETS) ===== */
+  &__desktop-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+
+    ul {
+      display: flex;
+      gap: $space-2;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      position: relative;
+      display: inline-block;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: $color-text;
+      border-radius: $radius-sm;
+      transition: color .2s, background .2s;
+      text-decoration: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 4px;
+        height: 2px;
+        background: $color-accent;
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform .25s ease;
+      }
+
+      &:hover {
+        color: $color-accent;
+        &::after { transform: scaleX(1); }
+      }
+
+      &.active {
+        color: $color-accent;
+        font-weight: 600;
+        background: transparent;
+        &::after { transform: scaleX(1); }
+      }
+    }
+
+    /* 👇 On cache la nav PC sur mobile 👇 */
+    @media (max-width: $bp-lg) {
+      display: none;
+    }
+  }
+
+  /* ===== MÉGA-MENU MOBILE ===== */
+  &__mobile-nav {
+    display: none; /* 👈 Caché par défaut sur PC */
+  }
+
+  /* ===== CTA DESKTOP ===== */
+  &__cta {
+    display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px;
+    font-size: 14px; font-weight: 600; color: $color-accent;
+    background: transparent; border: 1.5px solid $color-accent; border-radius: $radius-pill;
+    cursor: pointer; text-decoration: none; transition: all .2s ease;
+    &:hover { background: $color-accent; color: $color-white; transform: translateY(-1px); }
+
+    /* 👇 On cache le CTA desktop sur mobile 👇 */
+    @media (max-width: $bp-lg) {
+      display: none;
+    }
+  }
+
+  /* ===== BURGER / CROIX ===== */
+  .burger {
+    display: none; /* Caché sur PC */
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 200;
+    margin-left: auto;
+    border-radius: 50%;
+    color: $color-primary;
+    transition: all 0.3s ease;
+
+    /* La croix blanche sur fond bleu */
+    .header--menu-open & {
+      background: rgba(255, 255, 255, 0.15);
+      svg { stroke: $color-white; }
+    }
+
+    @media (max-width: $bp-lg) {
+      display: flex;
+    }
+  }
+
+  /* ============================================================
+     RESPONSIVE — MOBILE & TABLETTE (< $bp-lg)
+     ============================================================ */
+  @media (max-width: $bp-lg) {
+    &__inner { height: 72px; gap: $space-3; justify-content: space-between; }
+
+    /* 👇 On affiche le méga-menu sur mobile 👇 */
+    &__mobile-nav {
+      display: flex;
+      position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+      background: #033B72;
+      padding: $space-4;
+      transform: translateY(-100%); opacity: 0;
+      transition: transform .35s ease, opacity .3s ease;
+      z-index: 150; overflow-y: auto;
+      flex-direction: column; gap: $space-5;
+
+      &.is-open { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Structure des sections */
+    .nav-section {
+      &__title {
+        font-size: 11px; font-weight: 700; letter-spacing: 2px;
+        text-transform: uppercase; color: rgba(255,255,255,0.5);
+        margin: 0 0 $space-3 0; text-align: center;
+      }
+
+      &__list {
+        list-style: none; margin: 0; padding: 0; display: grid; gap: $space-2;
+
+        &--2cols { grid-template-columns: repeat(2, 1fr); }
+        &--3cols { grid-template-columns: repeat(3, 1fr); }
+
+        li { width: 100%; }
+
+        a {
+          display: flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 12px 14px;
+          font-size: 13px; font-weight: 500; color: $color-white;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: $radius-sm;
+          text-decoration: none;
+          text-align: center;
+          transition: background .2s, border-color .2s;
+
+          svg { flex-shrink: 0; opacity: 0.8; }
+
+          &:hover, &.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+          }
+        }
+      }
+    }
+
+    /* Bouton en bas du menu mobile */
+    &__nav-cta {
+      display: flex; align-items: center; justify-content: center;
+      margin-top: auto; padding: 14px 20px; width: 100%;
+      font-size: 15px; font-weight: 700; color: #033B72;
+      background: $color-white; border: none; border-radius: $radius-pill;
+      text-decoration: none; transition: transform .2s;
+      &:hover, &:active { transform: scale(0.98); }
+    }
+  }
+}

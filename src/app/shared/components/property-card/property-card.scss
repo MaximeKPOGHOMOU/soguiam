@@ -1,0 +1,167 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.property-card {
+  @include card;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-float;
+
+    .property-card__arrow {
+      background: $color-accent;
+      color: $color-white;
+      border-color: $color-accent;
+    }
+  }
+
+  &__image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    &:hover img { transform: scale(1.05); }
+  }
+
+  /* Badge de statut (À vendre, etc.) */
+  &__badge {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    background: $color-accent;
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: $radius-sm;
+    z-index: 2;
+  }
+
+  /* Badge nombre de photos */
+  &__photos {
+    position: absolute;
+    bottom: $space-3;
+    left: $space-3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: $radius-sm;
+    pointer-events: none;
+    z-index: 2;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      color: $color-white;
+    }
+  }
+
+  &__fav {
+    position: absolute;
+    top: $space-3;
+    right: $space-3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    border: none;
+    color: $color-text-muted;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .2s, background .2s;
+    z-index: 2;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+    }
+
+    &.is-active {
+      color: $color-accent;
+      background: $color-white;
+
+      svg { fill: $color-accent; }
+    }
+  }
+
+  &__body {
+    padding: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0066B3; /* ← Bleu SOGUIAM */
+    }
+  }
+
+  &__city,
+  &__surface {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: $color-text-muted;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: $color-accent;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: $space-3;
+    gap: $space-2;
+  }
+
+  &__price {
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-accent;
+  }
+
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid $color-border;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    transition: background .3s, color .3s, border-color .3s;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

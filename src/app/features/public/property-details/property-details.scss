@@ -1,0 +1,893 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ============================================================
+// PAGE DÉTAIL
+// ============================================================
+.detail {
+  padding: $space-8 0;
+  position: relative;
+  isolation: isolate;
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: $space-6;
+    align-items: start;
+
+    // ⬇️ CRUCIAL : sans min-width: 0, une grille CSS laisse la colonne
+    // s'élargir au lieu de déclencher le scroll horizontal des miniatures
+    > * {
+      min-width: 0;
+    }
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ===== Colonne gauche : médias + carte =====
+  &__media {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #f1f5f9;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    isolation: isolate;
+
+    img, video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: mediaIn .25s ease-out;
+    }
+  }
+
+  // ===== Onglets Images / Vidéos =====
+  &__tabs {
+    display: flex;
+    gap: $space-4;
+    border-bottom: 1px solid $color-border;
+    margin-top: $space-4;
+  }
+
+  &__tab {
+    position: relative;
+    padding: 12px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text-muted;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color .2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: $color-accent;
+      border-radius: 3px 3px 0 0;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .25s ease;
+    }
+
+    &:hover { color: $color-accent; }
+
+    &.is-active {
+      color: $color-accent;
+      &::after { transform: scaleX(1); }
+    }
+  }
+
+  &__panel {
+    margin-top: $space-3;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  // ===== Miniatures — UNE SEULE LIGNE + SCROLL HORIZONTAL =====
+  &__thumbs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: $space-3;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #e2e8f0;
+
+    &::-webkit-scrollbar {
+      height: 8px;
+      display: block;
+    }
+    &::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+
+      &:hover { background: #64748b; }
+    }
+  }
+
+  &__thumb {
+    position: relative;
+    flex: 0 0 120px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    height: 90px;
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    background: #f1f5f9;
+    border-radius: $radius-md;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 transparent;
+    transition: box-shadow .2s, transform .2s;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &:hover { transform: translateY(-2px); }
+
+    &.is-active {
+      box-shadow: inset 0 -3px 0 $color-accent;
+    }
+
+    .detail__play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .3);
+      color: #fff;
+      pointer-events: none;
+      svg { width: 24px; height: 24px; }
+    }
+  }
+
+  // ===== États vides =====
+  &__empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+
+  &__empty-tab {
+    font-size: 13px;
+    color: $color-text-muted;
+    padding: $space-4 0;
+    margin: 0;
+  }
+
+  // ============================================================
+  // COLONNE DROITE : infos + formulaire
+  // ============================================================
+  &__sidebar {
+    background: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-6;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+    margin-bottom: $space-2;
+    align-self: flex-start;
+  }
+
+  &__head {
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0066B3;
+      margin: 0 0 $space-2;
+      line-height: 1.3;
+    }
+  }
+
+  &__location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: $color-text-muted;
+    margin: 0 0 $space-3;
+  }
+
+  &__price {
+    font-size: 24px;
+    font-weight: 800;
+    color: $color-accent;
+    margin: 0;
+  }
+
+  &__specs {
+    list-style: none;
+    padding: $space-4 0;
+    margin: 0;
+    border-top: 1px solid $color-border;
+    border-bottom: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    strong { color: $color-text-muted; font-weight: 500; }
+    span { color: $color-text; font-weight: 600; }
+  }
+
+  // ===== Formulaire =====
+  &__form-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0066B3;
+    margin: $space-3 0 0;
+  }
+
+  &__form-intro {
+    font-size: 13px;
+    color: $color-text-muted;
+    margin: 0 0 $space-2;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-text;
+
+      span { color: $color-accent; }
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: $color-text;
+      background: #f8fafc;
+      border: none;
+      border-radius: $radius-md;
+      transition: background .2s, box-shadow .2s;
+      outline: none;
+
+      &::placeholder { color: #94a3b8; }
+
+      &:focus {
+        background: $color-white;
+        box-shadow: 0 0 0 3px rgba($color-accent, .18);
+      }
+
+      &.is-invalid {
+        background: #fef2f2;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+  }
+
+  &__error {
+    font-size: 12px;
+    color: #dc2626;
+  }
+
+  &__form button[type="submit"] {
+    margin-top: $space-2;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-accent;
+    background: transparent;
+    border: none;
+    border-radius: $radius-pill;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2px $color-accent, 0 4px 12px rgba(0, 0, 0, .06);
+    transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+
+    &:hover:not(:disabled) {
+      background: $color-accent;
+      color: $color-white;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+    }
+
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__success {
+    font-size: 13px;
+    color: #16a34a;
+    background: rgba(22, 163, 74, .08);
+    padding: 8px 12px;
+    border-radius: $radius-md;
+    margin: 0;
+  }
+}
+
+// ============================================================
+// ANIMATION MÉDIA (anti-flash)
+// ============================================================
+@keyframes mediaIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+// ============================================================
+// PRELOADER (page détail)
+// ============================================================
+
+.detail__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 60vh;
+  width: 100%;
+  gap: $space-4;
+}
+
+.detail__loading-text {
+  font-size: 15px;
+  color: $color-text-muted;
+  margin: 0;
+  font-weight: 500;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #0066B3;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// BADGES
+// ============================================================
+
+.detail__status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: $radius-pill;
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: $space-2;
+
+  &--a_vendre { background: #dcfce7; color: #16a34a; }
+  &--a_louer  { background: #e0e7ff; color: #3730a3; }
+  &--vendu    { background: #fee2e2; color: #dc2626; }
+  &--loue     { background: #d1fae5; color: #065f46; }
+}
+
+// ============================================================
+// CARACTÉRISTIQUES
+// ============================================================
+
+.detail__features {
+  border-top: 1px solid $color-border;
+  padding-top: $space-4;
+}
+
+.detail__features-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0066B3;
+  margin: 0 0 $space-3;
+}
+
+.detail__features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: 14px;
+  }
+
+  .feature-icon { font-size: 18px; }
+  .feature-label { color: $color-text-muted; flex: 1; }
+  .feature-value { font-weight: 600; color: $color-text; }
+}
+
+// ============================================================
+// ÉQUIPEMENTS (tags)
+// ============================================================
+
+.detail__equipments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-4;
+}
+
+.equipment-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: $radius-pill;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// ============================================================
+// DESCRIPTION
+// ============================================================
+
+.detail__description {
+  border-top: 1px solid $color-border;
+  padding-top: $space-4;
+}
+
+.detail__description-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0066B3;
+  margin: 0 0 $space-2;
+}
+
+.detail__description p {
+  font-size: 14px;
+  color: $color-text;
+  line-height: 1.6;
+  margin: 0;
+}
+
+// ============================================================
+// LOCALISATION (CARTE) — FIX FANTÔME LEAFLET
+// ============================================================
+
+.detail__map-section {
+  border-top: 1px solid $color-border;
+  padding-top: $space-4;
+  margin-top: $space-3;
+  min-width: 0;
+}
+
+.detail__map-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0066B3;
+  margin: 0 0 $space-2;
+}
+
+.detail__map-address {
+  font-size: 14px;
+  color: $color-text-muted;
+  margin: 0 0 $space-3;
+}
+
+.detail__map {
+  width: 100%;
+  height: 300px;
+  min-height: 300px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid $color-border;
+  z-index: 0;
+  isolation: isolate;
+  position: relative;
+  background: #eef2f7;
+
+  :global(.leaflet-tile) {
+    will-change: auto !important;
+    backface-visibility: hidden;
+  }
+
+  :global(.leaflet-pane) {
+    z-index: 1;
+  }
+
+  :global(.leaflet-container) {
+    background: #eef2f7;
+    font-family: inherit;
+  }
+}
+
+.detail__map-coords {
+  font-size: 12px;
+  color: $color-text-muted;
+  margin: $space-2 0 0;
+  text-align: right;
+}
+
+// ============================================================
+// SKELETON LOADER — EFFET FANTÔME (shimmer)
+// ============================================================
+
+.detail--skeleton {
+  pointer-events: none;
+  user-select: none;
+}
+
+.sk {
+  position: relative;
+  background: #e2e8f0;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, .55) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: sk-shimmer 1.3s ease-in-out infinite;
+  }
+
+  &--stage {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-lg;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+  }
+
+  &--tab {
+    width: 110px;
+    height: 18px;
+    border-radius: 6px;
+  }
+
+  &--thumb {
+    flex: 0 0 120px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    height: 90px;
+    border-radius: $radius-md;
+  }
+
+  &--title-sm {
+    height: 16px;
+    width: 140px;
+    border-radius: 6px;
+    margin-bottom: $space-3;
+  }
+
+  &--title {
+    height: 28px;
+    width: 70%;
+    border-radius: 8px;
+    margin: $space-2 0 $space-3;
+  }
+
+  &--price {
+    height: 26px;
+    width: 45%;
+    border-radius: 8px;
+    margin-bottom: $space-2;
+  }
+
+  &--pill {
+    height: 22px;
+    width: 90px;
+    border-radius: $radius-pill;
+  }
+
+  &--line {
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  &--feature {
+    height: 18px;
+    border-radius: 6px;
+  }
+
+  &--input {
+    height: 44px;
+    border-radius: $radius-md;
+  }
+
+  &--textarea {
+    height: 96px;
+    border-radius: $radius-md;
+  }
+
+  &--button {
+    height: 46px;
+    border-radius: $radius-pill;
+    width: 60%;
+    margin-top: $space-2;
+  }
+
+  &--map {
+    width: 100%;
+    height: 300px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    margin-bottom: $space-2;
+  }
+
+  &--w25 { width: 25%; }
+  &--w30 { width: 30%; }
+  &--w35 { width: 35%; }
+  &--w40 { width: 40%; }
+  &--w60 { width: 60%; }
+  &--w70 { width: 70%; }
+  &--w80 { width: 80%; }
+  &--w100 { width: 100%; }
+  &--right { margin-left: auto; }
+  &--mt { margin-top: $space-4; }
+}
+
+// ---- Layout du skeleton ----
+.sk-tabs {
+  display: flex;
+  gap: $space-4;
+  border-bottom: 1px solid $color-border;
+  margin-top: $space-4;
+  padding-bottom: 12px;
+}
+
+.sk-thumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: $space-3;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: $space-3;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #e2e8f0;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+    display: block;
+  }
+  &::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 4px;
+  }
+}
+
+.sk-map-section {
+  border-top: 1px solid $color-border;
+  padding-top: $space-4;
+  margin-top: $space-3;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.detail__sidebar--skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  min-width: 0;
+}
+
+.sk-specs {
+  list-style: none;
+  padding: $space-4 0;
+  margin: 0;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.sk-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+  margin-bottom: $space-3;
+}
+
+.sk-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-top: $space-2;
+}
+
+@keyframes sk-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+    background: transparent;
+  }
+}
+
+// ============================================================
+// TITRE DE PAGE (header) + FIL D'ARIANE CLIQUABLE
+// ============================================================
+
+.detail__header {
+  @include container;
+  margin-bottom: $space-6;
+}
+
+.detail__header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid $color-border;
+}
+
+.detail__breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: $color-text-muted;
+  margin-bottom: 4px;
+}
+
+.detail__crumb {
+  font-weight: 500;
+  font-size: 13px;
+  color: $color-text-muted;
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: color .15s ease, background .15s ease;
+
+  &--link {
+    cursor: pointer;
+
+    &:hover {
+      color: $color-accent;
+      background: rgba($color-accent, .08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  &--current {
+    color: $color-text;
+    font-weight: 600;
+    cursor: default;
+  }
+}
+
+.detail__crumb-sep {
+  color: #cbd5e1;
+  font-size: 12px;
+  user-select: none;
+}
+
+.detail__page-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0066B3;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.detail__page-subtitle {
+  font-size: 14px;
+  color: $color-text-muted;
+  margin: 0;
+  font-weight: 500;
+}
+
+// Skeleton du titre (pendant le chargement)
+.sk--title-page {
+  height: 32px;
+  width: 280px;
+  max-width: 100%;
+  border-radius: 8px;
+  margin: $space-2 0;
+}
+
+@media (max-width: $bp-md) {
+  .detail__page-title { font-size: 24px; }
+  .detail__header-inner { padding-bottom: $space-3; }
+}

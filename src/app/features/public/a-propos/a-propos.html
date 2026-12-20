@@ -1,0 +1,145 @@
+<!-- ===== HERO ===== -->
+<section class="about-hero">
+  <div class="about-hero__inner">
+    <span class="about-hero__eyebrow">À propos de SOGUIAM</span>
+    <h1>Construire aujourd'hui,<br><span class="accent">valoriser demain</span></h1>
+    <p>
+      Depuis 2018, SOGUIAM accompagne les Guinéens dans l'accès à la propriété foncière
+      avec transparence, proximité et exigence.
+    </p>
+  </div>
+</section>
+
+<app-section-divider />
+
+<!-- ===== MISSION ===== -->
+<section class="about-mission">
+  <div class="about-mission__inner">
+    <div class="about-mission__text">
+      <span class="about-mission__eyebrow">Notre mission</span>
+      <h2>Rendre le foncier simple et sécurisé</h2>
+      <p>
+        Nous croyons qu'acheter un terrain ne devrait jamais être un parcours du combattant.
+        Notre rôle : vous offrir des biens titrés, viabilisés et documentés, avec un
+        accompagnement humain de la recherche jusqu'à la signature.
+      </p>
+      <p>
+        Chaque projet est unique. Nous prenons le temps d'écouter, de conseiller et de
+        sécuriser chaque étape pour que votre investissement soit serein.
+      </p>
+    </div>
+    <div class="about-mission__stats">
+      @for (stat of stats; track stat.label) {
+        <div class="about-stat">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-section-divider />
+
+<!-- ===== HISTOIRE ===== -->
+<section class="about-timeline">
+  <div class="about-timeline__head">
+    <span class="about-timeline__eyebrow">Notre parcours</span>
+    <h2>Une histoire de confiance</h2>
+  </div>
+  <div class="about-timeline__list">
+    @for (m of milestones; track m.year; let i = $index) {
+      <article class="milestone" [class.milestone--right]="i % 2 === 1">
+        <div class="milestone__dot"></div>
+        <div class="milestone__card">
+          <span class="milestone__year">{{ m.year }}</span>
+          <h3>{{ m.title }}</h3>
+          <p>{{ m.description }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<app-section-divider />
+
+<!-- ===== VALEURS ===== -->
+<section class="about-values">
+  <div class="about-values__head">
+    <span class="about-values__eyebrow">Nos valeurs</span>
+    <h2>Ce qui nous guide</h2>
+  </div>
+  <div class="about-values__grid">
+    @for (v of values; track v.title) {
+      <article class="value-card">
+        <span class="value-card__icon" aria-hidden="true">
+          @switch (v.icon) {
+            @case ('shield') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            }
+            @case ('handshake') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2z"/>
+                <path d="M14 7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2"/>
+                <path d="M7 11l3 3-3 3"/>
+              </svg>
+            }
+            @case ('sparkles') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.7L19.6 10l-5.7 1.9L12 17.6l-1.9-5.7L4.4 10l5.7-1.9z"/>
+                <path d="M19 3v3M20.5 4.5h-3M5 17v3M6.5 18.5h-3"/>
+              </svg>
+            }
+            @case ('users') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            }
+          }
+        </span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+<app-section-divider />
+
+<!-- ===== ÉQUIPE ===== -->
+<section class="about-team">
+  <div class="about-team__head">
+    <span class="about-team__eyebrow">Notre équipe</span>
+    <h2>Des visages derrière chaque projet</h2>
+  </div>
+  <div class="about-team__grid">
+    @for (member of team; track member.name) {
+      <article class="team-card">
+        <div class="team-card__photo">
+          <img [src]="member.imageUrl" [alt]="member.name" loading="lazy" />
+        </div>
+        <div class="team-card__body">
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<app-section-divider />
+
+<!-- ===== CTA ===== -->
+<section class="about-cta">
+  <div class="about-cta__inner">
+    <h2>Un projet immobilier ?</h2>
+    <p>Parlons-en ensemble. Notre équipe vous répond sous 24h.</p>
+    <a routerLink="/contact" class="about-cta__btn">
+      Nous contacter <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

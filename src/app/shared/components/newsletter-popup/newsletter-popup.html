@@ -1,0 +1,143 @@
+@if (isVisible) {
+
+  @if (isCentered) {
+    <div class="newsletter-overlay" (click)="closePopup()"></div>
+  }
+
+  <div class="newsletter-popup" [class.newsletter-popup--centered]="isCentered">
+
+    <button class="newsletter-popup__close" (click)="closePopup()" aria-label="Fermer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="newsletter-popup__header">
+      <div class="newsletter-popup__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <h3>Créez votre alerte</h3>
+    </div>
+
+    <p class="newsletter-popup__text">
+      Dites-nous ce que vous cherchez exactement et recevez les biens correspondants en priorité.
+    </p>
+
+    <div class="newsletter-popup__form">
+
+      <!-- Nom -->
+      <div class="newsletter-popup__input-group">
+        <span class="newsletter-popup__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <input type="text" placeholder="Votre nom complet" [(ngModel)]="fullName" (ngModelChange)="errorMessage.set(null)" (keyup.enter)="onSubscribe()">
+      </div>
+
+      <!-- Email -->
+      <div class="newsletter-popup__input-group">
+        <span class="newsletter-popup__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </span>
+        <input type="email" placeholder="votre@email.com" [(ngModel)]="email" (ngModelChange)="errorMessage.set(null)" (keyup.enter)="onSubscribe()">
+      </div>
+
+      <!-- Grille 2x2 -->
+      <div class="newsletter-popup__grid">
+
+        <!-- Téléphone -->
+        <div class="newsletter-popup__input-group">
+          <span class="newsletter-popup__input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <input type="tel" placeholder="6XX XX XX XX" [(ngModel)]="phoneNumber" (ngModelChange)="errorMessage.set(null)" (keyup.enter)="onSubscribe()">
+        </div>
+
+        <!-- Zone -->
+        <div class="newsletter-popup__input-group">
+          <span class="newsletter-popup__input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <select [(ngModel)]="zone" (ngModelChange)="errorMessage.set(null)">
+            <option value="" disabled selected>Zone</option>
+            @for (z of zones; track z) {
+              <option [value]="z">{{ z }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Type de bien -->
+        <div class="newsletter-popup__input-group">
+          <span class="newsletter-popup__input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+              <path d="M9 22v-4h6v4"/>
+            </svg>
+          </span>
+          <select [(ngModel)]="propertyType" (ngModelChange)="errorMessage.set(null)">
+            <option value="" disabled selected>Type</option>
+            @for (type of propertyTypes; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Budget -->
+        <div class="newsletter-popup__input-group">
+          <span class="newsletter-popup__input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </span>
+          <select [(ngModel)]="budget" (ngModelChange)="errorMessage.set(null)">
+            <option value="" disabled selected>Budget</option>
+            @for (b of budgets; track b) {
+              <option [value]="b">{{ b }}</option>
+            }
+          </select>
+        </div>
+
+      </div> <!-- fin newsletter-popup__grid -->
+
+      <button
+        class="newsletter-popup__submit"
+        (click)="onSubscribe()"
+        [disabled]="isSending()">
+
+        @if (isSending()) {
+          <span class="newsletter-popup__spinner" aria-hidden="true"></span>
+          <span>Enregistrement...</span>
+        } @else if (isSuccess()) {
+          <span>✓ Alerte créée</span>
+        } @else {
+          <span>Créer mon alerte</span>
+        }
+      </button>
+
+      @if (errorMessage()) {
+        <p class="newsletter-popup__error" role="alert">{{ errorMessage() }}</p>
+      }
+
+    </div> <!-- fin newsletter-popup__form -->
+
+    <p class="newsletter-popup__footer">
+      Vos données sont confidentielles et ne seront utilisées qu'à des fins de communication.
+    </p>
+
+  </div> <!-- fin newsletter-popup -->
+}

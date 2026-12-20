@@ -1,0 +1,198 @@
+<section class="temoignages">
+  <div class="temoignages__head">
+    <div class="temoignages__title">
+      <h2>Ce que disent nos clients</h2>
+      <p>Découvrez les retours de nos clients et partenaires à travers la Guinée.</p>
+    </div>
+
+    <div class="temoignages__actions">
+      <button
+        type="button"
+        class="temoignages__add"
+        (click)="openForm()">
+        + Partager votre expérience
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <!-- ✅ Skeletons fantômes -->
+    <div class="temoignages__marquee">
+      <div class="temoignages__marquee-track temoignages__marquee-track--skeleton">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <article class="temoignages__card temoignages__card--skeleton">
+            <span class="skeleton skeleton--quote"></span>
+            <span class="skeleton skeleton--stars"></span>
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--line" style="width: 80%"></span>
+            <span class="skeleton skeleton--line" style="width: 60%"></span>
+
+            <div class="temoignages__author">
+              <span class="skeleton skeleton--avatar"></span>
+              <div class="temoignages__author-info">
+                <span class="skeleton skeleton--name"></span>
+                <span class="skeleton skeleton--role"></span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  } @else if (error()) {
+    <!-- ✅ Bloc erreur sans fond + icône + bouton Actualiser -->
+    <div class="temoignages__state">
+      <span class="temoignages__state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </span>
+      <p class="temoignages__state-text">{{ error() }}</p>
+      <button type="button" class="temoignages__retry" (click)="reload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        Actualiser
+      </button>
+    </div>
+  } @else if (all().length === 0) {
+    <!-- ✅ Bloc vide sans fond + icône + bouton Actualiser -->
+    <div class="temoignages__state">
+      <span class="temoignages__state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </span>
+      <p class="temoignages__state-text">Aucun témoignage pour le moment.</p>
+      <button type="button" class="temoignages__retry" (click)="reload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        Actualiser
+      </button>
+    </div>
+  } @else {
+    <!-- ✅ Marquee conditionnel -->
+    <div class="temoignages__marquee" #marquee>
+      <div
+        class="temoignages__marquee-track"
+        [class.is-scrolling]="shouldScroll()">
+        @for (t of looped(); track t.id + '-' + $index) {
+          <article class="temoignages__card">
+            <div class="temoignages__quote" aria-hidden="true">“</div>
+
+            <div class="temoignages__rating" [attr.aria-label]="'Note sur 5 : ' + t.rating">
+              @for (s of stars(t.rating); track $index) {
+                <span [class.is-filled]="s === '★'">{{ s }}</span>
+              }
+            </div>
+
+            <p class="temoignages__message">{{ t.message }}</p>
+
+            <div class="temoignages__author">
+              <span class="temoignages__avatar" aria-hidden="true">{{ t.avatarInitials }}</span>
+              <div class="temoignages__author-info">
+                <strong>{{ t.name }}</strong>
+                <small>{{ t.role }}</small>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ✅ Modale formulaire -->
+  @if (showForm()) {
+    <div class="temoignages-modal" (click)="closeForm()">
+      <div class="temoignages-modal__content" (click)="$event.stopPropagation()">
+        <header class="temoignages-modal__head">
+          <h3>Partager un témoignage</h3>
+          <button type="button" (click)="closeForm()" aria-label="Fermer">✕</button>
+        </header>
+
+        <div class="temoignages-modal__body">
+          <div class="temoignages-modal__row">
+            <label>Nom complet *</label>
+            <input
+              type="text"
+              [value]="form().name"
+              (input)="updateField('name', $any($event.target).value)"
+              placeholder="Ex. Mamadou Diallo" />
+          </div>
+
+          <div class="temoignages-modal__row">
+            <label>Rôle / profession</label>
+            <input
+              type="text"
+              [value]="form().role"
+              (input)="updateField('role', $any($event.target).value)"
+              placeholder="Ex. Client à Conakry" />
+          </div>
+
+          <div class="temoignages-modal__row">
+            <label>Votre note</label>
+            <div
+              class="temoignages-modal__stars"
+              (mouseleave)="onStarLeave()"
+              role="radiogroup"
+              aria-label="Note sur 5">
+              @for (i of [1, 2, 3, 4, 5]; track i) {
+                <button
+                  type="button"
+                  class="temoignages-modal__star"
+                  [class.is-filled]="isStarFilled(i)"
+                  (mouseenter)="onStarHover(i)"
+                  (click)="setRating(i)"
+                  [attr.aria-label]="'Note ' + i + ' sur 5'"
+                  [attr.aria-pressed]="form().rating === i"
+                  role="radio">
+                  ★
+                </button>
+              }
+              <span class="temoignages-modal__rating-value">
+                {{ form().rating }}/5
+              </span>
+            </div>
+          </div>
+
+          <div class="temoignages-modal__row">
+            <label>Message *</label>
+            <textarea
+              rows="4"
+              [value]="form().message"
+              (input)="updateField('message', $any($event.target).value)"
+              placeholder="Votre témoignage..."></textarea>
+          </div>
+        </div>
+
+        @if (formError()) {
+          <div class="temoignages-modal__error">
+            ⚠️ {{ formError() }}
+          </div>
+        }
+
+        <footer class="temoignages-modal__foot">
+          <button type="button" class="btn-ghost" (click)="closeForm()" [disabled]="saving()">
+            Annuler
+          </button>
+          <button type="button" class="btn-primary" (click)="submit()" [disabled]="saving()">
+            @if (saving()) {
+              <span class="temoignages-spinner" aria-hidden="true"></span>
+              Enregistrement…
+            } @else {
+              Publier
+            }
+          </button>
+        </footer>
+      </div>
+    </div>
+  }
+</section>

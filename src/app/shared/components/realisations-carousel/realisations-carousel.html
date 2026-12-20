@@ -1,0 +1,21 @@
+<section class="realisations">
+  <div class="realisations__header">
+    <div>
+      <h2>Nos réalisations</h2>
+      <p>Une expertise reconnue, des projets concrets.</p>
+    </div>
+    <div class="realisations__arrows">
+      <button (click)="prev()" aria-label="Précédent">←</button>
+      <button (click)="next()" aria-label="Suivant">→</button>
+    </div>
+  </div>
+
+  <div class="realisations__track">
+    @for (r of visible; track r.id) {
+      <figure class="realisations__item">
+        <img [src]="r.imageUrl" [alt]="r.imageAlt" loading="lazy" />
+        <figcaption>{{ r.title }}</figcaption>
+      </figure>
+    }
+  </div>
+</section>

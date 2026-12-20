@@ -1,0 +1,90 @@
+<section class="hero">
+  <!-- Slides en superposition avec fondu -->
+  <div class="hero__slides">
+    @for (slide of slides; track $index) {
+    <div class="hero__slide" [class.active]="current() === $index"
+      [style.background-image]="'url(' + slide.imageUrl + ')'" [attr.aria-label]="slide.imageAlt">
+    </div>
+    }
+  </div>
+
+  <div class="hero__overlay"></div>
+
+  <div class="hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge">
+        <span class="hero__badge-shine"></span>
+        SOGUIAM SARL, votre partenaire immobilier
+      </span>
+
+      <h1>
+        Achetez, vendez et aménagez vos <span class="accent">terrains</span> en toute confiance
+      </h1>
+
+      <p>
+        SOGUIAM vous accompagne dans tous vos projets immobiliers :
+        terrains, aménagement, développement foncier.
+      </p>
+
+      <div class="hero__cta">
+        <a href="/biens" class="btn-accent">Découvrir nos terrains →</a>
+        <button class="btn-play" type="button" (click)="openVideo()">
+          <span class="play" aria-hidden="true">▶</span>
+          Voir la présentation
+        </button>
+      </div>
+
+      <div class="hero__search">
+        <app-search-terrain-form />
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES AUTOUR D'UN POINT CENTRAL -->
+  <div class="hero__services" aria-label="Nos services">
+    <div class="hero__services-center">
+      <span class="hero__services-dot"></span>
+      <span class="hero__services-pulse"></span>
+    </div>
+    <div class="hero__services-ring">
+      <div class="hero__services-item hero__services-item--1">
+        <span class="dot"></span> Aménagement
+      </div>
+      <div class="hero__services-item hero__services-item--2">
+        <span class="dot"></span> Achat / Vente
+      </div>
+      <div class="hero__services-item hero__services-item--3">
+        <span class="dot"></span> Location
+      </div>
+      <div class="hero__services-item hero__services-item--4">
+        <span class="dot"></span> Promotion
+      </div>
+    </div>
+  </div>
+
+  <!-- Points du carrousel -->
+  <div class="hero__dots" role="tablist" aria-label="Slides">
+    @for (s of slides; track $index) {
+    <button type="button" class="hero__dot" [class.is-active]="current() === $index" (click)="goTo($index)"
+      [attr.aria-label]="'Aller à la slide ' + ($index + 1)" [attr.aria-selected]="current() === $index" role="tab">
+    </button>
+    }
+  </div>
+
+  <!-- Flèche de scroll -->
+  <div class="hero__scroll-indicator" (click)="scrollDown()" aria-label="Faire défiler vers le bas">
+    <span class="label">DÉCOUVRIR</span>
+    <span class="arrow">↓</span>
+  </div>
+
+  @if (videoOpen()) {
+  <div class="modal" (click)="closeVideo()">
+    <div class="modal__content" (click)="$event.stopPropagation()">
+      <button class="modal__close" (click)="closeVideo()" aria-label="Fermer">✕</button>
+      <div class="modal__video">
+        <p>Vidéo de présentation SOGUIAM (à brancher)</p>
+      </div>
+    </div>
+  </div>
+  }
+</section>

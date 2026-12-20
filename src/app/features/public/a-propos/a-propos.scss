@@ -1,0 +1,590 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ============================================================
+// HERO — fond neutre, texte sombre
+// ============================================================
+.about-hero {
+  padding: $space-8 0 $space-7;
+  background: transparent;
+  color: $color-text;
+  text-align: center;
+
+  &__inner {
+    @include container;
+    max-width: 780px;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: $radius-pill;
+    margin-bottom: $space-3;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    margin: 0 0 $space-4;
+
+    .accent { color: $color-accent; }
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: $color-text-muted;
+    margin: 0 auto;
+    max-width: 620px;
+  }
+}
+
+// ============================================================
+// MISSION
+// ============================================================
+.about-mission {
+  padding: $space-8 0;
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: $space-6;
+    align-items: center;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+    margin-bottom: $space-3;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 800;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    margin: 0 0 $space-3;
+    line-height: 1.2;
+    position: relative;
+    padding-bottom: $space-3;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 4px;
+      background: $color-accent;
+      border-radius: 2px;
+    }
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: $color-text-muted;
+    margin: 0 0 $space-3;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.about-stat {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-left: 4px solid transparent;
+  border-radius: $radius-md;
+  padding: $space-4;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+  text-align: center;
+  transition: transform .2s, box-shadow .2s, border-left-color .2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .1);
+    border-left-color: $color-accent;
+  }
+
+  strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: $color-accent;
+    margin-bottom: 4px;
+  }
+
+  span {
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+}
+
+// ============================================================
+// TIMELINE
+// ============================================================
+.about-timeline {
+  padding: $space-8 0;
+  background: transparent;
+
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-7;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0066B3; /* ← Bleu SOGUIAM */
+      margin: $space-3 auto 0;
+      position: relative;
+      padding-bottom: $space-3;
+      display: table;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+  }
+
+  &__list {
+    @include container;
+    position: relative;
+    max-width: 900px;
+    padding: $space-4 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, $color-border 10%, $color-border 90%, transparent);
+      transform: translateX(-50%);
+
+      @media (max-width: $bp-md) {
+        left: 20px;
+      }
+    }
+  }
+}
+
+.milestone {
+  position: relative;
+  width: 50%;
+  padding: 0 $space-6 $space-6 0;
+
+  &:nth-child(odd) {
+    margin-left: 0;
+    text-align: right;
+  }
+
+  &:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 $space-6 $space-6;
+    text-align: left;
+  }
+
+  &__dot {
+    position: absolute;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $color-accent;
+    border: 4px solid $color-white;
+    box-shadow: 0 0 0 2px $color-accent;
+
+    .milestone:nth-child(odd) & { right: -8px; }
+    .milestone:nth-child(even) & { left: -8px; }
+  }
+
+  &__card {
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-left: 4px solid transparent;
+    border-radius: $radius-lg;
+    padding: $space-5;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, .07);
+    transition: transform .2s, box-shadow .2s, border-left-color .2s;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, .11);
+      border-left-color: $color-accent;
+    }
+  }
+
+  &__year {
+    display: inline-block;
+    background: rgba($color-accent, .12);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    margin-bottom: $space-2;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  @media (max-width: $bp-md) {
+    width: 100%;
+    margin-left: 0 !important;
+    padding: 0 0 $space-5 40px !important;
+    text-align: left !important;
+
+    &__dot {
+      left: 12px !important;
+      right: auto !important;
+    }
+  }
+}
+
+// ============================================================
+// VALEURS
+// ============================================================
+.about-values {
+  padding: $space-8 0;
+
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-6;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0066B3; /* ← Bleu SOGUIAM */
+      margin: $space-3 auto 0;
+      position: relative;
+      padding-bottom: $space-3;
+      display: table;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+  }
+
+  &__grid {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-5;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.value-card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-left: 4px solid transparent;
+  border-radius: $radius-lg;
+  padding: $space-5;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, .07);
+  text-align: center;
+  transition: transform .2s, box-shadow .2s, border-left-color .2s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, .11);
+    border-left-color: $color-accent;
+
+    .value-card__icon {
+      background: $color-accent;
+      color: $color-white;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba($color-accent, .12);
+    color: $color-accent;
+    margin-bottom: $space-3;
+    transition: background .2s, color .2s;
+
+    svg { width: 26px; height: 26px; }
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: $color-text-muted;
+    margin: 0;
+  }
+}
+
+// ============================================================
+// ÉQUIPE (Bloqué nettoyé)
+// ============================================================
+.about-team {
+  padding: $space-8 0;
+  background: transparent;
+
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-7;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0066B3; /* ← Bleu SOGUIAM */
+      margin: $space-3 auto 0;
+      position: relative;
+      padding-bottom: $space-3;
+      display: table;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+  }
+
+  &__grid {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-5;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.team-card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, .07);
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .14);
+
+    .team-card__photo img {
+      transform: scale(1.06);
+    }
+  }
+
+  &__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f1f5f9;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+  }
+
+  &__body {
+    padding: $space-4 $space-3;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0066B3; /* ← Bleu SOGUIAM */
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 13px;
+      color: $color-accent; /* Rouge SOGUIAM pour le rôle */
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+}
+
+// ============================================================
+// CTA
+// ============================================================
+.about-cta {
+  padding: $space-8 0;
+
+  &__inner {
+    @include container;
+    max-width: 780px;
+    text-align: center;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    padding: $space-7 $space-6;
+    color: $color-text;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, .08);
+    transition: box-shadow .2s;
+
+    &:hover {
+      box-shadow: 0 16px 50px rgba(15, 23, 42, .12);
+    }
+  }
+
+  h2 {
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 800;
+    color: #0066B3; /* ← Bleu SOGUIAM */
+    margin: 0 0 $space-3;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: $color-text-muted;
+    margin: 0 0 $space-5;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-accent;
+    background: transparent;
+    border: 2px solid $color-accent;
+    border-radius: $radius-pill;
+    text-decoration: none;
+    transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+
+    &:hover {
+      background: $color-accent;
+      color: $color-white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba($color-accent, .25);
+    }
+  }
+}

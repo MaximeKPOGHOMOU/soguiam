@@ -1,0 +1,327 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.search-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: $radius-md;
+  box-shadow: $shadow-float;
+  padding: $space-4;
+  position: relative;
+  z-index: 50; /* ← Important : le formulaire doit passer devant le reste de la page */
+
+  display: flex;
+  flex-direction: column; 
+  gap: $space-3;
+  overflow: visible;
+
+  /* ===== TITRE ===== */
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0066B3;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+      color: #0066B3;
+    }
+  }
+
+  /* ===== CONTENEUR DES CHAMPS (EN LIGNE) ===== */
+  &__fields {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: $space-3;
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* ===== CHAMPS DE RECHERCHE ===== */
+  .field {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 102, 179, 0.15);
+    border-radius: $radius-sm;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    
+    /* Par défaut, z-index bas */
+    z-index: 1; 
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(0, 102, 179, 0.3);
+    }
+
+    &:focus-within {
+      border-color: #0066B3;
+      box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.15);
+      background: #ffffff;
+    }
+
+    /* ⬇️ LE CHAMP QUI EST OUVERT DOIT PASSER AU-DESSUS DE TOUT */
+    &.custom-select.is-open {
+      z-index: 100;
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 14px;
+      color: #0066B3;
+      flex-shrink: 0;
+      svg { width: 18px; height: 18px; }
+    }
+
+    .custom-select__trigger {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: $color-text;
+      font-weight: 500;
+    }
+  }
+
+  /* ===== BOUTON RECHERCHER ===== */
+  &__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 0 28px;
+    height: auto;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: $font-body;
+    
+    background: transparent;
+    border: 2px solid $color-accent;
+    color: $color-accent;
+    border-radius: $radius-pill;
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    z-index: 2;
+
+    &:hover {
+      background: $color-accent;
+      color: $color-white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba($color-accent, 0.3);
+    }
+    
+    &:active { 
+      transform: translateY(0); 
+    }
+  }
+
+ /* ===== RESPONSIVE (Mobile) ===== */
+  @media (max-width: $bp-lg) {
+    padding: $space-3;
+    gap: $space-2;
+
+    &__title {
+      justify-content: flex-start;   // 👈 CORRIGÉ : gauche au lieu de centré
+    }
+
+    &__fields {
+      flex-direction: column;
+      gap: $space-2;
+    }
+
+    .field {
+      width: 100%;
+      border-radius: $radius-sm;
+    }
+
+    &__submit {
+      width: 100%;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: $space-2;
+      border-radius: $radius-pill;
+    }
+  }
+
+}
+
+/* ============================================================
+   CUSTOM SELECT (Menu déroulant)
+   ============================================================ */
+.custom-select {
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  
+  /* Par défaut, z-index bas */
+  z-index: 1;
+
+  /* Quand le menu est ouvert, on passe devant */
+  &.is-open {
+    z-index: 100;
+  }
+
+  /* Si le menu doit s'ouvrir vers le haut (géré par JS/HTML) */
+  &.custom-select--up {
+    .custom-select__options {
+      top: auto;
+      bottom: calc(100% + 8px); /* S'ouvre vers le haut */
+      transform-origin: bottom center;
+      animation: dropdownFadeInUp 0.2s ease-out forwards;
+    }
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: $font-body;
+    font-size: 14px;
+    color: $color-text;
+
+    svg {
+      color: $color-text-muted;
+      flex-shrink: 0;
+      margin-left: 4px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    &.is-open svg {
+      transform: rotate(180deg);
+      color: #0066B3;
+    }
+  }
+
+  &__options {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: 320px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 102, 179, 0.1);
+    border-radius: $radius-md;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    
+    /* On s'assure que le menu est au-dessus de tout */
+    z-index: 9999; 
+    
+    max-height: 280px;
+    overflow-y: auto;
+    animation: dropdownFadeIn 0.2s ease-out forwards;
+    transform-origin: top center;
+
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+      background: rgba($color-text-muted, 0.3);
+      border-radius: 10px;
+    }
+
+    .search-inner {
+      padding: 4px 6px 8px 6px;
+      border-bottom: 1px solid rgba($color-border, 0.5);
+      margin-bottom: 4px;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 2;
+
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid $color-border;
+        border-radius: $radius-sm;
+        font-family: $font-body;
+        font-size: 13px;
+        outline: none;
+        background: $color-bg-soft;
+        transition: border-color 0.2s;
+        
+        &:focus { 
+          border-color: #0066B3;
+          background: #ffffff;
+        }
+      }
+    }
+
+    .no-result {
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: $color-text-muted;
+      font-style: italic;
+      cursor: default;
+      &:hover { background: transparent; color: $color-text-muted; }
+    }
+
+    li {
+      padding: 10px 12px;
+      font-size: 14px;
+      color: $color-text;
+      border-radius: $radius-sm;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+
+      &:hover {
+        background: rgba($color-accent, 0.08);
+        color: $color-accent;
+      }
+
+      &.selected {
+        background: rgba(0, 102, 179, 0.08);
+        color: #0066B3;
+        font-weight: 600;
+        position: relative;
+        &::after {
+          content: '✓';
+          position: absolute;
+          right: 12px;
+          color: #0066B3;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dropdownFadeInUp {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+

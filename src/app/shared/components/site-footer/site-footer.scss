@@ -1,0 +1,133 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.footer {
+  background: $color-primary;
+  color: $color-white;
+  padding-top: $space-7;
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr;
+    gap: $space-5;
+    padding-bottom: $space-6;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    .footer__logo {
+      height: 56px;
+      width: 56px;
+      display: block;
+
+      @media (max-width: $bp-sm) {
+        height: 44px;
+      }
+    }
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: 22px;
+      margin-bottom: $space-2;
+    }
+
+    small {
+      font-size: 12px;
+      opacity: .7;
+    }
+  }
+
+  &__col {
+    h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: $space-3;
+      color: $color-white;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $space-2;
+      font-size: 13px;
+      opacity: .85;
+
+      a {
+        color: inherit;
+        &:hover { color: $color-accent; }
+      }
+    }
+    p {
+      font-size: 13px;
+      opacity: .85;
+      margin-bottom: $space-2;
+    }
+  }
+
+  &__newsletter {
+    display: flex;
+    border-radius: $radius-sm;
+    overflow: hidden;
+
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      font-family: $font-body;
+      font-size: 13px;
+    }
+    button {
+      background: $color-accent;
+      color: $color-white;
+      border: none;
+      padding: 0 14px;
+      cursor: pointer;
+      font-weight: 700;
+      &:hover { background: $color-accent-dark; }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: $space-4 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-3;
+    flex-wrap: wrap;
+
+    @include container;
+
+    p {
+      font-size: 12px;
+      opacity: .7;
+    }
+  }
+
+  &__legal {
+    display: flex;
+    gap: $space-4;
+    font-size: 12px;
+    opacity: .7;
+
+    a {
+      color: inherit;
+      &:hover { color: $color-accent; }
+    }
+  }
+}
+// ← FIN DU FICHIER : rien après cette accolade

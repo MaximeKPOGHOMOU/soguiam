@@ -1,0 +1,251 @@
+@if (isVisible) {
+
+<div class="transaction-modal-overlay" (click)="close()"></div>
+
+<div class="transaction-modal" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title">
+
+  <!-- Bouton Fermer -->
+  <button class="transaction-modal__close" type="button" (click)="close()" aria-label="Fermer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  </button>
+
+  <!-- En-tête -->
+  <div class="transaction-modal__header">
+    <div class="transaction-modal__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/>
+      </svg>
+    </div>
+    <div class="transaction-modal__titles">
+      <h3 id="transaction-modal-title">
+        {{ isEditMode ? 'Modifier la transaction' : 'Nouvelle transaction' }}
+      </h3>
+      <p class="transaction-modal__subtitle">
+        {{ isEditMode
+        ? 'Modifiez les informations de la transaction.'
+        : 'Enregistrez un nouveau revenu ou une dépense.' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="transaction-modal__form">
+
+    <!-- SECTION 1 : Type -->
+    <h4 class="transaction-modal__section-title">Type</h4>
+
+    <div class="transaction-modal__type-toggle">
+      <button
+        type="button"
+        class="transaction-modal__type-btn"
+        [class.is-active]="form.type === 'REVENU'"
+        (click)="form.type = 'REVENU'; onTypeChange()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="8 12 12 16 16 12" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+        </svg>
+        Revenu
+      </button>
+      <button
+        type="button"
+        class="transaction-modal__type-btn transaction-modal__type-btn--depense"
+        [class.is-active]="form.type === 'DEPENSE'"
+        (click)="form.type = 'DEPENSE'; onTypeChange()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="16 12 12 8 8 12" />
+          <line x1="12" y1="16" x2="12" y2="8" />
+        </svg>
+        Dépense
+      </button>
+    </div>
+
+    <!-- SECTION 2 : Détails -->
+    <h4 class="transaction-modal__section-title">Détails</h4>
+
+    <div class="transaction-modal__grid">
+
+      <!-- Catégorie -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </span>
+        <select [(ngModel)]="form.categorie" name="categorie" required>
+          <option value="" disabled>Choisir une catégorie</option>
+          @for (cat of filteredCategories; track cat.id) {
+            <option [value]="cat.label">{{ cat.label }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Montant -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </span>
+        <input type="number" placeholder="Montant en GNF" [(ngModel)]="form.amount_gnf" name="amount_gnf"
+          required min="1" inputmode="numeric">
+      </div>
+
+      <!-- Date -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </span>
+        <input type="date" [(ngModel)]="form.date_transaction" name="date_transaction" required>
+      </div>
+
+      <!-- Statut -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        <select [(ngModel)]="form.statut" name="statut" required>
+          @for (statut of statuts; track statut) {
+            <option [value]="statut">{{ LABELS_STATUT[statut] }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Mode de paiement -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+        </span>
+        <select [(ngModel)]="form.mode_paiement" name="mode_paiement">
+          <option [ngValue]="null">— Mode de paiement —</option>
+          @for (mode of modes; track mode) {
+            <option [value]="mode">{{ LABELS_MODE[mode] }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Référence -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7V4h16v3"/>
+            <path d="M9 20h6"/>
+            <path d="M12 4v16"/>
+          </svg>
+        </span>
+        <input type="text" placeholder="Référence (ex: FAC-2025-001)" [(ngModel)]="form.reference" name="reference">
+      </div>
+
+      <!-- Description -->
+      <div class="transaction-modal__input-group transaction-modal__input-group--full">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </span>
+        <input type="text" placeholder="Description (ex: Vente villa Kipé)" [(ngModel)]="form.description" name="description">
+      </div>
+
+    </div>
+
+    <!-- SECTION 3 : Liens (optionnel) -->
+    <h4 class="transaction-modal__section-title">Lier à (optionnel)</h4>
+
+    <div class="transaction-modal__grid">
+
+      <!-- Bien -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <select [(ngModel)]="form.bien_id" name="bien_id">
+          <option [ngValue]="null">— Aucun bien —</option>
+          @for (b of biens; track b.id) {
+            <option [ngValue]="b.id">{{ b.title }} · {{ b.city }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Client -->
+      <div class="transaction-modal__input-group">
+        <span class="transaction-modal__input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <select [(ngModel)]="form.client_id" name="client_id">
+          <option [ngValue]="null">— Aucun client —</option>
+          @for (c of clients; track c.id) {
+            <option [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+          }
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Message erreur -->
+    @if (formMessage) {
+      <p class="transaction-modal__message">{{ formMessage }}</p>
+    }
+
+    <!-- Boutons -->
+    <div class="transaction-modal__actions">
+      <button type="button" class="transaction-modal__btn transaction-modal__btn--cancel"
+        (click)="close()" [disabled]="saving">
+        Annuler
+      </button>
+      <button type="button" class="transaction-modal__btn transaction-modal__btn--submit"
+        (click)="onSubmit()" [disabled]="saving">
+        @if (saving) {
+          <span class="transaction-modal__spinner"></span>
+          Enregistrement...
+        } @else {
+          {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+        }
+      </button>
+    </div>
+
+  </div>
+
+  <p class="transaction-modal__footer">
+    Les champs marqués d'un * sont obligatoires.
+  </p>
+</div>
+}

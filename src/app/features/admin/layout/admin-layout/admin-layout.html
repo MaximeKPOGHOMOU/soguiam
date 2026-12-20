@@ -1,0 +1,20 @@
+<div class="admin-layout" [class.is-sidebar-open]="sidebarOpen()">
+
+  <app-admin-sidebar
+    class="admin-layout__sidebar"
+    [open]="sidebarOpen()"
+    (toggle)="toggleSidebar()"
+    (close)="closeSidebar()" />
+
+  <div class="admin-layout__main">
+    <app-admin-topbar />
+    <main class="admin-layout__content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <!-- ✅ Overlay mobile (ferme au clic) -->
+  @if (sidebarOpen()) {
+    <div class="admin-layout__overlay" (click)="closeSidebar()"></div>
+  }
+</div>

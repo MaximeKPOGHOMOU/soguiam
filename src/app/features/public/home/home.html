@@ -1,0 +1,103 @@
+
+<app-hero />
+<app-section-divider />
+<app-advantages-bar />
+<app-section-divider />
+
+<section class="home-terrains">
+  <div class="home-terrains__head">
+    <div>
+      <h2>Nos biens disponibles</h2>
+      <p>Découvrez notre sélection de terrains à vendre partout en Guinée.</p>
+    </div>
+
+    <a routerLink="/biens" class="home-terrains__all">
+      Voir tous les biens →
+    </a>
+  </div>
+
+  <!-- CHARGEMENT : CARTES SQUELETTES -->
+  @if (loading()) {
+    <div class="home-terrains__grid">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="skeleton-card">
+          <div class="skeleton-card__image shimmer"></div>
+
+          <div class="skeleton-card__content">
+            <div class="skeleton-line skeleton-line--title shimmer"></div>
+            <div class="skeleton-line skeleton-line--text shimmer"></div>
+            <div class="skeleton-line skeleton-line--price shimmer"></div>
+
+            <div class="skeleton-card__footer">
+              <div class="skeleton-line skeleton-line--small shimmer"></div>
+              <div class="skeleton-button shimmer"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  }
+
+  <!-- ERREUR : BOUTON POUR REESSAYER -->
+  @else if (error()) {
+    <div class="home-terrains__state home-terrains__state--error">
+      <div class="home-terrains__error-icon">!</div>
+
+      <h3>Impossible de charger les biens</h3>
+      <p>{{ error() }}</p>
+
+      <button
+        type="button"
+        class="home-terrains__retry"
+        (click)="rechargerBiens()"
+      >
+        <span>↻</span>
+        Réessayer
+      </button>
+    </div>
+  }
+
+  <!-- AFFICHAGE DES VRAIES CARTES -->
+  @else {
+    @if (biens().length > 0) {
+      <div class="home-terrains__grid">
+        @for (b of biens(); track b.id) {
+          <app-property-card [bien]="b" />
+        }
+      </div>
+    } @else {
+      <div class="home-terrains__state">
+        <p>Aucun bien disponible pour le moment.</p>
+
+        <button
+          type="button"
+          class="home-terrains__retry"
+          (click)="rechargerBiens()"
+        >
+          ↻ Actualiser
+        </button>
+      </div>
+    }
+  }
+</section>
+
+<app-section-divider />
+<app-values-section />
+<app-section-divider />
+<app-services-section />
+<app-section-divider />
+
+<section class="home-split">
+  <app-projects-block />
+  <app-realisations-carousel />
+</section>
+
+<app-section-divider />
+<app-process-section />
+<app-section-divider />
+<app-temoignages-section />
+<app-section-divider />
+<app-contact-section />
+<app-section-divider />
+<app-cta-project />

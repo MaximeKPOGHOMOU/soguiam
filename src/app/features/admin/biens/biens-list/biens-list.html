@@ -1,0 +1,193 @@
+<section class="biens-list">
+
+  <div class="biens-list__header">
+    <div>
+      <h1>Gestion des biens</h1>
+      <p>Gérez tous vos biens immobiliers depuis cet espace.</p>
+    </div>
+
+    <div class="biens-list__header-right">
+
+      <!-- ✅ Barre de recherche identique à clients-list -->
+      <div class="biens-list__search-box">
+        <span class="biens-list__search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          class="biens-list__search"
+          placeholder="Rechercher (titre, ville, type…)"
+          [value]="search()"
+          (input)="onSearch($event)" />
+      </div>
+
+      <button class="btn-primary" (click)="openModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Nouveau bien
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <!-- ✅ Skeleton table : effet fantôme -->
+    <div class="table-wrap">
+      <table class="biens-table biens-table--skeleton">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Titre</th>
+            <th>Ville</th>
+            <th>Type</th>
+            <th>Superficie</th>
+            <th>Prix</th>
+            <th>Statut</th>
+            <th>Publication</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of [1,2,3,4,5]; track row) {
+            <tr>
+              <td class="cell-index"><span class="skeleton skeleton--num"></span></td>
+              <td><span class="skeleton skeleton--title"></span></td>
+              <td><span class="skeleton skeleton--sm"></span></td>
+              <td><span class="skeleton skeleton--badge"></span></td>
+              <td><span class="skeleton skeleton--sm"></span></td>
+              <td><span class="skeleton skeleton--md"></span></td>
+              <td><span class="skeleton skeleton--badge"></span></td>
+              <td><span class="skeleton skeleton--badge"></span></td>
+              <td class="text-right">
+                <div class="actions-group">
+                  <span class="skeleton skeleton--btn"></span>
+                  <span class="skeleton skeleton--btn"></span>
+                  <span class="skeleton skeleton--btn"></span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (error()) {
+    <div class="biens-list__state biens-list__state--error">
+      <p>{{ error() }}</p>
+    </div>
+  } @else if (biens().length === 0) {
+    <div class="biens-list__state">
+      <p>Aucun bien pour le moment. Cliquez sur "Ajouter un bien" pour commencer.</p>
+    </div>
+  } @else if (filteredBiens().length === 0) {
+    <div class="biens-list__state">
+      <p>Aucun bien trouvé pour cette recherche.</p>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="biens-table">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Titre</th>
+            <th>Ville</th>
+            <th>Type</th>
+            <th>Superficie</th>
+            <th>Prix</th>
+            <th>Statut</th>
+            <th>Publication</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of filteredBiens(); track b.id; let i = $index) {
+            <tr>
+              <td class="cell-index">{{ i + 1 }}</td>
+              <td class="cell-title">{{ b.title }}</td>
+              <td>{{ b.city }}</td>
+              <td><span class="badge badge--type">{{ labelType(b.typeBien) }}</span></td>
+              <td>{{ b.surfaceM2 }} m²</td>
+              <td class="price">
+                {{ b.priceGnf | number:'1.0-0' }} GNF
+                @if (b.status === 'A_LOUER' || b.status === 'LOUE') {
+                  <span class="price__suffix">/mois</span>
+                }
+              </td>
+              <td>
+                <span class="badge" [class]="'badge--' + b.status.toLowerCase()">
+                  {{ LABELS_STATUS[b.status] }}
+                </span>
+              </td>
+              <td>
+                <span class="badge"
+                  [class]="b.publicationStatus === 'PUBLISHED' ? 'badge--published' : 'badge--draft'">
+                  {{ b.publicationStatus === 'PUBLISHED' ? '🟢 Publié' : '⚪ Brouillon' }}
+                </span>
+              </td>
+              <td class="text-right">
+                <div class="actions-group">
+
+                  @if (b.publicationStatus === 'DRAFT') {
+                    <button class="btn-icon btn-icon--publish" (click)="publish(b)" title="Publier"
+                      [disabled]="busyId() === b.id">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13" />
+                        <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                      </svg>
+                    </button>
+                  } @else {
+                    <button class="btn-icon btn-icon--unpublish" (click)="askUnpublish(b)" title="Dépublier"
+                      [disabled]="busyId() === b.id">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                        <line x1="12" y1="2" x2="12" y2="12" />
+                      </svg>
+                    </button>
+                  }
+
+                  <button class="btn-icon btn-icon--edit" (click)="editBien(b)" title="Modifier"
+                    [disabled]="busyId() === b.id">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                  </button>
+
+                  <a [routerLink]="['/biens', b.id]" target="_blank" class="btn-icon btn-icon--view" title="Voir">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
+
+<app-bien-form
+  [isVisible]="isModalOpen"
+  [bienToEdit]="bienToEdit"
+  (closed)="closeModal()"
+  (saved)="onBienSaved($event)" />
+
+<app-confirm-dialog
+  [visible]="isConfirmOpen"
+  [title]="confirmTitle"
+  [message]="confirmMessage"
+  [confirmLabel]="confirmLabel"
+  [danger]="confirmDanger"
+  [showReasons]="confirmShowReasons"
+  (confirmed)="onConfirm($event)"
+  (cancelled)="closeConfirm()" />

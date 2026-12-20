@@ -1,0 +1,76 @@
+@use 'variables' as *;
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding-left: $container-pad;
+  padding-right: $container-pad;
+
+  @media (max-width: $bp-md) {
+    padding-left: $container-pad-sm;
+    padding-right: $container-pad-sm;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+@mixin card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: $radius-pill;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, color .2s, border-color .2s, transform .15s;
+  &:active { transform: translateY(1px); }
+  &:focus-visible { @include focus-ring; }
+}
+
+@mixin btn-accent {
+  @include btn-base;
+  background: $color-accent;
+  color: $color-white;
+  &:hover { background: $color-accent-dark; }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $color-primary;
+  color: $color-white;
+  &:hover { background: $color-primary-dark; }
+}
+
+@mixin btn-outline-accent {
+  @include btn-base;
+  background: transparent;
+  color: $color-accent;
+  border-color: $color-accent;
+  &:hover { background: $color-accent; color: $color-white; }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}

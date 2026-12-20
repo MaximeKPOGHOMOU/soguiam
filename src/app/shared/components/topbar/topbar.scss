@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+.topbar {
+  background: $color-primary;
+  color: rgba(255, 255, 255, .85);
+  font-size: 13px;
+  padding: 8px 0;
+
+  &__inner {
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 $container-pad;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+  }
+
+  &__contacts {
+    display: flex;
+    align-items: center;
+    gap: $space-5;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+
+      &:hover { color: $color-accent; }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+
+    > span {
+      font-size: 12px;
+      opacity: .8;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .85);
+      transition: background .2s, color .2s;
+
+      svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      &:hover {
+        background: $color-accent;
+        color: #fff;
+      }
+    }
+  }
+
+  /* ============================================================
+     RESPONSIVE — cacher la topbar sur mobile & tablette
+     ============================================================ */
+  @media (max-width: $bp-lg) {
+    display: none;
+  }
+}

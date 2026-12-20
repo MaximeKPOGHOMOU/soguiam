@@ -1,0 +1,27 @@
+@use 'variables' as *;
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0;            // ✅ 16px haut + 16px bas (symétrique)
+  max-width: 400px;
+  margin: 0 auto;
+  .divider {
+  padding: $space-4 0;             // ✅ 16px haut + 16px bas
+}
+
+  .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $color-border, transparent);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0066B3;
+  }
+}

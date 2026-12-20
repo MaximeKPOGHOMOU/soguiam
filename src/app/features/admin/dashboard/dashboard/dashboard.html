@@ -1,0 +1,799 @@
+<!-- src/app/features/admin/dashboard/dashboard/dashboard.html -->
+<section class="dashboard">
+
+  <!-- ===== Header ===== -->
+  <header class="dashboard__head">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>Bienvenue dans votre espace d'administration SOGUIAM.</p>
+    </div>
+
+    <div class="dashboard__head-right">
+      <span class="dashboard__date">{{ today }}</span>
+    </div>
+  </header>
+
+  <!-- ===== Bandeau erreur ===== -->
+  @if (error()) {
+    <div class="dashboard__error" role="alert">
+      ⚠️ {{ error() }}
+    </div>
+  }
+
+  <!-- ===== Cartes stats ===== -->
+  <div class="dashboard__stats">
+    @if (loading()) {
+      @for (i of [1,2,3,4,5]; track i) {
+        <article class="stat-card stat-card--skeleton">
+          <div class="stat-card__top">
+            <span class="skeleton skeleton--icon"></span>
+            <span class="skeleton skeleton--trend"></span>
+          </div>
+          <span class="skeleton skeleton--value"></span>
+          <span class="skeleton skeleton--label"></span>
+        </article>
+      }
+    } @else {
+      @for (stat of stats(); track stat.label) {
+        <article class="stat-card" [class]="'stat-card--' + stat.color">
+          <div class="stat-card__top">
+            <span class="stat-card__icon" aria-hidden="true">
+              @switch (stat.icon) {
+                @case ('terrain') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                  </svg>
+                }
+                @case ('projet') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                }
+                @case ('message') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                }
+                @case ('temoignage') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                }
+                @case ('client') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                }
+              }
+            </span>
+            <span class="stat-card__trend">{{ stat.trend }}</span>
+          </div>
+          <div class="stat-card__value">{{ stat.value }}</div>
+          <div class="stat-card__label">{{ stat.label }}</div>
+        </article>
+      }
+    }
+  </div>
+
+  <!-- ===== Graphiques ===== -->
+  <div class="dashboard__charts">
+
+    <!-- Line chart : Activité mensuelle -->
+    <article class="chart-card">
+      <header class="chart-card__head">
+        <div>
+          <h2>Activité mensuelle</h2>
+          <p>Biens et clients ajoutés en {{ currentYear }}</p>
+        </div>
+        <div class="chart-card__legend">
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--terrain"></span>
+            Biens
+          </span>
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--client"></span>
+            Clients
+          </span>
+        </div>
+      </header>
+
+      <div class="chart-card__body">
+        @if (loading()) {
+          <div class="line-chart-skeleton">
+            <div class="line-chart-skeleton__bars">
+              @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+                <span class="skeleton skeleton--bar" [style.height.%]="30 + (i * 7) % 70"></span>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="line-chart">
+            <div class="line-chart__y">
+              @for (tick of yTicks(); track tick) {
+                <span class="line-chart__y-tick">{{ tick }}</span>
+              }
+            </div>
+
+            <div class="line-chart__plot">
+              <div class="line-chart__grid">
+                @for (tick of yTicks(); track tick) {
+                  <span class="line-chart__grid-line"></span>
+                }
+              </div>
+
+              <svg
+                class="line-chart__svg"
+                viewBox="0 0 1200 320"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Évolution mensuelle des biens et des clients">
+
+                <defs>
+                  <linearGradient id="gradLineBiens" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#f97316"/>
+                    <stop offset="50%"  stop-color="#fb923c"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                  <linearGradient id="gradAreaBiens" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#f97316" stop-opacity=".35"/>
+                    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="gradLineClients" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#3b82f6"/>
+                    <stop offset="50%"  stop-color="#60a5fa"/>
+                    <stop offset="100%" stop-color="#2563eb"/>
+                  </linearGradient>
+                  <linearGradient id="gradAreaClients" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#3b82f6" stop-opacity=".35"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity=".12"/>
+                  </filter>
+                </defs>
+
+                <path class="line-chart__area line-chart__area--biens"
+                  [attr.d]="areaPath(monthlyData(), 'value')" fill="url(#gradAreaBiens)"/>
+                <path class="line-chart__area line-chart__area--clients"
+                  [attr.d]="areaPath(monthlyData(), 'clients')" fill="url(#gradAreaClients)"/>
+
+                <path class="line-chart__line line-chart__line--biens"
+                  [attr.d]="linePath(monthlyData(), 'value')"
+                  fill="none" stroke="url(#gradLineBiens)" stroke-width="3.5"
+                  stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"/>
+                <path class="line-chart__line line-chart__line--clients"
+                  [attr.d]="linePath(monthlyData(), 'clients')"
+                  fill="none" stroke="url(#gradLineClients)" stroke-width="3.5"
+                  stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"/>
+
+                @for (p of pointCoords(monthlyData(), 'value'); track p.label) {
+                  <g class="line-chart__point-group">
+                    <circle class="line-chart__point line-chart__point--biens"
+                      [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+                      fill="#fff" stroke="url(#gradLineBiens)" stroke-width="3">
+                      <title>{{ p.label }} — Biens : {{ p.value }}</title>
+                    </circle>
+                    @if (p.value > 0) {
+                      <text class="line-chart__point-label"
+                        [attr.x]="p.x" [attr.y]="p.y - 14"
+                        text-anchor="middle">{{ p.value }}</text>
+                    }
+                  </g>
+                }
+
+                @for (p of pointCoords(monthlyData(), 'clients'); track p.label) {
+                  <g class="line-chart__point-group">
+                    <circle class="line-chart__point line-chart__point--clients"
+                      [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+                      fill="#fff" stroke="url(#gradLineClients)" stroke-width="3">
+                      <title>{{ p.label }} — Clients : {{ p.value }}</title>
+                    </circle>
+                    @if (p.value > 0) {
+                      <text class="line-chart__point-label"
+                        [attr.x]="p.x" [attr.y]="p.y - 14"
+                        text-anchor="middle">{{ p.value }}</text>
+                    }
+                  </g>
+                }
+              </svg>
+
+              <div class="line-chart__x">
+                @for (point of monthlyData(); track point.label) {
+                  <span class="line-chart__x-label">{{ point.label }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- Donut : Répartition des biens -->
+    <article class="chart-card chart-card--donut">
+      <header class="chart-card__head">
+        <div>
+          <h2>Répartition des biens</h2>
+          <p>À vendre · À louer · Coups de cœur</p>
+        </div>
+      </header>
+
+      <div class="chart-card__body chart-card__body--donut">
+        @if (loading()) {
+          <div class="donut-skeleton">
+            <div class="donut-skeleton__circle"></div>
+          </div>
+        } @else if (statusSegments().length === 0) {
+          <p class="panel__empty">Aucune donnée.</p>
+        } @else {
+          <div class="donut">
+            <div class="donut__chart">
+              <svg viewBox="0 0 120 120" class="donut__svg">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#f1f5f9" stroke-width="14"/>
+
+                @for (seg of statusSegments(); track seg.label; let i = $index) {
+                  <circle
+                    class="donut__segment"
+                    cx="60" cy="60" r="48"
+                    fill="none"
+                    [attr.stroke]="seg.color"
+                    stroke-width="14"
+                    [attr.stroke-dasharray]="seg.dasharray"
+                    [attr.stroke-dashoffset]="seg.dashoffset"
+                    transform="rotate(-90 60 60)"
+                    stroke-linecap="round"
+                    (mouseenter)="onSegmentEnter(seg)"
+                    (mouseleave)="onSegmentLeave()"/>
+                }
+              </svg>
+
+              <div class="donut__center">
+                @if (hoveredSegment(); as seg) {
+                  <span class="donut__hover-dot" [style.background]="seg.color"></span>
+                  <span class="donut__hover-value" [style.color]="seg.color">{{ seg.value }}</span>
+                  <span class="donut__hover-label">{{ seg.label }}</span>
+                  <span class="donut__hover-percent">{{ seg.percent }}%</span>
+                } @else {
+                  <span class="donut__total">{{ totalTerrains() }}</span>
+                  <span class="donut__label">biens</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- ✅ Ventes + Dépenses par mois (courbe combinée) -->
+    <article class="chart-card chart-card--sales">
+      <header class="chart-card__head">
+        <div>
+          <h2>Ventes &amp; Dépenses par mois</h2>
+          <p>Revenus et dépenses en {{ currentYear }}</p>
+        </div>
+        <div class="chart-card__legend">
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--sales"></span>
+            Revenus (GNF)
+          </span>
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--expense"></span>
+            Dépenses (GNF)
+          </span>
+        </div>
+      </header>
+
+      <div class="chart-card__body">
+        @if (loading()) {
+          <div class="sales-line-skeleton">
+            <div class="sales-line-skeleton__line"></div>
+          </div>
+        } @else if (salesByMonth().every(s => s.total === 0) && expensesByMonth().every(s => s.total === 0)) {
+          <p class="panel__empty">Aucune vente ni dépense cette année.</p>
+        } @else {
+          <div class="sales-line">
+            <div class="sales-line__y">
+              @for (tick of combinedYTicks(); track tick) {
+                <span class="sales-line__y-tick">{{ tick | number:'1.0-0' }}</span>
+              }
+            </div>
+
+            <div class="sales-line__plot">
+              <div class="sales-line__grid">
+                @for (tick of combinedYTicks(); track tick) {
+                  <span class="sales-line__grid-line"></span>
+                }
+              </div>
+
+              <svg
+                class="sales-line__svg"
+                viewBox="0 0 1200 320"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Évolution mensuelle des ventes et des dépenses en GNF">
+
+                <defs>
+                  <linearGradient id="gradLineSales" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#34d399"/>
+                    <stop offset="50%"  stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                  <linearGradient id="gradAreaSales" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#10b981" stop-opacity=".35"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="gradLineExpense" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#f87171"/>
+                    <stop offset="50%"  stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
+                  </linearGradient>
+                  <linearGradient id="gradAreaExpense" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#ef4444" stop-opacity=".30"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="softShadowSales" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity=".12"/>
+                  </filter>
+                </defs>
+
+                <!-- Aire + courbe VENTES -->
+                <path class="sales-line__area"
+                  [attr.d]="areaPathSalesCombined()"
+                  fill="url(#gradAreaSales)"/>
+                <path class="sales-line__line"
+                  [attr.d]="linePathSalesCombined()"
+                  fill="none"
+                  stroke="url(#gradLineSales)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  filter="url(#softShadowSales)"/>
+
+                <!-- Aire + courbe DÉPENSES -->
+                <path class="sales-line__area"
+                  [attr.d]="areaPathExpensesCombined()"
+                  fill="url(#gradAreaExpense)"/>
+                <path class="sales-line__line sales-line__line--expense"
+                  [attr.d]="linePathExpensesCombined()"
+                  fill="none"
+                  stroke="url(#gradLineExpense)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  filter="url(#softShadowSales)"/>
+
+                <!-- Points VENTES -->
+                @for (p of pointCoordsSalesCombined(); track p.label) {
+                  <g class="sales-line__point-group">
+                    <circle class="sales-line__point"
+                      [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+                      fill="#fff" stroke="url(#gradLineSales)" stroke-width="3">
+                      <title>{{ p.label }} — Revenus : {{ p.value | number:'1.0-0' }} GNF</title>
+                    </circle>
+                    @if (p.value > 0) {
+                      <text class="sales-line__point-label"
+                        [attr.x]="p.x" [attr.y]="p.y - 14"
+                        text-anchor="middle">
+                        {{ p.value | number:'1.0-0' }}
+                      </text>
+                    }
+                  </g>
+                }
+
+                <!-- Points DÉPENSES -->
+                @for (p of pointCoordsExpensesCombined(); track p.label) {
+                  <g class="sales-line__point-group">
+                    <circle class="sales-line__point sales-line__point--expense"
+                      [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+                      fill="#fff" stroke="url(#gradLineExpense)" stroke-width="3">
+                      <title>{{ p.label }} — Dépenses : {{ p.value | number:'1.0-0' }} GNF</title>
+                    </circle>
+                    @if (p.value > 0) {
+                      <text class="sales-line__point-label sales-line__point-label--expense"
+                        [attr.x]="p.x" [attr.y]="p.y - 14"
+                        text-anchor="middle">
+                        {{ p.value | number:'1.0-0' }}
+                      </text>
+                    }
+                  </g>
+                }
+              </svg>
+
+              <div class="sales-line__x">
+                @for (m of salesByMonth(); track m.label) {
+                  <span class="sales-line__x-label">{{ m.label }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- ✅ Visites par mois (bar chart stylé) -->
+    <article class="chart-card chart-card--visits">
+      <header class="chart-card__head">
+        <div>
+          <h2>Visites par mois</h2>
+          <p>Nombre de visites en {{ currentYear }}</p>
+        </div>
+        <div class="chart-card__legend">
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--visit"></span>
+            Visites · <strong>{{ totalVisits() }}</strong>
+          </span>
+        </div>
+      </header>
+
+      <div class="chart-card__body">
+        @if (loading()) {
+          <div class="bar-chart-skeleton">
+            @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+              <span class="skeleton skeleton--bar" [style.height.%]="30 + (i * 7) % 70"></span>
+            }
+          </div>
+        } @else if (visitsByMonth().every(v => v.total === 0)) {
+          <p class="panel__empty">Aucune visite enregistrée cette année.</p>
+        } @else {
+          <div class="bar-chart">
+            <div class="bar-chart__y">
+              @for (tick of visitsYTicks(); track tick) {
+                <span class="bar-chart__y-tick">{{ tick | number:'1.0-0' }}</span>
+              }
+            </div>
+
+            <div class="bar-chart__plot">
+              <div class="bar-chart__grid">
+                @for (tick of visitsYTicks(); track tick) {
+                  <span class="bar-chart__grid-line"></span>
+                }
+              </div>
+
+              <div class="bar-chart__bars">
+                @for (v of visitsByMonth(); track v.label; let i = $index) {
+                  <div class="bar-chart__col">
+                    <div class="bar-chart__bar-wrap">
+                      @if (v.total > 0) {
+                        <span class="bar-chart__value">{{ v.total | number:'1.0-0' }}</span>
+                      }
+                      <div
+                        class="bar-chart__bar"
+                        [class.bar-chart__bar--empty]="v.total === 0"
+                        [class.bar-chart__bar--high]="v.total >= 10"
+                        [style.height.%]="visitBarHeight(v.total)"
+                        [style.animation-delay.ms]="i * 40"
+                        [attr.title]="v.label + ' — ' + v.total + ' visite' + (v.total > 1 ? 's' : '')">
+                        <span class="bar-chart__tooltip">
+                          {{ v.label }} : {{ v.total }} visite{{ v.total > 1 ? 's' : '' }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="bar-chart__x">
+              @for (v of visitsByMonth(); track v.label) {
+                <span class="bar-chart__x-label">{{ v.label }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== Grille 2 colonnes : Messages + Biens ===== -->
+  <div class="dashboard__grid">
+
+    <!-- Messages -->
+    <article class="panel">
+      <header class="panel__head">
+        <h2>Messages récents</h2>
+        <a routerLink="/admin/messages" class="panel__link">
+          Voir tout
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </header>
+
+      <div class="msg-filter">
+        <button
+          type="button"
+          class="msg-filter__tab"
+          [class.is-active]="messageFilter() === 'all'"
+          (click)="setFilter('all')">
+          Tous
+          <span class="msg-filter__count">{{ totalMessagesCount() }}</span>
+        </button>
+        <button
+          type="button"
+          class="msg-filter__tab"
+          [class.is-active]="messageFilter() === 'unread'"
+          [class.has-unread]="unreadMessagesCount() > 0"
+          (click)="setFilter('unread')">
+          Non lus
+          <span class="msg-filter__count">{{ unreadMessagesCount() }}</span>
+        </button>
+        <button
+          type="button"
+          class="msg-filter__tab"
+          [class.is-active]="messageFilter() === 'read'"
+          (click)="setFilter('read')">
+          Lus
+          <span class="msg-filter__count">{{ readMessagesCount() }}</span>
+        </button>
+      </div>
+
+      <div class="panel__body">
+        @if (loading()) {
+          <ul class="message-list">
+            @for (i of [1,2,3]; track i) {
+              <li class="message-item message-item--skeleton">
+                <div class="skeleton skeleton--avatar"></div>
+                <div class="message-item__body">
+                  <span class="skeleton skeleton--name"></span>
+                  <span class="skeleton skeleton--sm"></span>
+                  <span class="skeleton skeleton--lg"></span>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else if (filteredMessages().length === 0) {
+          <p class="panel__empty">
+            @switch (messageFilter()) {
+              @case ('unread') { Aucun message non lu. }
+              @case ('read')   { Aucun message lu pour le moment. }
+              @default         { Aucun message pour le moment. }
+            }
+          </p>
+        } @else {
+          <ul class="message-list">
+            @for (msg of filteredMessages(); track msg.id) {
+              <li class="message-item" [class.is-unread]="msg.lu !== true">
+
+                <div class="message-item__avatar">
+                  {{ (msg.nom ?? 'A').charAt(0).toUpperCase() }}
+                </div>
+
+                <div class="message-item__body">
+
+                  <div class="message-item__top">
+                    <strong>{{ msg.nom }}</strong>
+                    <span class="message-item__dot" [class.is-new]="msg.lu !== true"></span>
+                  </div>
+
+                  <p class="message-item__preview">{{ msg.message }}</p>
+
+                  @if (msg.bien) {
+                    <a class="message-item__bien"
+                       [routerLink]="['/biens', msg.bien.id]"
+                       target="_blank">
+
+                      <div class="message-item__bien-head">
+                        <span class="message-item__bien-title">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                          </svg>
+                          {{ msg.bien.title }}
+                        </span>
+                        @if (msg.bien.status) {
+                          <span class="message-item__bien-status"
+                                [class]="'message-item__bien-status--' + msg.bien.status.toLowerCase()">
+                            {{ statusLabel(msg.bien.status) }}
+                          </span>
+                        }
+                      </div>
+
+                      <div class="message-item__bien-meta">
+                        <span class="message-item__bien-meta-item">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                          </svg>
+                          {{ msg.bien.city }}
+                        </span>
+                        @if (msg.bien.surfaceM2) {
+                          <span class="message-item__bien-meta-item">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="3" y="3" width="18" height="18" rx="2"/>
+                              <path d="M3 9h18M9 21V9"/>
+                            </svg>
+                            {{ msg.bien.surfaceM2 }} m²
+                          </span>
+                        }
+                      </div>
+
+                      @if (msg.bien.priceGnf) {
+                        <div class="message-item__bien-price">
+                          {{ msg.bien.priceGnf | number:'1.0-0' }} GNF
+                          @if (msg.bien.status === 'A_LOUER' || msg.bien.status === 'LOUE') {
+                            <span class="message-item__bien-price-suffix">/mois</span>
+                          }
+                        </div>
+                      }
+
+                    </a>
+                  }
+
+                  @if (msg.telephone || msg.email) {
+                    <div class="message-item__actions">
+
+                      @if (msg.telephone) {
+                        <a [href]="'tel:' + msg.telephone"
+                           class="msg-action msg-action--call"
+                           title="Appeler {{ msg.nom }}">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                          </svg>
+                          <span>Appeler</span>
+                        </a>
+
+                        <a [href]="'https://wa.me/' + cleanPhone(msg.telephone) + '?text=' + whatsappText(msg)"
+                           target="_blank"
+                           rel="noopener"
+                           class="msg-action msg-action--whatsapp"
+                           title="WhatsApp">
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                          </svg>
+                          <span>WhatsApp</span>
+                        </a>
+                      }
+
+                      @if (msg.email) {
+                        <a [href]="'mailto:' + msg.email + '?subject=' + emailSubject(msg) + '&body=' + emailBody(msg)"
+                           class="msg-action msg-action--email"
+                           title="Envoyer un email à {{ msg.nom }}">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                          </svg>
+                          <span>Email</span>
+                        </a>
+                      }
+
+                      @if (msg.lu !== true) {
+                        <button type="button"
+                           class="msg-action msg-action--read"
+                           (click)="markAsRead(msg)"
+                           title="Marquer comme lu">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>Lu</span>
+                        </button>
+                      }
+                    </div>
+                  }
+
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </article>
+
+    <!-- Biens récents -->
+    <article class="panel">
+      <header class="panel__head">
+        <h2>Biens récents</h2>
+        <a routerLink="/admin/biens" class="panel__link">
+          Voir tout
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </header>
+      <div class="panel__body">
+        @if (loading()) {
+          <ul class="terrain-list">
+            @for (i of [1,2,3]; track i) {
+              <li class="terrain-item terrain-item--skeleton">
+                <div class="skeleton skeleton--thumb"></div>
+                <div class="terrain-item__info">
+                  <span class="skeleton skeleton--name"></span>
+                  <span class="skeleton skeleton--sm"></span>
+                </div>
+                <span class="skeleton skeleton--price"></span>
+              </li>
+            }
+          </ul>
+        } @else if (recentTerrains().length === 0) {
+          <p class="panel__empty">Aucun bien pour le moment.</p>
+        } @else {
+          <ul class="terrain-list">
+            @for (t of recentTerrains(); track t.id) {
+              <li class="terrain-item">
+                <div class="terrain-item__img">
+                  @if (t.image_url) {
+                    <img [src]="t.image_url" [alt]="t.title" />
+                  } @else {
+                    <span class="terrain-item__placeholder">🏞</span>
+                  }
+                </div>
+                <div class="terrain-item__info">
+                  <strong>{{ t.title }}</strong>
+                  <span>{{ t.city }} · {{ t.surface_m2 }} m²</span>
+                </div>
+                <span class="terrain-item__price">{{ t.price_gnf | number:'1.0-0' }} GNF</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== Actions rapides ===== -->
+  <div class="dashboard__quick">
+    <h2>Actions rapides</h2>
+    <div class="quick-grid">
+
+      <a routerLink="/admin/biens" class="quick-card">
+        <span class="quick-card__icon quick-card__icon--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </span>
+        <span class="quick-card__label">Ajouter un bien</span>
+      </a>
+
+      <a routerLink="/admin/projets" class="quick-card">
+        <span class="quick-card__icon quick-card__icon--accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </span>
+        <span class="quick-card__label">Ajouter un projet</span>
+      </a>
+
+      <a routerLink="/admin/clients" class="quick-card">
+        <span class="quick-card__icon quick-card__icon--purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <span class="quick-card__label">Gérer les clients</span>
+      </a>
+
+      <a routerLink="/admin/messages" class="quick-card">
+        <span class="quick-card__icon quick-card__icon--orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </span>
+        <span class="quick-card__label">Voir les messages</span>
+      </a>
+
+      <a routerLink="/admin/temoignages" class="quick-card">
+        <span class="quick-card__icon quick-card__icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <span class="quick-card__label">Gérer les témoignages</span>
+      </a>
+
+    </div>
+  </div>
+
+</section>

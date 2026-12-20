@@ -1,0 +1,290 @@
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.properties {
+  padding: $space-8 0;
+  background: $color-white;
+
+  /* ===== BARRE DE RECHERCHE ===== */
+  &__search {
+    @include container;
+    max-width: 1100px;
+    margin: 0 auto $space-7;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+
+    @media (max-width: $bp-sm) {
+      padding: 0;
+    }
+  }
+
+  /* ===== EN-TETE ===== */
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-6;
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: #0066B3;
+      margin: 0 auto $space-3;
+      position: relative;
+      padding-bottom: $space-3;
+      display: table;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+
+    p {
+      font-size: 15px;
+      color: $color-text-muted;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  }
+
+  /* ===== GRILLE ===== */
+  &__grid {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-5;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__loading-text {
+    text-align: center;
+    color: $color-text-muted;
+    font-size: 14px;
+    margin-top: $space-4;
+  }
+
+  /* ===== ETAT VIDE ===== */
+  &__empty {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $space-8 0;
+    gap: $space-3;
+
+    &-icon {
+      color: #dc2626;
+      opacity: 0.85;
+      margin-bottom: $space-2;
+    }
+
+    &-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: $color-text;
+      margin: 0;
+    }
+
+    &-text {
+      font-size: 15px;
+      color: $color-text-muted;
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0;
+    }
+  }
+
+  /* ===== ETAT ERREUR ===== */
+  &__state {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-8 0;
+    width: 100%;
+    text-align: center;
+
+    h3 {
+      color: #0066B3;
+      font-size: 20px;
+      margin-top: $space-3;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-size: 15px;
+      margin: $space-3 0;
+    }
+
+    &--error p {
+      color: #dc2626;
+    }
+  }
+
+  &__error-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: 800;
+  }
+
+  /* ===== BOUTONS ===== */
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 28px;
+
+    background: transparent;
+    color: red;
+    border: 2px solid red;
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(220, 38, 38, 0.25);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+/* ===== CARTES SQUELETTES ===== */
+
+.skeleton-card {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+  &__image {
+    width: 100%;
+    height: 220px;
+  }
+
+  &__content {
+    padding: 18px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+  }
+}
+
+.skeleton-line {
+  height: 13px;
+  margin-bottom: 14px;
+
+  &--title {
+    width: 75%;
+    height: 18px;
+  }
+
+  &--text {
+    width: 55%;
+  }
+
+  &--price {
+    width: 40%;
+    height: 16px;
+    margin-top: 20px;
+  }
+
+  &--small {
+    width: 30%;
+    margin: 0;
+  }
+}
+
+.skeleton-button {
+  width: 100px;
+  height: 35px;
+  border-radius: 20px;
+}
+
+/* ===== ANIMATION LUMINEUSE ===== */
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #e9edf2;
+  border-radius: 6px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 100%
+    );
+
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    left: 150%;
+  }
+}
+
+/* ===== ACCESSIBILITE ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+  }
+
+  .properties__retry {
+    transition: none;
+  }
+}

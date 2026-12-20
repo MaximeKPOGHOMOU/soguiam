@@ -1,0 +1,53 @@
+<section class="advantages">
+  <div class="advantages__head">
+    <h2>Pourquoi choisir notre service ?</h2>
+    <p>
+      De la première prise de contact à la remise des clés, nous vous accompagnons
+      à chaque étape avec transparence et professionnalisme.
+    </p>
+  </div>
+
+  <div class="advantages__inner">
+    @for (item of items; track item.title; let i = $index) {
+      <div class="advantages__item">
+        <span class="advantages__icon" aria-hidden="true">
+          @switch (item.icon) {
+            @case ('handshake') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2z"/>
+                <path d="M14 7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2"/>
+                <path d="M7 11l3 3-3 3"/>
+              </svg>
+            }
+            @case ('building') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                <path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h.01M15 17h.01"/>
+              </svg>
+            }
+            @case ('chart') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <path d="M7 15l4-4 4 4 5-6"/>
+              </svg>
+            }
+            @case ('headset') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+            }
+          }
+        </span>
+        <div class="advantages__text">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.subtitle }}</p>
+        </div>
+        @if (i < items.length - 1) {
+          <span class="advantages__separator" aria-hidden="true"></span>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<section class="login">
+  <div class="login__card">
+    <div class="login__brand">
+      <img src="assets/logo-soguiam.png" alt="SOGUIAM" class="login__logo" />
+    </div>
+
+    <h1>Espace administrateur</h1>
+    <p>Connectez-vous pour accéder au back-office.</p>
+
+    <form class="login__form" #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate>
+      <div class="login__field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email"
+               [(ngModel)]="model.email" #email="ngModel"
+               required email placeholder="admin@soguiam.com"
+               [class.is-invalid]="email.invalid && email.touched" />
+        @if (email.invalid && email.touched) {
+          <small class="login__error">Email invalide.</small>
+        }
+      </div>
+
+      <div class="login__field">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password"
+               [(ngModel)]="model.password" #password="ngModel"
+               required minlength="6" placeholder="••••••••"
+               [class.is-invalid]="password.invalid && password.touched" />
+        @if (password.invalid && password.touched) {
+          <small class="login__error">Mot de passe requis (6 caractères min).</small>
+        }
+      </div>
+
+      <button type="submit" class="login__submit" [disabled]="loading()">
+        @if (loading()) { Connexion... } @else { Se connecter }
+      </button>
+
+      @if (error()) {
+        <p class="login__global-error">{{ error() }}</p>
+      }
+    </form>
+  </div>
+</section>

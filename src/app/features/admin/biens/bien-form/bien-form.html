@@ -1,0 +1,437 @@
+@if (isVisible) {
+
+<div class="bien-modal-overlay" (click)="close()"></div>
+
+<div class="bien-modal">
+
+  <!-- Bouton Fermer -->
+  <button class="bien-modal__close" (click)="close()" aria-label="Fermer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  </button>
+
+  <!-- En-tête -->
+  <div class="bien-modal__header">
+    <div class="bien-modal__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </svg>
+    </div>
+    <div>
+      <h3>{{ isEditMode ? 'Modifier un bien' : 'Ajouter un bien' }}</h3>
+      <p class="bien-modal__subtitle">
+        {{ isEditMode
+        ? 'Modifiez les informations du bien. Le statut de publication est conservé.'
+        : 'Le bien sera enregistré comme brouillon. Publiez-le depuis la liste.' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="bien-modal__form">
+
+    <!-- SECTION 1 : Informations principales -->
+    <h4 class="bien-modal__section-title">Informations principales</h4>
+
+    <div class="bien-modal__grid">
+
+      <!-- Titre -->
+      <div class="bien-modal__input-group bien-modal__input-group--full">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Titre (Ex: Appartement 3 pièces à Sonfonia *)" [(ngModel)]="form.title"
+          name="title" required>
+      </div>
+
+      <!-- Type de bien -->
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+        </span>
+        <select [(ngModel)]="form.typeBien" name="typeBien" required (ngModelChange)="onTypeBienChange($event)">
+          <option value="TERRAIN">Terrain</option>
+          <option value="APPARTEMENT">Appartement</option>
+          <option value="MAISON">Maison</option>
+          <option value="VILLA">Villa</option>
+          <option value="BUREAU">Bureau</option>
+          <option value="MAGASIN">Magasin</option>
+        </select>
+      </div>
+
+      <!-- Statut -->
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </span>
+        <select [(ngModel)]="form.status" name="status" required>
+          <option value="" disabled>Sélectionnez un statut</option>
+          <option value="A_VENDRE">À vendre</option>
+          <option value="A_LOUER">À louer</option>
+        </select>
+      </div>
+
+      <!-- Localisation (ville) -->
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Localisation (Ex: Sonfonia, Conakry *)" [(ngModel)]="form.city" name="city"
+          required>
+      </div>
+
+      <!-- Superficie -->
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+          </svg>
+        </span>
+        <input type="number" placeholder="Superficie en m² (ex: 1000)" [(ngModel)]="form.surfaceM2" name="surfaceM2"
+          required min="1">
+      </div>
+
+      <!-- Prix -->
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </span>
+        <input type="number" [placeholder]="form.status === 'A_LOUER'
+            ? 'Loyer mensuel en GNF (ex: 2 500 000)'
+            : 'Prix de vente en GNF (ex: 850 000 000)'" [(ngModel)]="form.priceGnf" name="priceGnf" required min="0">
+      </div>
+
+      <!-- Description -->
+      <div class="bien-modal__input-group bien-modal__input-group--full">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Description (Ex: Appartement lumineux avec vue sur la mer)"
+          [(ngModel)]="form.imageAlt" name="imageAlt">
+      </div>
+    </div>
+
+    <!-- SECTION : Caractéristiques dynamiques -->
+    @if (champsDisponibles.length > 0) {
+    <h4 class="bien-modal__section-title">Caractéristiques</h4>
+    <div class="bien-modal__grid">
+      @for (champ of champsDisponibles; track champ.key) {
+
+      @if (champ.type === 'number') {
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+        </span>
+        <input type="number" [placeholder]="champ.label" [name]="champ.key" [min]="champ.min ?? 0"
+          [ngModel]="getChampValue(champ.key)" (ngModelChange)="setChampValue(champ.key, $event)">
+      </div>
+      }
+
+      @if (champ.type === 'text') {
+      <div class="bien-modal__input-group">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </span>
+        <input type="text" [placeholder]="champ.placeholder ?? champ.label" [name]="champ.key"
+          [ngModel]="getChampValue(champ.key)" (ngModelChange)="setChampValue(champ.key, $event)">
+      </div>
+      }
+
+      @if (champ.type === 'boolean') {
+      <label class="bien-modal__checkbox">
+        <input type="checkbox" [name]="champ.key" [ngModel]="getChampValue(champ.key) === true"
+          (ngModelChange)="setChampValue(champ.key, $event)">
+        <span class="bien-modal__checkbox-label">{{ champ.label }}</span>
+      </label>
+      }
+      }
+    </div>
+    }
+
+
+<!-- SECTION 2 : MÉDIAS -->
+<h4 class="bien-modal__section-title">Médias</h4>
+
+<!-- IMAGE PRINCIPALE -->
+<div class="bien-modal__file">
+
+  <label class="bien-modal__file-label" for="bien-main-image">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </svg>
+    Image principale *
+  </label>
+
+  <div class="bien-modal__photo-picker">
+    <input
+      id="bien-main-image"
+      type="file"
+      accept="image/*"
+      (change)="onImageSelected($event)"
+    />
+
+    <label for="bien-main-image" class="bien-modal__photo-button">
+      Choisir une image
+    </label>
+
+    <span class="bien-modal__photo-count">
+      {{ selectedImage ? '1 image sélectionnée' : 'Aucune image sélectionnée' }}
+    </span>
+  </div>
+
+</div>
+
+<!-- AUTRES PHOTOS -->
+<div class="bien-modal__file">
+
+  <label class="bien-modal__file-label" for="bien-extra-photos">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.5" />
+      <polyline points="21 15 16 10 5 21" />
+    </svg>
+    Autres photos
+  </label>
+
+  <div class="bien-modal__photo-picker">
+    <input
+      id="bien-extra-photos"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+      (change)="onPhotosSelected($event)"
+    />
+
+    <label for="bien-extra-photos" class="bien-modal__photo-button">
+      Choisir des photos
+    </label>
+
+    <span class="bien-modal__photo-count">
+      {{ selectedPhotos.length > 0
+        ? selectedPhotos.length + ' photo(s) sélectionnée(s)'
+        : 'Aucune photo sélectionnée' }}
+    </span>
+  </div>
+
+  <small class="bien-modal__file-help">
+    Vous pouvez sélectionner plusieurs images simultanément.
+  </small>
+
+</div>
+
+<!-- VIDÉOS -->
+<div class="bien-modal__file">
+
+  <label class="bien-modal__file-label" for="bien-videos">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="23 7 16 12 23 17 23 7" />
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+    </svg>
+    Vidéos
+  </label>
+
+  <div class="bien-modal__photo-picker">
+    <input
+      id="bien-videos"
+      type="file"
+      accept="video/*"
+      multiple
+      (change)="onVideosSelected($event)"
+    />
+
+    <label for="bien-videos" class="bien-modal__photo-button">
+      Choisir des vidéos
+    </label>
+
+    <span class="bien-modal__photo-count">
+      {{ selectedVideos.length > 0
+        ? selectedVideos.length + ' vidéo(s) sélectionnée(s)'
+        : 'Aucune vidéo sélectionnée' }}
+    </span>
+  </div>
+
+</div>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3 : Localisation                                      -->
+    <!-- ============================================================ -->
+    <h4 class="bien-modal__section-title">Localisation</h4>
+
+    <!-- BARRE UNIFIÉE : GPS + Recherche + Champ -->
+    <div class="bien-modal__location-bar">
+
+      <button type="button" class="bien-modal__btn bien-modal__btn--geoloc" (click)="useMyLocation()"
+        [disabled]="locating || searching">
+        @if (locating) {
+        <span class="bien-modal__spinner"></span>
+        } @else {
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </svg>
+        }
+        GPS
+      </button>
+
+
+      <div class="bien-modal__input-group bien-modal__input-group--full">
+        <span class="bien-modal__input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Rechercher une adresse (Ex: Sonfonia, Conakry)" [(ngModel)]="searchQuery"
+          name="searchQuery" (keydown.enter)="searchAddress($event)" />
+      </div>
+
+      <button type="button" class="bien-modal__btn bien-modal__btn--search" (click)="searchAddress($event)"
+        [disabled]="searching || locating">
+        @if (searching) {
+        <span class="bien-modal__spinner"></span>
+        } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        }
+        Rechercher
+      </button>
+
+    </div>
+
+    <!-- CARTE DES COORDONNÉES -->
+    <div class="bien-modal__coords-card">
+      <div class="bien-modal__coords-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span>Coordonnées du bien</span>
+      </div>
+      <div class="bien-modal__coords-grid">
+        <div class="bien-modal__coord-item">
+          <span class="bien-modal__coord-label">Latitude</span>
+          <span class="bien-modal__coord-value">{{ form.latitude | number:'1.6-6' }}</span>
+        </div>
+        <div class="bien-modal__coord-item">
+          <span class="bien-modal__coord-label">Longitude</span>
+          <span class="bien-modal__coord-value">{{ form.longitude | number:'1.6-6' }}</span>
+        </div>
+        @if (gpsAccuracy) {
+        <div class="bien-modal__coord-item">
+          <span class="bien-modal__coord-label">Précision GPS</span>
+          <span class="bien-modal__coord-value bien-modal__coord-value--accuracy">
+            {{ gpsAccuracy }} m
+          </span>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Message d'état -->
+    @if (searchMessage) {
+    <p class="bien-modal__search-message" [class.bien-modal__search-message--error]="searchError">
+      {{ searchMessage }}
+    </p>
+    }
+
+    <!-- Astuce -->
+    <p class="bien-modal__hint">
+      💡 Vous pouvez aussi cliquer directement sur la carte pour ajuster la position.
+    </p>
+
+    <!-- CARTE -->
+    <div id="bien-map" class="bien-modal__map"></div>
+
+    <!-- CHAMP RAYON -->
+    <div class="bien-modal__input-group" style="margin-top: 12px;">
+      <span class="bien-modal__input-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </span>
+      <input type="number" placeholder="Rayon approximatif en mètres (ex: 100)" [(ngModel)]="form.rayonM" name="rayonM"
+        min="10" max="5000" (ngModelChange)="updateCircleRadius($event)" />
+    </div>
+
+    <!-- Message formulaire -->
+    @if (formMessage) {
+    <p class="bien-modal__message">{{ formMessage }}</p>
+    }
+
+    <!-- Boutons -->
+    <div class="bien-modal__actions">
+      <button type="button" class="bien-modal__btn bien-modal__btn--cancel" (click)="close()" [disabled]="saving">
+        Annuler
+      </button>
+      <button type="button" class="bien-modal__btn bien-modal__btn--submit" (click)="onSubmit()" [disabled]="saving">
+        @if (saving) {
+        <span class="bien-modal__spinner"></span>
+        {{ isEditMode ? 'Mise à jour...' : 'Enregistrement...' }}
+        } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+        {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+        }
+      </button>
+    </div>
+
+  </div>
+
+  <p class="bien-modal__footer">
+    Les champs marqués d'un * sont obligatoires.
+  </p>
+</div>
+}

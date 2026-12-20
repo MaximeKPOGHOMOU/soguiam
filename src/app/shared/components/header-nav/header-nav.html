@@ -1,0 +1,97 @@
+<header class="header" [class.header--menu-open]="menuOpen()">
+  <div class="header__inner">
+    
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo" [class.header__logo--hidden]="menuOpen()" (click)="closeMenu()">
+      <img src="assets/logo-soguiam.png" alt="SOGUIAM" class="header__logo-img" />
+    </a>
+
+    <!-- Téléphone (visible uniquement quand le menu mobile est ouvert) -->
+    <a href="tel:+224621712271" class="header__phone" [class.header__phone--visible]="menuOpen()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>+224 622 25 08 66 | 626 91 22 40</span>
+    </a>
+
+    <!-- Burger / Croix (uniquement mobile) -->
+    <button class="burger" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Menu">
+      @if (!menuOpen()) {
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      }
+      @if (menuOpen()) {
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"></line>
+    <line x1="6" y1="6" x2="18" y2="18"></line>
+  </svg>
+}
+    </button>
+
+    <!-- 👇 NAVIGATION PC (6 ONGLETS) - Caché sur mobile 👇 -->
+    <nav class="header__desktop-nav">
+      <ul>
+        @for (item of items; track item.path) {
+          <li>
+            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.path === '/' }">
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- 👇 MÉGA-MENU MOBILE - Caché sur PC 👇 -->
+    <nav class="header__mobile-nav" [class.is-open]="menuOpen()">
+      <!-- Section : Navigation -->
+      <div class="nav-section">
+        <p class="nav-section__title">Navigation</p>
+        <ul class="nav-section__list nav-section__list--2cols">
+          @for (item of items; track item.path) {
+            <li>
+              <a [routerLink]="item.path" routerLinkActive="active" (click)="closeMenu()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Section : Nos villes -->
+      <div class="nav-section">
+        <p class="nav-section__title">Nos villes</p>
+        <ul class="nav-section__list nav-section__list--3cols">
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Conakry</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kindia</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Boffa</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Labé</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Forécariah</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Guéckédou</a></li>
+        </ul>
+      </div>
+
+      <!-- Section : Services -->
+      <div class="nav-section">
+        <p class="nav-section__title">Services</p>
+        <ul class="nav-section__list nav-section__list--2cols">
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg> Lotissement & Foncier</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Achats & Ventes</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Promotion immobilière</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Location & Gestion</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Conseil investissement</a></li>
+          <li><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Construction</a></li>
+        </ul>
+      </div>
+
+      <!-- Bouton final -->
+      <a routerLink="/contact" class="header__nav-cta" (click)="closeMenu()">
+        Discuter d'un projet
+      </a>
+    </nav>
+
+    <!-- CTA desktop -->
+    <a routerLink="/contact" class="header__cta" (click)="closeMenu()">Discuter d'un projet</a>
+  </div>
+</header>

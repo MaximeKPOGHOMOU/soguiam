@@ -31,28 +31,41 @@
     </div>
 
     <!-- Type de bien -->
-    <div class="field custom-select" [class.custom-select--up]="upDropdowns.includes('type')">
-      <span class="field__icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/></svg>
-      </span>
-      <div class="custom-select__trigger" [class.is-open]="openDropdown === 'type'" (click)="toggleDropdown('type', $event)" tabindex="0">
-        <span>{{ selectedType || 'Type de bien' }}</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-      @if (openDropdown === 'type') {
-        <ul class="custom-select__options">
-          <li class="search-inner">
-            <input type="text" placeholder="Rechercher un type..." [(ngModel)]="searchType" name="searchType" (click)="$event.stopPropagation()">
-          </li>
-          @for (type of filteredTypes; track type) {
-            <li (click)="selectOption('type', type, $event)" [class.selected]="selectedType === type">{{ type }}</li>
-          }
-          @if (filteredTypes.length === 0) {
-            <li class="no-result">Aucun type trouvé</li>
-          }
-        </ul>
+  <!-- Type de bien -->
+<div class="field custom-select" [class.custom-select--up]="upDropdowns.includes('type')">
+  <span class="field__icon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+      <path d="M9 22v-4h6v4"/>
+    </svg>
+  </span>
+  <div class="custom-select__trigger"
+       [class.is-open]="openDropdown === 'type'"
+       (click)="toggleDropdown('type', $event)" tabindex="0">
+    <span>{{ selectedTypeLabel || 'Type de bien' }}</span>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+  @if (openDropdown === 'type') {
+    <ul class="custom-select__options">
+      <li class="search-inner">
+        <input type="text" placeholder="Rechercher un type..."
+               [(ngModel)]="searchType" name="searchType"
+               (click)="$event.stopPropagation()">
+      </li>
+      @for (type of filteredTypes; track type.value) {
+        <li (click)="selectOption('type', type.value, $event)"
+            [class.selected]="selectedType === type.value">
+          {{ type.label }}
+        </li>
       }
-    </div>
+      @if (filteredTypes.length === 0) {
+        <li class="no-result">Aucun type trouvé</li>
+      }
+    </ul>
+  }
+</div>
 
     <!-- Superficie -->
     <div class="field custom-select" [class.custom-select--up]="upDropdowns.includes('surface')">

@@ -72,7 +72,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     children: adminRoutes,
-    data: { title: 'Administration' }
+    data: { title: 'Admin' }
   },
 
   // ===== PAGE INCONNUE =====

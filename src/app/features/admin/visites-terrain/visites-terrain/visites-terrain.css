@@ -63,10 +63,10 @@
   box-shadow: 0 8px 24px rgba(15, 23, 42, .1);
 }
 
-.vt__stat:nth-child(1) { border-left-color: #475569; } /* Total — slate */
-.vt__stat:nth-child(2) { border-left-color: #3b82f6; } /* Planifiées — blue */
-.vt__stat:nth-child(3) { border-left-color: #10b981; } /* Réalisées — green */
-.vt__stat:nth-child(4) { border-left-color: #f97316; } /* Ventes — accent */
+.vt__stat:nth-child(1) { border-left-color: #475569; }
+.vt__stat:nth-child(2) { border-left-color: #3b82f6; }
+.vt__stat:nth-child(3) { border-left-color: #10b981; }
+.vt__stat:nth-child(4) { border-left-color: #f97316; }
 
 .vt__stat--skeleton {
   pointer-events: none;
@@ -139,7 +139,7 @@
   box-shadow: 0 3px 10px rgba(0, 102, 179, .25);
 }
 
-/* ============ RECHERCHE — segment bleu intégré au champ ============ */
+/* ============ RECHERCHE ============ */
 .vt__search-wrap {
   position: relative;
   flex-shrink: 0;
@@ -161,8 +161,8 @@
   width: 40px;
   padding: 10px;
   box-sizing: border-box;
-  background: #0066B3;         /* ⬅️ segment gauche bleu du champ */
-  color: #fff;                 /* ⬅️ loupe blanche */
+  background: #0066B3;
+  color: #fff;
   pointer-events: none;
   display: block;
 }
@@ -178,7 +178,7 @@
   outline: none;
 }
 
-/* ============ LIST — 2 cartes / ligne ============ */
+/* ============ LIST ============ */
 .vt__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -212,6 +212,7 @@
   display: flex;
   flex-direction: column;
   transition: transform .2s ease, box-shadow .2s ease;
+  min-width: 0;
 }
 .vt-card:hover {
   transform: translateY(-2px);
@@ -248,13 +249,26 @@
 }
 .vt-card__city svg { width: 12px; height: 12px; flex-shrink: 0; }
 
+/* ✅ CORPS : infos à gauche + anneau à droite */
 .vt-card__body {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vt-card__body-main {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 14px;
   flex: 1;
+  min-width: 0;
 }
+
 .vt-card__row {
   display: flex;
   align-items: flex-start;
@@ -394,7 +408,7 @@
   box-shadow: 0 0 0 3px rgba(0, 102, 179, .1);
 }
 
-/* ============ SKELETON (affichage fantôme) ============ */
+/* ============ SKELETON ============ */
 .skeleton {
   display: block;
   border-radius: 6px;
@@ -434,6 +448,10 @@
   border-color: rgba(0, 102, 179, .2);
   border-top-color: #0066B3;
 }
+.vt-spinner--dark {
+  border-color: rgba(15, 23, 42, .2);
+  border-top-color: #475569;
+}
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -467,7 +485,6 @@
   overflow-x: hidden;
   box-shadow: 0 20px 60px rgba(15, 23, 42, .3);
   animation: modal-slide-up .25s cubic-bezier(.4, 0, .2, 1);
-
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -645,8 +662,125 @@
   color: #0066B3;
 }
 
+/* ============ CHARGER PLUS ============ */
+.vt__load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 20px 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .06);
+}
+
+.vt__load-more-info {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}
+.vt__load-more-info strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.vt__load-more-remaining {
+  color: #0066B3;
+  font-weight: 600;
+}
+
+.vt__load-more-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.vt__load-more .vt__btn {
+  padding: 10px 20px;
+  font-size: 13px;
+  height: 42px;
+}
+.vt__load-more .vt__btn svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* ============================================================
-   ============ RESPONSIVE MOBILE ============
+   ✅ ANNEAU COMPTE À REBOURS — 1 SEUL BLOC
+   ============================================================ */
+.vt-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vt-ring__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.vt-ring__track {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 4;
+}
+
+.vt-ring__progress {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke .3s ease;
+}
+
+.vt-ring__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  text-align: center;
+  padding: 10px;
+  pointer-events: none;
+}
+
+.vt-ring__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.vt-ring--blue   .vt-ring__progress { stroke: #2563eb; }
+.vt-ring--blue   .vt-ring__text     { color: #2563eb; }
+
+.vt-ring--orange .vt-ring__progress { stroke: #f97316; }
+.vt-ring--orange .vt-ring__text     { color: #ea580c; }
+
+.vt-ring--green  .vt-ring__progress { stroke: #10b981; }
+.vt-ring--green  .vt-ring__text     { color: #059669; font-size: 32px; }
+
+.vt-ring--gray   .vt-ring__progress { stroke: #cbd5e1; }
+.vt-ring--gray   .vt-ring__text     { color: #94a3b8; }
+
+.vt-ring--red    .vt-ring__progress { stroke: #ef4444; }
+.vt-ring--red    .vt-ring__text     { color: #dc2626; font-size: 32px; }
+
+/* ============================================================
+   RESPONSIVE MOBILE
    ============================================================ */
 @media (max-width: 640px) {
   .vt {
@@ -701,7 +835,6 @@
     flex-shrink: 0;
   }
 
-  /* Recherche mobile */
   .vt__search-wrap {
     width: 100%;
     min-width: 0;
@@ -712,7 +845,7 @@
   }
   .vt__search {
     padding: 10px 14px 10px 12px;
-    font-size: 16px; /* évite le zoom iOS */
+    font-size: 16px;
   }
 
   .vt__list {
@@ -732,6 +865,30 @@
     font-size: 11px;
   }
   .vt-card__value { font-size: 12px; }
+
+  /* ✅ CORPS : infos à gauche, anneau à droite */
+  .vt-card__body {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .vt-card__body-main {
+    gap: 6px;
+  }
+
+  /* ✅ Anneau plus petit sur mobile */
+  .vt-ring {
+    width: 80px;
+    height: 80px;
+  }
+  .vt-ring__text {
+    font-size: 10px;
+    padding: 8px;
+  }
+  .vt-ring--green .vt-ring__text,
+  .vt-ring--red   .vt-ring__text {
+    font-size: 24px;
+  }
 
   .vt-card__actions { gap: 8px; }
   .vt-card__actions .vt__btn {
@@ -783,10 +940,42 @@
     padding: 11px 12px;
     font-size: 14px;
   }
+
+  .vt__load-more {
+    padding: 16px 12px;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .vt__load-more-info {
+    font-size: 12px;
+  }
+  .vt__load-more-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .vt__load-more .vt__btn {
+    width: 100%;
+    height: 46px;
+    font-size: 14px;
+  }
 }
 
 /* ============ TRÈS PETITS ÉCRANS (≤ 380px) ============ */
 @media (max-width: 380px) {
   .vt__stats { grid-template-columns: 1fr; }
   .vt__stat { padding: 12px 14px; }
+
+  /* ✅ Anneau encore plus petit */
+  .vt-ring {
+    width: 68px;
+    height: 68px;
+  }
+  .vt-ring__text {
+    font-size: 9px;
+    padding: 6px;
+  }
+  .vt-ring--green .vt-ring__text,
+  .vt-ring--red   .vt-ring__text {
+    font-size: 20px;
+  }
 }

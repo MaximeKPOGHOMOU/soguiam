@@ -74,21 +74,22 @@
     }
   }
 
-  &__fav {
+  /* ✅ Bouton partage (remplace le favori) */
+  &__share {
     position: absolute;
     top: $space-3;
     right: $space-3;
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, .9);
     border: none;
     color: $color-text-muted;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color .2s, background .2s;
+    transition: color .2s, background .2s, transform .2s, box-shadow .2s;
     z-index: 2;
 
     svg {
@@ -97,11 +98,15 @@
       fill: none;
     }
 
-    &.is-active {
-      color: $color-accent;
-      background: $color-white;
+    &:hover {
+      background: $color-accent;
+      color: $color-white;
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba($color-accent, .3);
+    }
 
-      svg { fill: $color-accent; }
+    &:active {
+      transform: scale(.96);
     }
   }
 

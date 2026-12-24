@@ -35,7 +35,7 @@
       }
     } @else {
       @for (stat of stats(); track stat.label) {
-        <article class="stat-card" [class]="'stat-card--' + stat.color">
+       <article [class]="'stat-card stat-card--' + stat.color">
           <div class="stat-card__top">
             <span class="stat-card__icon" aria-hidden="true">
               @switch (stat.icon) {
@@ -47,6 +47,18 @@
                 @case ('projet') {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                }
+                @case ('realisation') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <line x1="9" y1="6" x2="9" y2="6.01"/>
+                    <line x1="15" y1="6" x2="15" y2="6.01"/>
+                    <line x1="9" y1="10" x2="9" y2="10.01"/>
+                    <line x1="15" y1="10" x2="15" y2="10.01"/>
+                    <line x1="9" y1="14" x2="9" y2="14.01"/>
+                    <line x1="15" y1="14" x2="15" y2="14.01"/>
+                    <path d="M10 22v-4h4v4"/>
                   </svg>
                 }
                 @case ('message') {
@@ -79,12 +91,12 @@
   <!-- ===== Graphiques ===== -->
   <div class="dashboard__charts">
 
-    <!-- Line chart : Activité mensuelle -->
+    <!-- Line chart : Activité mensuelle (3 séries) -->
     <article class="chart-card">
       <header class="chart-card__head">
         <div>
           <h2>Activité mensuelle</h2>
-          <p>Biens et clients ajoutés en {{ currentYear }}</p>
+          <p>Biens, clients et réalisations ajoutés en {{ currentYear }}</p>
         </div>
         <div class="chart-card__legend">
           <span class="chart-card__legend-item">
@@ -94,6 +106,10 @@
           <span class="chart-card__legend-item">
             <span class="chart-card__legend-dot chart-card__legend-dot--client"></span>
             Clients
+          </span>
+          <span class="chart-card__legend-item">
+            <span class="chart-card__legend-dot chart-card__legend-dot--realisation"></span>
+            Réalisations
           </span>
         </div>
       </header>
@@ -127,9 +143,10 @@
                 viewBox="0 0 1200 320"
                 preserveAspectRatio="none"
                 role="img"
-                aria-label="Évolution mensuelle des biens et des clients">
+                aria-label="Évolution mensuelle des biens, des clients et des réalisations">
 
                 <defs>
+                  <!-- Biens (orange) -->
                   <linearGradient id="gradLineBiens" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%"   stop-color="#f97316"/>
                     <stop offset="50%"  stop-color="#fb923c"/>
@@ -139,6 +156,8 @@
                     <stop offset="0%"   stop-color="#f97316" stop-opacity=".35"/>
                     <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
                   </linearGradient>
+
+                  <!-- Clients (bleu) -->
                   <linearGradient id="gradLineClients" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%"   stop-color="#3b82f6"/>
                     <stop offset="50%"  stop-color="#60a5fa"/>
@@ -148,16 +167,32 @@
                     <stop offset="0%"   stop-color="#3b82f6" stop-opacity=".35"/>
                     <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
                   </linearGradient>
+
+                  <!-- Réalisations (vert) -->
+                  <linearGradient id="gradLineRealisations" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#10b981"/>
+                    <stop offset="50%"  stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                  <linearGradient id="gradAreaRealisations" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#10b981" stop-opacity=".35"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                  </linearGradient>
+
                   <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
                     <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity=".12"/>
                   </filter>
                 </defs>
 
+                <!-- Aires -->
                 <path class="line-chart__area line-chart__area--biens"
                   [attr.d]="areaPath(monthlyData(), 'value')" fill="url(#gradAreaBiens)"/>
                 <path class="line-chart__area line-chart__area--clients"
                   [attr.d]="areaPath(monthlyData(), 'clients')" fill="url(#gradAreaClients)"/>
+                <path class="line-chart__area line-chart__area--realisations"
+                  [attr.d]="areaPath(monthlyData(), 'realisations')" fill="url(#gradAreaRealisations)"/>
 
+                <!-- Lignes -->
                 <path class="line-chart__line line-chart__line--biens"
                   [attr.d]="linePath(monthlyData(), 'value')"
                   fill="none" stroke="url(#gradLineBiens)" stroke-width="3.5"
@@ -166,7 +201,12 @@
                   [attr.d]="linePath(monthlyData(), 'clients')"
                   fill="none" stroke="url(#gradLineClients)" stroke-width="3.5"
                   stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"/>
+                <path class="line-chart__line line-chart__line--realisations"
+                  [attr.d]="linePath(monthlyData(), 'realisations')"
+                  fill="none" stroke="url(#gradLineRealisations)" stroke-width="3.5"
+                  stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"/>
 
+                <!-- Points Biens -->
                 @for (p of pointCoords(monthlyData(), 'value'); track p.label) {
                   <g class="line-chart__point-group">
                     <circle class="line-chart__point line-chart__point--biens"
@@ -182,12 +222,29 @@
                   </g>
                 }
 
+                <!-- Points Clients -->
                 @for (p of pointCoords(monthlyData(), 'clients'); track p.label) {
                   <g class="line-chart__point-group">
                     <circle class="line-chart__point line-chart__point--clients"
                       [attr.cx]="p.x" [attr.cy]="p.y" r="5"
                       fill="#fff" stroke="url(#gradLineClients)" stroke-width="3">
                       <title>{{ p.label }} — Clients : {{ p.value }}</title>
+                    </circle>
+                    @if (p.value > 0) {
+                      <text class="line-chart__point-label"
+                        [attr.x]="p.x" [attr.y]="p.y - 14"
+                        text-anchor="middle">{{ p.value }}</text>
+                    }
+                  </g>
+                }
+
+                <!-- Points Réalisations -->
+                @for (p of pointCoords(monthlyData(), 'realisations'); track p.label) {
+                  <g class="line-chart__point-group">
+                    <circle class="line-chart__point line-chart__point--realisations"
+                      [attr.cx]="p.x" [attr.cy]="p.y" r="5"
+                      fill="#fff" stroke="url(#gradLineRealisations)" stroke-width="3">
+                      <title>{{ p.label }} — Réalisations : {{ p.value }}</title>
                     </circle>
                     @if (p.value > 0) {
                       <text class="line-chart__point-label"
@@ -264,7 +321,7 @@
       </div>
     </article>
 
-    <!-- ✅ Ventes + Dépenses par mois (courbe combinée) -->
+    <!-- Ventes + Dépenses par mois -->
     <article class="chart-card chart-card--sales">
       <header class="chart-card__head">
         <div>
@@ -336,7 +393,6 @@
                   </filter>
                 </defs>
 
-                <!-- Aire + courbe VENTES -->
                 <path class="sales-line__area"
                   [attr.d]="areaPathSalesCombined()"
                   fill="url(#gradAreaSales)"/>
@@ -349,7 +405,6 @@
                   stroke-linejoin="round"
                   filter="url(#softShadowSales)"/>
 
-                <!-- Aire + courbe DÉPENSES -->
                 <path class="sales-line__area"
                   [attr.d]="areaPathExpensesCombined()"
                   fill="url(#gradAreaExpense)"/>
@@ -362,7 +417,6 @@
                   stroke-linejoin="round"
                   filter="url(#softShadowSales)"/>
 
-                <!-- Points VENTES -->
                 @for (p of pointCoordsSalesCombined(); track p.label) {
                   <g class="sales-line__point-group">
                     <circle class="sales-line__point"
@@ -380,7 +434,6 @@
                   </g>
                 }
 
-                <!-- Points DÉPENSES -->
                 @for (p of pointCoordsExpensesCombined(); track p.label) {
                   <g class="sales-line__point-group">
                     <circle class="sales-line__point sales-line__point--expense"
@@ -410,7 +463,7 @@
       </div>
     </article>
 
-    <!-- ✅ Visites par mois (bar chart stylé) -->
+    <!-- Visites par mois -->
     <article class="chart-card chart-card--visits">
       <header class="chart-card__head">
         <div>
@@ -686,57 +739,74 @@
       </div>
     </article>
 
-    <!-- Biens récents -->
-    <article class="panel">
-      <header class="panel__head">
-        <h2>Biens récents</h2>
-        <a routerLink="/admin/biens" class="panel__link">
-          Voir tout
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
-      </header>
-      <div class="panel__body">
-        @if (loading()) {
-          <ul class="terrain-list">
-            @for (i of [1,2,3]; track i) {
-              <li class="terrain-item terrain-item--skeleton">
-                <div class="skeleton skeleton--thumb"></div>
-                <div class="terrain-item__info">
-                  <span class="skeleton skeleton--name"></span>
-                  <span class="skeleton skeleton--sm"></span>
-                </div>
-                <span class="skeleton skeleton--price"></span>
-              </li>
-            }
-          </ul>
-        } @else if (recentTerrains().length === 0) {
-          <p class="panel__empty">Aucun bien pour le moment.</p>
-        } @else {
-          <ul class="terrain-list">
-            @for (t of recentTerrains(); track t.id) {
-              <li class="terrain-item">
-                <div class="terrain-item__img">
-                  @if (t.image_url) {
-                    <img [src]="t.image_url" [alt]="t.title" />
-                  } @else {
-                    <span class="terrain-item__placeholder">🏞</span>
-                  }
-                </div>
-                <div class="terrain-item__info">
-                  <strong>{{ t.title }}</strong>
-                  <span>{{ t.city }} · {{ t.surface_m2 }} m²</span>
-                </div>
-                <span class="terrain-item__price">{{ t.price_gnf | number:'1.0-0' }} GNF</span>
-              </li>
-            }
-          </ul>
+<!-- Visites programmées -->
+<article class="panel visit-panel">
+  <header class="panel__head">
+    <h2>Visites programmées</h2>
+    <a routerLink="/admin/visites" class="panel__link">
+      Voir tout
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    </a>
+  </header>
+  <div class="panel__body">
+    @if (loading()) {
+      <ul class="terrain-list">
+        @for (i of [1,2,3]; track i) {
+          <li class="terrain-item terrain-item--skeleton">
+            <div class="skeleton skeleton--thumb"></div>
+            <div class="terrain-item__info">
+              <span class="skeleton skeleton--name"></span>
+              <span class="skeleton skeleton--sm"></span>
+            </div>
+            <span class="skeleton skeleton--price"></span>
+          </li>
         }
-      </div>
-    </article>
+      </ul>
+    } @else if (recentVisites().length === 0) {
+      <p class="panel__empty">Aucune visite programmée.</p>
+    } @else {
+      <ul class="terrain-list">
+        @for (v of recentVisites(); track v.id) {
+          <li class="terrain-item">
+
+            <!-- ✅ Compte à rebours texte (sans cercle) -->
+            <span class="visit-countdown"
+                  [class.visit-countdown--soon]="visitCountdown(v).isSoon"
+                  [class.visit-countdown--past]="visitCountdown(v).isPast">
+              {{ visitCountdown(v).short }}
+            </span>
+
+            <div class="terrain-item__img">
+              @if (v.bien?.imageUrl) {
+                <img [src]="v.bien.imageUrl" [alt]="v.bien?.title" />
+              } @else {
+                <span class="terrain-item__placeholder">🏞</span>
+              }
+            </div>
+
+            <div class="terrain-item__info">
+              <strong>{{ v.bien?.title ?? 'Bien' }}</strong>
+              <span>
+                {{ v.date_visite | date:'dd/MM/yyyy HH:mm' }}
+                @if (v.bien?.city) { · {{ v.bien.city }} }
+              </span>
+            </div>
+
+            <span class="terrain-item__price"
+      [class.terrain-item__price--soon]="visitCountdown(v).isSoon"
+      [class.terrain-item__price--past]="visitCountdown(v).isPast">
+  {{ visitCountdown(v).label }}
+</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</article>
   </div>
 
   <!-- ===== Actions rapides ===== -->
@@ -753,13 +823,13 @@
         <span class="quick-card__label">Ajouter un bien</span>
       </a>
 
-      <a routerLink="/admin/projets" class="quick-card">
+      <a routerLink="/admin/realisations" class="quick-card">
         <span class="quick-card__icon quick-card__icon--accent">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
         </span>
-        <span class="quick-card__label">Ajouter un projet</span>
+        <span class="quick-card__label">Gérer les réalisations</span>
       </a>
 
       <a routerLink="/admin/clients" class="quick-card">
@@ -784,14 +854,15 @@
         <span class="quick-card__label">Voir les messages</span>
       </a>
 
-      <a routerLink="/admin/temoignages" class="quick-card">
-        <span class="quick-card__icon quick-card__icon--green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-        </span>
-        <span class="quick-card__label">Gérer les témoignages</span>
-      </a>
+    <a routerLink="/admin/visites-terrain" class="quick-card">
+  <span class="quick-card__icon quick-card__icon--green">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+  </span>
+  <span class="quick-card__label">Gérer les visites terrain</span>
+</a>
 
     </div>
   </div>

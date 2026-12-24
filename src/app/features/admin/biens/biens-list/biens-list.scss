@@ -1,93 +1,68 @@
 @use 'variables' as *;
+@use 'sass:color';
+$blue: #1e40af;
+$blue-light: #3b82f6;
 
 /* ============================================================
-   PAGE LISTE DES BIENS
+   PAGE LISTE DES BIENS — identique à .clients
    ============================================================ */
-
 .biens-list {
-  padding: $space-6 $space-5;
-  max-width: 1300px;
+  padding: $space-6;
+  max-width: 1400px;
   margin: 0 auto;
-  font-family: $font-body;
-  color: $color-text;
   overflow-x: hidden;
 
+  @media (max-width: $bp-md) { padding: $space-4; }
+  @media (max-width: $bp-sm) { padding: $space-3; }
+
+  // ===== En-tête =====
   &__header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: $space-4;
-    margin-bottom: $space-6;
+    align-items: flex-end;
+    gap: $space-3;
     flex-wrap: wrap;
+    margin-bottom: $space-5;
 
     @media (max-width: $bp-md) {
       flex-direction: column;
       align-items: stretch;
-      gap: $space-3;
-      margin-bottom: $space-4;
     }
 
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: #0066B3;
-      margin: 0 0 6px;
-      line-height: 1.2;
-
-      @media (max-width: $bp-sm) {
-        font-size: 22px;
-      }
-    }
-
-    p {
-      font-size: 14px;
-      color: $color-text-muted;
-      margin: 0;
-
-      @media (max-width: $bp-sm) {
-        font-size: 13px;
-      }
-    }
+    h1 { font-size: 26px; font-weight: 800; color: $blue; margin: 0 0 4px; }
+    p  { font-size: 14px; color: $color-text-muted; margin: 0; }
   }
 
-  // ✅ Header right : recherche + bouton
   &__header-right {
     display: flex;
-    gap: $space-3;
+    gap: $space-2;
     align-items: center;
     flex-wrap: wrap;
 
-    @media (max-width: $bp-md) {
+    @media (max-width: $bp-sm) {
       flex-direction: column;
       align-items: stretch;
-      width: 100%;
-      gap: $space-2;
-
-      .btn-primary {
-        width: 100%;
-        justify-content: center;
-      }
     }
   }
 
-  // ✅ Barre de recherche — bordure arrondie (pilule)
+  // ===== Recherche (pilule) =====
   &__search-box {
     display: flex;
     align-items: stretch;
     border: 1px solid $color-border;
-    border-radius: 999px;              // ✅ arrondi pilule
+    border-radius: 999px;
     background: $color-white;
     overflow: hidden;
     min-width: 280px;
-    height: 44px;                      // ✅ aligné sur .btn-primary / .vt__search
+    height: 44px;
     transition: border-color .2s, box-shadow .2s;
 
     &:focus-within {
-      border-color: #0066B3;
-      box-shadow: 0 0 0 3px rgba(0, 102, 179, .15);
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba($blue, .15);
     }
 
-    @media (max-width: $bp-md) {
+    @media (max-width: $bp-sm) {
       min-width: 0;
       width: 100%;
     }
@@ -98,21 +73,12 @@
     align-items: center;
     justify-content: center;
     padding: 0 14px 0 16px;
-    background: #0066B3;
+    background: $blue;
     color: #fff;
     flex-shrink: 0;
-    border-radius: 999px 0 0 999px;    // ✅ arrondi à gauche
-    transition: background .2s;
+    border-radius: 999px 0 0 999px;
 
-    svg {
-      display: block;
-      width: 18px;                     // ✅ aligné sur .vt__search-icon
-      height: 18px;
-    }
-  }
-
-  &__search-box:focus-within &__search-icon {
-    background: #005999;
+    svg { display: block; width: 18px; height: 18px; }
   }
 
   &__search {
@@ -121,202 +87,169 @@
     padding: 10px 14px;
     border: none;
     outline: none;
-    font-size: 14px;                   // ✅ aligné sur .vt__search
+    font-size: 14px;
     background: transparent;
     color: $color-text;
-    border-radius: 0 999px 999px 0;    // ✅ arrondi à droite
+    border-radius: 0 999px 999px 0;
 
     &::placeholder { color: #94a3b8; }
     &::-webkit-search-cancel-button { cursor: pointer; }
   }
 
+  // ===== États =====
   &__state {
     text-align: center;
-    padding: $space-7 $space-5;
+    padding: $space-6;
     background: $color-white;
     border-radius: $radius-lg;
-    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 18px rgba($blue, .08);
 
-    @media (max-width: $bp-sm) {
-      padding: $space-5 $space-4;
-    }
-
-    p {
-      color: $color-text-muted;
-      font-size: 15px;
-      margin: $space-3 0 0;
-
-      @media (max-width: $bp-sm) {
-        font-size: 14px;
-      }
-    }
-
-    &--error p {
-      color: #dc2626;
-    }
+    p { color: $color-text-muted; font-size: 14px; margin: 0; }
+    &--error p { color: #dc2626; font-weight: 600; }
   }
 }
 
 /* ============================================================
-   BOUTON PRINCIPAL — aligné sur .vt__btn (visites-terrain)
+   BOUTON PRINCIPAL
    ============================================================ */
-
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 22px;                     // ✅ aligné sur .vt__btn
-  height: 44px;                        // ✅ aligné sur .vt__btn
-  background: #0066B3;
-  color: $color-white;
-  font-family: $font-body;
-  font-size: 14px;                     // ✅ aligné sur .vt__btn
+  padding: 0 22px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 700;
-  border: none;
-  border-radius: 999px;                // ✅ arrondi pilule
+  text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  border: none;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 102, 179, 0.25);  // ✅ ombre alignée
+  background: $blue;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba($blue, .25);
+  transition: transform .15s, box-shadow .2s;
 
   &:hover {
-    background: #005999;
+    box-shadow: 0 6px 18px rgba($blue, .35);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 102, 179, 0.35);
   }
+  &:active { transform: translateY(0); }
 
-  &:active {
-    transform: translateY(0);
-  }
-
-  svg {
-    flex-shrink: 0;
-    width: 18px;                       // ✅ aligné sur .vt__btn svg
-    height: 18px;
-  }
+  svg { flex-shrink: 0; width: 18px; height: 18px; }
 
   @media (max-width: $bp-sm) {
-    height: 42px;                      // ✅ aligné sur .vt__btn mobile
+    height: 42px;
     font-size: 13px;
     padding: 0 16px;
   }
 }
 
 /* ============================================================
-   TABLEAU — wrapper avec scroll horizontal + vertical
+   WRAPPER TABLEAU
    ============================================================ */
-
 .table-wrap {
   width: 100%;
   max-width: 100%;
-  max-height: 400px;
-  overflow: auto;
-  position: relative;
+  max-height: 420px;            // ✅ hauteur max → active le scroll vertical (adapte 420px à ton besoin)
+  overflow-y: auto;             // ✅ scroll vertical
+  overflow-x: auto;             // garde le scroll horizontal si l'écran est petit
   background: $color-white;
   border-radius: $radius-lg;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-  border: 1px solid $color-border;
+  box-shadow: 0 4px 18px rgba($blue, .08);
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #0066B3 #f1f5f9;
 
-  @media (max-width: $bp-md) {
-    max-height: none;   // ✅ pas de scroll vertical sur mobile
+  // Barre de scroll fine et propre
+  scrollbar-width: thin;
+  scrollbar-color: $blue #f1f5f9;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $blue;
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: darken($blue, 8%);
   }
 }
-
-/* Barre de défilement Chrome et Edge */
-.table-wrap::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-.table-wrap::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-.table-wrap::-webkit-scrollbar-thumb {
-  background: #0066B3;
-  border-radius: 10px;
-}
-
-.table-wrap::-webkit-scrollbar-thumb:hover {
-  background: #005999;
-}
-
 /* ============================================================
    TABLEAU
    ============================================================ */
-
 .biens-table {
   width: 100%;
-  min-width: 1100px;
+  min-width: 0;
   border-collapse: collapse;
+  font-size: 14px;
 
-  th {
-    background: #0066B3;
-    padding: 16px 20px;
+  th, td {
+    padding: 10px 12px;
     text-align: left;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: $color-white;
-    font-weight: 600;
-    border-bottom: 2px solid #005999;
+    border-bottom: 1px solid $color-border;
     white-space: nowrap;
+    vertical-align: middle;
   }
 
-  td {
-    padding: 16px 20px;
-    font-size: 14px;
-    color: $color-text;
-    border-bottom: 1px solid #f1f5f9;
-    vertical-align: middle;
-    background: $color-white;
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #fff;
+    background: $blue;
+    border-bottom: none;
+    position: static;
+
+    &:first-child { border-top-left-radius: $radius-lg; }
+    &:last-child  { border-top-right-radius: $radius-lg; text-align: right; } // ✅ ACTIONS visible + bleu
   }
 
   tbody tr {
-    transition: background 0.15s;
-
-    &:hover td {
-      background: #f8fafc;
-    }
-
-    &:last-child td {
-      border-bottom: none;
-    }
+    transition: background .15s;
+    &:hover { background: rgba($blue, .04); }
+    &:last-child td { border-bottom: none; }
   }
 
-  /* 👇 COLONNE ACTIONS STICKY (toujours visible à droite) */
+  // ✅ neutralise tout ancien sticky
   th:last-child,
   td:last-child {
-    position: sticky;
-    right: 0;
-    background: $color-white;
-    z-index: 2;
-    box-shadow: -4px 0 8px rgba(15, 23, 42, 0.05);
+    position: static;
+    right: auto;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .text-right { text-align: right; }
+
+  .cell-index {
+    width: 44px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: $blue;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell-title {
+    font-weight: 600;
+    color: $color-text;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  th:last-child {
-    background: #0066B3;
-    z-index: 3;
-    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.15);
-  }
-
-  tbody tr:hover td:last-child {
-    background: #f8fafc;
-  }
-
-  .text-right {
-    text-align: right;
   }
 
   .price {
     font-weight: 700;
-    color: #0066B3;
+    color: $blue;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 
     &__suffix {
       font-size: 11px;
@@ -325,64 +258,20 @@
     }
   }
 
-  .cell-index {
-    font-weight: 700;
-    color: $color-text-muted;
-    width: 50px;
-    text-align: center;
-  }
-
-  .cell-title {
-    font-weight: 600;
-    color: $color-text;
-    max-width: 250px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* ✅ Padding réduit sur mobile */
   @media (max-width: $bp-md) {
-    th, td {
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-
-    .cell-title {
-      max-width: 150px;
-    }
+    th, td { padding: 10px 8px; font-size: 13px; }
+    .cell-title { max-width: 140px; }
   }
 
   @media (max-width: $bp-sm) {
-    min-width: 900px;
-
-    th, td {
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-
-    .cell-title {
-      max-width: 120px;
-    }
-
-    .cell-index {
-      width: 36px;
-    }
+    th, td { padding: 8px 6px; font-size: 12px; }
+    .cell-title { max-width: 110px; }
   }
 }
 
-/* ✅ En-tête fixe pendant le défilement vertical */
-.biens-table thead {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #f8fafc;
-}
-
 /* ============================================================
-   ACTIONS — boutons sans fond
+   ACTIONS
    ============================================================ */
-
 .actions-group {
   display: flex;
   gap: 4px;
@@ -391,155 +280,71 @@
 }
 
 .btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;                        // ✅ aligné sur .vt__btn--icon-only
-  height: 36px;
-  background: transparent;
   border: none;
-  border-radius: $radius-sm;
-  color: #64748b;
+  background: transparent;
   cursor: pointer;
   text-decoration: none;
-  transition: color 0.2s, transform 0.2s;
+  transition: transform .2s ease;
 
-  &:hover {
-    transform: translateY(-1px);
-  }
+  svg { display: block; width: 16px; height: 16px; }
 
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-  }
+  &:disabled { opacity: .4; cursor: not-allowed; }
 
-  svg {
-    width: 16px;                      // ✅ aligné sur .vt__btn--icon-only svg
-    height: 16px;
-  }
-
-  &--publish {
-    color: #16a34a;
-    &:hover:not(:disabled) { color: #15803d; }
-  }
-
-  &--unpublish {
-    color: #d97706;
-    &:hover:not(:disabled) { color: #b45309; }
-  }
-
-  &--view {
-    color: #0066B3;
-    &:hover:not(:disabled) { color: #005999; }
-  }
-
-  &--edit {
-    color: #0066B3;
-    &:hover:not(:disabled) { color: #005999; }
-  }
-
-  &--delete {
-    color: #dc2626;
-    &:hover:not(:disabled) { color: #b91c1c; }
-  }
-
-  @media (max-width: $bp-sm) {
-    width: 30px;
-    height: 30px;
-
-    svg { width: 14px; height: 14px; }
-  }
+  &--publish   { color: #16a34a; &:hover:not(:disabled) { transform: translateY(-2px) scale(1.15); } }
+  &--unpublish { color: #d97706; &:hover:not(:disabled) { transform: translateY(-2px) scale(1.15); } }
+  &--edit,
+  &--view      { color: $blue;   &:hover:not(:disabled) { transform: translateY(-2px) scale(1.15); } }
+  &--delete    { color: #dc2626; &:hover:not(:disabled) { transform: translateY(-2px) scale(1.15); } }
 }
 
 /* ============================================================
-   BADGES
+   BADGES (pilules)
    ============================================================ */
-
 .badge {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: $radius-pill;
   font-size: 12px;
   font-weight: 700;
-  text-transform: capitalize;
   white-space: nowrap;
+
+  &--a_vendre { background: #dcfce7; color: #16a34a; }
+  &--a_louer,
+  &--loue     { background: #e0e7ff; color: #3730a3; }
+  &--published { background: #dcfce7; color: #14532d; }
+  &--draft     { background: #e5e7eb; color: #374151; }
+  &--type      { background: #eef2ff; color: #3730a3; font-weight: 600; text-transform: none; }
 
   @media (max-width: $bp-sm) {
     padding: 3px 8px;
     font-size: 11px;
   }
-
-  &--a_vendre {
-    background: #dcfce7;
-    color: #16a34a;
-  }
-
-  &--a_louer {
-    background: #e0e7ff;
-    color: #3730a3;
-  }
-
-  &--published {
-    background: #dcfce7;
-    color: #14532d;
-  }
-
-  &--draft {
-    background: #e5e7eb;
-    color: #374151;
-  }
-
-  &--type {
-    background: #eef2ff;
-    color: #3730a3;
-    font-weight: 600;
-    text-transform: none;
-  }
 }
 
 /* ============================================================
-   SPINNER
+   SKELETON
    ============================================================ */
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #0066B3;
-  border-radius: 50%;
-  margin: 0 auto 1rem;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* ============================================================
-   ✅ SKELETON — effet fantôme
-   ============================================================ */
-
 .skeleton {
   display: inline-block;
   height: 14px;
   border-radius: 6px;
-  background: linear-gradient(
-    90deg,
-    #e5e7eb 0%,
-    #f3f4f6 50%,
-    #e5e7eb 100%
-  );
+  background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
   vertical-align: middle;
 
   &--num   { width: 24px; height: 14px; }
-  &--title { width: 160px; height: 14px; }
-  &--md    { width: 110px; height: 14px; }
-  &--sm    { width: 70px;  height: 14px; }
+  &--title { width: 140px; height: 14px; }
+  &--md    { width: 120px; height: 14px; }
+  &--sm    { width: 80px;  height: 14px; }
   &--badge { width: 70px;  height: 22px; border-radius: 999px; }
-  &--btn   { width: 36px;  height: 36px; border-radius: 8px; }  // ✅ aligné .vt__btn--icon-only
+  &--btn   { width: 34px;  height: 34px; border-radius: 8px; }
 }
 
 @keyframes skeleton-shimmer {
@@ -547,93 +352,10 @@
   100% { background-position: -200% 0; }
 }
 
-/* ✅ Table en mode skeleton */
 .biens-table--skeleton {
   tbody tr {
     pointer-events: none;
-    &:hover td { background: $color-white; }
+    &:hover { background: transparent; }
   }
-
-  td {
-    border-bottom: 1px solid #f1f5f9;
-  }
-
-  th:last-child,
-  td:last-child {
-    position: sticky;
-    right: 0;
-    background: $color-white;
-    z-index: 2;
-    box-shadow: -4px 0 8px rgba(15, 23, 42, 0.05);
-    white-space: nowrap;
-  }
-
-  th:last-child {
-    background: #0066B3;
-    z-index: 3;
-    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.15);
-  }
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-@media (max-width: $bp-lg) {
-  .biens-list {
-    padding: $space-5 $space-4;
-  }
-}
-
-@media (max-width: $bp-md) {
-  .biens-list {
-    padding: $space-4 $space-3;
-  }
-
-  .biens-list__header {
-    margin-bottom: $space-4;
-  }
-
-  .biens-list__header-right {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-  }
-
-  .biens-list__search-box {
-    min-width: 0;
-    width: 100%;
-  }
-
-  .biens-list__header .btn-primary {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* ✅ Retirer la limite de hauteur sur mobile */
-  .table-wrap {
-    max-height: none;
-  }
-}
-
-@media (max-width: $bp-sm) {
-  .biens-list {
-    padding: $space-3 $space-3;
-  }
-
-  .biens-list__header h1 {
-    font-size: 22px;
-  }
-
-  .biens-list__header p {
-    font-size: 13px;
-  }
-
-  .biens-table {
-    min-width: 900px;
-  }
-
-  .table-wrap {
-    border-radius: $radius-md;
-  }
+  td { border-bottom: 1px solid #f1f5f9; }
 }

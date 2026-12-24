@@ -50,16 +50,16 @@
     @media (max-width: $bp-md) { flex-direction: column; align-items: stretch; }
   }
 
-  // ✅ Recherche — bordure arrondie (pilule), alignée sur visites-terrain
+  // ✅ Recherche — bordure arrondie (pilule)
   &__search-box {
     display: flex;
     align-items: stretch;
     border: 1px solid $color-border;
-    border-radius: 999px;              // ✅ arrondi pilule
+    border-radius: 999px;
     background: $color-white;
     overflow: hidden;
     min-width: 280px;
-    height: 44px;                      // ✅ aligné sur .vt__search / .btn-primary
+    height: 44px;
     transition: border-color .2s, box-shadow .2s;
 
     &:focus-within {
@@ -78,11 +78,11 @@
     background: #0066B3;
     color: #fff;
     flex-shrink: 0;
-    border-radius: 999px 0 0 999px;    // ✅ arrondi à gauche
+    border-radius: 999px 0 0 999px;
 
     svg {
       display: block;
-      width: 18px;                     // ✅ aligné sur .vt__search-icon
+      width: 18px;
       height: 18px;
     }
   }
@@ -93,32 +93,32 @@
     padding: 10px 14px;
     border: none;
     outline: none;
-    font-size: 14px;                   // ✅ aligné sur .vt__search
+    font-size: 14px;
     background: transparent;
     color: $color-text;
-    border-radius: 0 999px 999px 0;    // ✅ arrondi à droite
+    border-radius: 0 999px 999px 0;
 
     &::placeholder { color: #94a3b8; }
     &::-webkit-search-cancel-button { cursor: pointer; }
   }
 
   // ============================================================
-  // BOUTON PRINCIPAL — aligné sur .vt__btn, sans changement de couleur au survol
+  // BOUTON PRINCIPAL
   // ============================================================
   &__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 0 22px;                   // ✅ aligné sur .vt__btn
-    height: 44px;                      // ✅ aligné sur .vt__btn
-    border-radius: 999px;              // ✅ arrondi pilule
-    font-size: 14px;                   // ✅ aligné sur .vt__btn
+    padding: 0 22px;
+    height: 44px;
+    border-radius: 999px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     border: none;
-    transition: transform .15s, box-shadow .2s;   // ✅ pas de transition de couleur
+    transition: transform .15s, box-shadow .2s;
     white-space: nowrap;
 
     &--primary {
@@ -127,7 +127,6 @@
       box-shadow: 0 4px 12px rgba(0, 102, 179, .25);
 
       &:hover {
-        // ✅ pas de changement de background
         box-shadow: 0 6px 18px rgba(0, 102, 179, .35);
         transform: translateY(-1px);
       }
@@ -137,12 +136,12 @@
 
     svg {
       flex-shrink: 0;
-      width: 18px;                     // ✅ aligné sur .vt__btn svg
+      width: 18px;
       height: 18px;
     }
 
     @media (max-width: $bp-sm) {
-      height: 42px;                    // ✅ aligné sur .vt__btn mobile
+      height: 42px;
       font-size: 13px;
       padding: 0 16px;
     }
@@ -171,7 +170,7 @@
 }
 
 // ============================================================
-// FILTRE (Tous / Non lus / Lus) — sans changement de couleur au survol
+// FILTRE (Tous / Non lus / Lus)
 // ============================================================
 .msg-filter {
   display: flex;
@@ -201,11 +200,10 @@
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    transition: transform .15s, box-shadow .2s;   // ✅ pas de transition de couleur
+    transition: transform .15s, box-shadow .2s;
     flex-shrink: 0;
 
     &:hover {
-      // ✅ pas de changement de couleur ni de bordure
       transform: translateY(-1px);
     }
 
@@ -232,7 +230,6 @@
       }
 
       &:hover {
-        // ✅ pas de changement de couleur
         transform: translateY(-1px);
       }
     }
@@ -252,7 +249,6 @@
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     line-height: 1;
-    // ✅ pas de transition de couleur
   }
 }
 
@@ -280,10 +276,9 @@
   border-radius: $radius-lg;
   border: 1px solid $color-border;
   padding: $space-4;
-  transition: box-shadow .2s, transform .15s;    // ✅ pas de transition de couleur
+  transition: box-shadow .2s, transform .15s;
 
   &:hover {
-    // ✅ pas de changement de bordure
     box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
   }
 
@@ -292,7 +287,6 @@
     background: rgba(249, 115, 22, .03);
 
     &:hover {
-      // ✅ pas de changement de fond
       box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
     }
   }
@@ -364,9 +358,9 @@
     }
   }
 
-  // ✅ Actions rapides — alignées sur .vt__btn--icon-only, sans changement de couleur
+  // ✅ Actions rapides
   &__quick-btn {
-    width: 36px;                       // ✅ aligné sur .vt__btn--icon-only
+    width: 36px;
     height: 36px;
     border-radius: 8px;
     border: none;
@@ -375,16 +369,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform .15s;        // ✅ pas de transition de couleur
+    transition: transform .15s;
 
     svg {
-      width: 16px;                     // ✅ aligné sur .vt__btn--icon-only svg
+      width: 16px;
       height: 16px;
       display: block;
     }
 
     &:hover:not(:disabled) {
-      // ✅ pas de changement de fond ni de couleur
       transform: translateY(-1px);
     }
 
@@ -395,17 +388,14 @@
 
     &--read {
       color: #10b981;
-      // ✅ pas de changement de fond au survol
     }
 
     &--unread {
       color: #f97316;
-      // ✅ pas de changement de fond au survol
     }
 
     &--delete {
       color: #dc2626;
-      // ✅ pas de changement de fond au survol
     }
 
     @media (max-width: $bp-sm) {
@@ -445,7 +435,7 @@
     word-break: break-word;
   }
 
-  // ✅ Bien lié — sans changement de couleur au survol
+  // ✅ Bien lié
   &__bien {
     display: flex;
     flex-direction: column;
@@ -456,10 +446,9 @@
     border: 1px solid rgba(0, 102, 179, .12);
     margin-bottom: $space-3;
     text-decoration: none;
-    transition: transform .15s, box-shadow .2s;    // ✅ pas de transition de couleur
+    transition: transform .15s, box-shadow .2s;
 
     &:hover {
-      // ✅ pas de changement de fond ni de bordure
       transform: translateY(-1px);
       box-shadow: 0 4px 12px rgba(0, 102, 179, .15);
     }
@@ -560,7 +549,7 @@
 }
 
 // ============================================================
-// BOUTONS DE RECONTACT — sans changement de couleur au survol
+// BOUTONS DE RECONTACT
 // ============================================================
 .msg-action {
   display: inline-flex;
@@ -576,12 +565,11 @@
   white-space: nowrap;
   background: transparent;
   font-family: inherit;
-  transition: transform .15s, box-shadow .2s;   // ✅ pas de transition de couleur
+  transition: transform .15s, box-shadow .2s;
 
   svg { width: 13px; height: 13px; flex-shrink: 0; }
 
   &:hover {
-    // ✅ pas de changement de fond ni de couleur
     transform: translateY(-1px);
     box-shadow: 0 3px 8px rgba(15, 23, 42, .1);
   }
@@ -592,21 +580,18 @@
     background: rgba(16, 185, 129, .12);
     color: #059669;
     border-color: rgba(16, 185, 129, .25);
-    // ✅ pas de changement au survol
   }
 
   &--whatsapp {
     background: rgba(37, 211, 102, .15);
     color: #128c7e;
     border-color: rgba(37, 211, 102, .3);
-    // ✅ pas de changement au survol
   }
 
   &--email {
     background: rgba(0, 102, 179, .1);
     color: #0066B3;
     border-color: rgba(0, 102, 179, .25);
-    // ✅ pas de changement au survol
   }
 }
 
@@ -630,6 +615,96 @@
 @keyframes skeleton-shimmer {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+// ============================================================
+// CHARGER PLUS (affichage progressif 4 par 4)
+// ============================================================
+.msg-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: $space-4;
+  padding: 20px 18px;
+  background: $color-white;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .06);
+
+  &__info {
+    margin: 0;
+    font-size: 13px;
+    color: $color-text-muted;
+    text-align: center;
+
+    strong {
+      color: $color-text;
+      font-weight: 700;
+    }
+  }
+
+  &__remaining {
+    color: #0066B3;
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    height: 42px;
+    border-radius: $radius-pill;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s;
+    white-space: nowrap;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    &--primary {
+      background: #0066B3;
+      color: #fff;
+      border-color: #0066B3;
+      box-shadow: 0 4px 12px rgba(0, 102, 179, .25);
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 102, 179, .35);
+      }
+    }
+
+    &--ghost {
+      background: transparent;
+      color: $color-text-muted;
+      border-color: $color-border;
+
+      &:hover {
+        background: #f8fafc;
+        color: $color-text;
+        border-color: #cbd5e1;
+        transform: translateY(-1px);
+      }
+    }
+
+    &:active { transform: translateY(0); }
+  }
 }
 
 // ============================================================
@@ -673,6 +748,27 @@
       min-width: 18px;
       height: 18px;
       font-size: 10px;
+    }
+  }
+
+  .msg-load-more {
+    padding: 16px 12px;
+    gap: 12px;
+    margin-top: 18px;
+
+    &__info {
+      font-size: 12px;
+    }
+
+    &__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    &__btn {
+      width: 100%;
+      height: 46px;
+      font-size: 14px;
     }
   }
 }

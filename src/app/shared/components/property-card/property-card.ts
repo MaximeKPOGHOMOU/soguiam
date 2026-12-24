@@ -36,16 +36,47 @@ export class PropertyCardComponent {
     this.router.navigate(['/biens', this.bien.id]);
   }
 
-  async toggleFavorite(event: Event): Promise<void> {
-    event.stopPropagation();
-    const newValue = !this.bien.favorite;
-    this.bien.favorite = newValue;
+  /**
+   * ✅ Partage le bien via Web Share API (mobile) ou copie du lien (desktop)
+   */
+  async onShare(event: Event): Promise<void> {
+    event.stopPropagation(); // ⚠️ empêche la navigation vers les détails
 
-    try {
-      await this.bienService.updateFavorite(this.bien.id, newValue);
-    } catch (error) {
-      this.bien.favorite = !newValue;
-      console.error('Erreur favori', error);
+    const url = `${window.location.origin}/biens/${this.bien.id}`;
+    const title = this.bien.title ?? 'Bien immobilier';
+    const text = `${this.bien.title} — ${this.bien.city}`;
+
+    // 1) Web Share API (mobile + navigateurs récents)
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {
+        // Annulé par l'utilisateur → rien
+      }
+      return;
     }
+
+    // 2) Fallback : copie dans le presse-papiers
+    try {
+      await navigator.clipboard.writeText(url);
+      this.showToast('Lien copié dans le presse-papiers');
+    } catch {
+      // 3) Dernier recours
+      window.prompt('Copiez ce lien :', url);
+    }
+  }
+
+  /** Petit toast simple (optionnel : remplace par ton service toast) */
+  private showToast(message: string): void {
+    const el = document.createElement('div');
+    el.textContent = message;
+    el.style.cssText = `
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; z-index: 9999;
+      box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2200);
   }
 }

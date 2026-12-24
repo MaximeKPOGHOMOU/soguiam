@@ -1,5 +1,5 @@
 // src/app/features/admin/dashboard/dashboard/dashboard.ts
-import { Component, signal, inject, OnInit, computed } from '@angular/core';
+import { Component, signal, inject, OnInit, OnDestroy, computed, NgZone, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
@@ -12,15 +12,15 @@ import {
 interface StatCard {
   label: string;
   value: number;
-  icon: 'terrain' | 'projet' | 'message' | 'temoignage' | 'client';
+  icon: 'terrain' | 'projet' | 'realisation' | 'message' | 'temoignage' | 'client';
   trend: string;
-  color: 'accent' | 'blue' | 'green' | 'orange' | 'vert';
+  color: 'accent' | 'blue' | 'green' | 'orange' | 'vert' | 'purple' | 'pink';
 }
-
 interface MonthlyPoint {
   label: string;
   value: number;
   clients: number;
+  realisations: number;
 }
 
 interface StatusSegment {
@@ -32,7 +32,18 @@ interface StatusSegment {
   dashoffset: number;
 }
 
+interface VisitCountdown {
+  percent: number;
+  circumference: number;
+  offset: number;
+  label: string;
+  short: string;
+  isSoon: boolean;
+  isPast: boolean;
+}
+
 type MessageFilter = 'all' | 'unread' | 'read';
+type MonthlyKey = 'value' | 'clients' | 'realisations';
 
 @Component({
   selector: 'app-dashboard',
@@ -41,23 +52,24 @@ type MessageFilter = 'all' | 'unread' | 'read';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
 
   private supabase = inject(SupabaseService).supabase;
   private transactionsService = inject(TransactionsService);
+  private ngZone = inject(NgZone);
+  private cdr = inject(ChangeDetectorRef);
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 
   readonly stats = signal<StatCard[]>([]);
   readonly recentMessages = signal<any[]>([]);
-  readonly recentTerrains = signal<any[]>([]);
+  readonly recentVisites = signal<any[]>([]);
 
   readonly monthlyData = signal<MonthlyPoint[]>([]);
   readonly statusData = signal<{ label: string; value: number }[]>([]);
   readonly maxMonthly = signal(0);
 
-  // ✅ source des transactions pour « Ventes & Dépenses par mois »
   readonly transactions = this.transactionsService.transactions;
 
   readonly currentYear = new Date().getFullYear();
@@ -82,6 +94,92 @@ export class DashboardComponent implements OnInit {
 
   onSegmentEnter(seg: StatusSegment): void { this.hoveredSegment.set(seg); }
   onSegmentLeave(): void { this.hoveredSegment.set(null); }
+
+  // ============================================================
+  // ✅ COMPTE À REBOURS — HORLOGE RÉACTIVE (1 tick / seconde)
+  // ============================================================
+  readonly now = signal<number>(Date.now());
+  private nowTimer: any = null;
+
+  readonly RING_RADIUS = 18;
+  readonly RING_CIRCUMFERENCE = 2 * Math.PI * this.RING_RADIUS;
+
+  visitCountdown(v: any): VisitCountdown {
+    const start  = v?.created_at  ? new Date(v.created_at).getTime()  : NaN;
+    const target = v?.date_visite ? new Date(v.date_visite).getTime() : NaN;
+    const now    = this.now();
+
+    // Date manquante / invalide
+    if (isNaN(target)) {
+      return {
+        percent: 0,
+        circumference: this.RING_CIRCUMFERENCE,
+        offset: this.RING_CIRCUMFERENCE,
+        label: 'Date inconnue',
+        short: '—',
+        isSoon: false,
+        isPast: true
+      };
+    }
+
+    const diff = target - now;
+
+    // Visite passée → ✓
+    if (diff <= 0) {
+      return {
+        percent: 0,
+        circumference: this.RING_CIRCUMFERENCE,
+        offset: this.RING_CIRCUMFERENCE,
+        label: 'Passée',
+        short: '✓',
+        isSoon: false,
+        isPast: true
+      };
+    }
+
+    // Durée totale (pour le pourcentage éventuel)
+    const totalDuration = !isNaN(start) && target > start
+      ? target - start
+      : 24 * 60 * 60 * 1000;
+
+    const fraction = Math.max(0, Math.min(diff / totalDuration, 1));
+    const percent = Math.round(fraction * 100);
+    const offset = this.RING_CIRCUMFERENCE * (1 - fraction);
+
+    // ✅ Formatage TOUJOURS avec les secondes → décroît chaque seconde
+    const totalSec = Math.floor(diff / 1000);
+    const days    = Math.floor(totalSec / 86400);
+    const hours   = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+
+    let label: string;
+    let short: string;
+
+    if (days > 0) {
+      label = `Dans ${days}j ${hours}h ${minutes}m ${seconds}s`;
+      short = `${days}j`;
+    } else if (hours > 0) {
+      label = `Dans ${hours}h ${minutes}m ${seconds}s`;
+      short = `${hours}h`;
+    } else if (minutes > 0) {
+      label = `Dans ${minutes}m ${seconds}s`;
+      short = `${minutes}m`;
+    } else {
+      label = `Dans ${seconds}s`;
+      short = `${seconds}s`;
+    }
+
+    return {
+      percent,
+      circumference: this.RING_CIRCUMFERENCE,
+      offset,
+      label,
+      short,
+      isSoon: diff < 60 * 60 * 1000, // < 1h
+      isPast: false
+    };
+  }
 
   // ============================================================
   // FILTRE MESSAGES
@@ -189,7 +287,6 @@ export class DashboardComponent implements OnInit {
     return months.map((label, index) => {
       const total = transactions
         .filter((t: Transaction) => {
-          // ⚠️ Adapte 'DEPENSE' au nom exact de ton enum Transaction.type
           if (t.type !== 'DEPENSE' || !t.date_transaction) return false;
           const d = new Date(t.date_transaction);
           return d.getFullYear() === year && d.getMonth() === index;
@@ -222,7 +319,7 @@ export class DashboardComponent implements OnInit {
   });
 
   // ============================================================
-  // ✅ VISITES PAR MOIS (bar chart) — table bien_visites_terrain
+  // VISITES PAR MOIS (bar chart)
   // ============================================================
   readonly visitsByMonth = signal<{ label: string; total: number }[]>([]);
 
@@ -294,7 +391,6 @@ export class DashboardComponent implements OnInit {
     return d;
   }
 
-  // --- Ventes (échelle combinée) ---
   pointCoordsSalesCombined() {
     return this.pointCoordsGeneric(this.salesByMonth(), this.salesAndExpensesMax());
   }
@@ -310,7 +406,6 @@ export class DashboardComponent implements OnInit {
     return `${line} L ${last.x} 320 L ${first.x} 320 Z`;
   }
 
-  // --- Dépenses (échelle combinée) ---
   pointCoordsExpensesCombined() {
     return this.pointCoordsGeneric(this.expensesByMonth(), this.salesAndExpensesMax());
   }
@@ -327,10 +422,27 @@ export class DashboardComponent implements OnInit {
   }
 
   // ============================================================
-  // INIT
+  // INIT / DESTROY
   // ============================================================
   async ngOnInit(): Promise<void> {
     await this.loadData();
+
+    // ✅ Tick chaque seconde DANS la zone Angular → le DOM se met à jour visiblement
+    this.ngZone.runOutsideAngular(() => {
+      this.nowTimer = setInterval(() => {
+        this.ngZone.run(() => {
+          this.now.set(Date.now());
+          this.cdr.markForCheck();
+        });
+      }, 1000);
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.nowTimer) {
+      clearInterval(this.nowTimer);
+      this.nowTimer = null;
+    }
   }
 
   private async loadData(): Promise<void> {
@@ -339,13 +451,13 @@ export class DashboardComponent implements OnInit {
 
     try {
       const [
-        terrains, projets, messages, temoignages, clients,
-        recentMsgs, recentTerr, allTerrains, allClients,
+        terrains, realisations, messages, temoignages, clients,
+        recentMsgs, recentVisites, allTerrains, allClients, allRealisations,
         unreadMsgQuery, readMsgQuery
       ] = await Promise.all([
 
         this.supabase.from('biens').select('id', { count: 'exact', head: true }),
-        this.supabase.from('projets').select('id', { count: 'exact', head: true }),
+        this.supabase.from('realisations').select('id', { count: 'exact', head: true }),
         this.supabase.from('messages').select('id', { count: 'exact', head: true }),
         this.supabase.from('temoignages').select('id', { count: 'exact', head: true }),
         this.supabase.from('clients').select('id', { count: 'exact', head: true }),
@@ -361,11 +473,20 @@ export class DashboardComponent implements OnInit {
           )
         `).order('created_at', { ascending: false }).limit(5),
 
-        this.supabase.from('biens').select('*')
-          .order('created_at', { ascending: false }).limit(4),
+        this.supabase.from('bien_visites_terrain').select(`
+          *,
+          bien:biens(
+            id, title, city, status,
+            priceGnf:price_gnf,
+            surfaceM2:surface_m2,
+            typeBien:type_bien,
+            imageUrl:image_url
+          )
+        `).order('date_visite', { ascending: true }).limit(5),
 
         this.supabase.from('biens').select('status, created_at'),
         this.supabase.from('clients').select('created_at'),
+        this.supabase.from('realisations').select('created_at'),
 
         this.supabase.from('messages')
           .select('id', { count: 'exact', head: true })
@@ -377,19 +498,19 @@ export class DashboardComponent implements OnInit {
       ]);
 
       const results = [
-        terrains, projets, messages, temoignages, clients,
-        recentMsgs, recentTerr, allTerrains, allClients,
+        terrains, realisations, messages, temoignages, clients,
+        recentMsgs, recentVisites, allTerrains, allClients, allRealisations,
         unreadMsgQuery, readMsgQuery
       ];
       const failed = results.find(r => r.error);
       if (failed?.error) throw failed.error;
 
       this.stats.set([
-        { label: 'Biens',       value: terrains.count ?? 0,    icon: 'terrain',    trend: 'Total des biens',  color: 'blue'   },
-        { label: 'Clients',     value: clients.count ?? 0,     icon: 'client',     trend: 'Inscrits',         color: 'green'  },
-        { label: 'Messages',    value: messages.count ?? 0,    icon: 'message',    trend: 'À traiter',        color: 'orange' },
-        { label: 'Projets',     value: projets.count ?? 0,     icon: 'projet',     trend: 'Projets actifs',   color: 'accent' },
-        { label: 'Témoignages', value: temoignages.count ?? 0, icon: 'temoignage', trend: 'Publiés',          color: 'accent' }
+        { label: 'Biens',        value: terrains.count ?? 0,     icon: 'terrain',     trend: 'Total des biens',  color: 'blue'   },
+        { label: 'Clients',      value: clients.count ?? 0,      icon: 'client',      trend: 'Inscrits',         color: 'green'  },
+        { label: 'Messages',     value: messages.count ?? 0,     icon: 'message',     trend: 'À traiter',        color: 'orange' },
+        { label: 'Réalisations', value: realisations.count ?? 0, icon: 'realisation', trend: 'Projets réalisés', color: 'purple' },
+        { label: 'Témoignages',  value: temoignages.count ?? 0,  icon: 'temoignage',  trend: 'Publiés',          color: 'pink'   }
       ]);
 
       this.totalMessagesCount.set(messages.count ?? 0);
@@ -397,13 +518,16 @@ export class DashboardComponent implements OnInit {
       this.readMessagesCount.set(readMsgQuery.count ?? 0);
 
       this.recentMessages.set(recentMsgs.data ?? []);
-      this.recentTerrains.set(recentTerr.data ?? []);
+      this.recentVisites.set(recentVisites.data ?? []);
 
-      this.computeMonthlyChart(allTerrains.data ?? [], allClients.data ?? []);
+      this.computeMonthlyChart(
+        allTerrains.data ?? [],
+        allClients.data ?? [],
+        allRealisations.data ?? []
+      );
       this.computeStatusChart(allTerrains.data ?? []);
 
-      // ✅ Chargement des visites depuis bien_visites_terrain
-      //    (isolé pour ne pas casser le dashboard si erreur)
+      // Visites par mois
       let visitsData: any[] = [];
       try {
         const { data, error } = await this.supabase
@@ -430,7 +554,11 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  private computeMonthlyChart(terrains: any[], clients: any[]): void {
+  private computeMonthlyChart(
+    terrains: any[],
+    clients: any[],
+    realisations: any[]
+  ): void {
     const months = [
       'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
       'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'
@@ -438,6 +566,7 @@ export class DashboardComponent implements OnInit {
     const year = this.currentYear;
     const tCounts = new Array(12).fill(0);
     const cCounts = new Array(12).fill(0);
+    const rCounts = new Array(12).fill(0);
 
     terrains.forEach(t => {
       if (!t.created_at) return;
@@ -451,14 +580,21 @@ export class DashboardComponent implements OnInit {
       if (d.getFullYear() === year) cCounts[d.getMonth()]++;
     });
 
-    const max = Math.max(...tCounts, ...cCounts, 1);
+    realisations.forEach(r => {
+      if (!r.created_at) return;
+      const d = new Date(r.created_at);
+      if (d.getFullYear() === year) rCounts[d.getMonth()]++;
+    });
+
+    const max = Math.max(...tCounts, ...cCounts, ...rCounts, 1);
     this.maxMonthly.set(max);
 
     this.monthlyData.set(
       months.map((label, i) => ({
         label,
         value: tCounts[i],
-        clients: cCounts[i]
+        clients: cCounts[i],
+        realisations: rCounts[i]
       }))
     );
   }
@@ -472,8 +608,6 @@ export class DashboardComponent implements OnInit {
     );
   }
 
-  // ✅ Calcule les visites par mois depuis bien_visites_terrain
-  //    Utilise date_visite en priorité, sinon created_at
   private computeVisitsChart(visits: any[]): void {
     const months = [
       'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
@@ -496,11 +630,11 @@ export class DashboardComponent implements OnInit {
   }
 
   // ============================================================
-  // HELPERS LINE CHART (Activité mensuelle)
+  // HELPERS LINE CHART (Activité mensuelle) — 3 clés
   // ============================================================
   pointCoords(
     data: MonthlyPoint[],
-    key: 'value' | 'clients'
+    key: MonthlyKey
   ): { label: string; value: number; x: number; y: number }[] {
     const W = 1200, H = 320;
     const padX = 40, padTop = 24, padBottom = 16;
@@ -516,11 +650,11 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  linePath(data: MonthlyPoint[], key: 'value' | 'clients'): string {
+  linePath(data: MonthlyPoint[], key: MonthlyKey): string {
     return this.buildSmoothPath(this.pointCoords(data, key));
   }
 
-  areaPath(data: MonthlyPoint[], key: 'value' | 'clients'): string {
+  areaPath(data: MonthlyPoint[], key: MonthlyKey): string {
     const pts = this.pointCoords(data, key);
     if (pts.length === 0) return '';
     const line = this.linePath(data, key);

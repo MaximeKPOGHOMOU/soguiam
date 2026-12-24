@@ -1,3 +1,4 @@
+<!-- src/app/features/admin/messages/messages-list/messages-list.html -->
 <section class="messages">
 
   <!-- ===== Header ===== -->
@@ -82,11 +83,11 @@
     </button>
   </div>
 
-  <!-- ===== Liste ===== -->
+  <!-- ===== Liste (4 au départ) ===== -->
   @if (loading()) {
     <!-- Skeleton -->
     <ul class="messages-list">
-      @for (i of [1,2,3,4,5]; track i) {
+      @for (i of [1,2,3,4]; track i) {
         <li class="message-card message-card--skeleton">
           <div class="skeleton skeleton--avatar"></div>
           <div class="message-card__body">
@@ -110,7 +111,7 @@
     </p>
   } @else {
     <ul class="messages-list">
-      @for (msg of filtered(); track msg.id) {
+      @for (msg of paginatedMessages(); track msg.id) {
         <li class="message-card" [class.is-unread]="msg.lu !== true">
 
           <!-- Header : avatar + nom + date -->
@@ -292,6 +293,43 @@
         </li>
       }
     </ul>
+
+    <!-- ===== CHARGER PLUS ===== -->
+    <div class="msg-load-more">
+      <p class="msg-load-more__info">
+        <strong>{{ pagination().visible }}</strong> sur <strong>{{ pagination().total }}</strong>
+        message{{ pagination().total > 1 ? 's' : '' }} affiché{{ pagination().visible > 1 ? 's' : '' }}
+        @if (pagination().remaining > 0) {
+          · <span class="msg-load-more__remaining">encore {{ pagination().remaining }} à découvrir</span>
+        }
+      </p>
+
+      @if (pagination().hasMore) {
+        <div class="msg-load-more__actions">
+          <button type="button" class="msg-load-more__btn msg-load-more__btn--primary" (click)="showMore()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+            Voir plus ({{ pagination().remaining }})
+          </button>
+
+          @if (pagination().remaining > pageSize()) {
+            <button type="button" class="msg-load-more__btn msg-load-more__btn--ghost" (click)="showAll()">
+              Tout afficher
+            </button>
+          }
+        </div>
+      } @else if (pagination().total > pageSize()) {
+        <button type="button" class="msg-load-more__btn msg-load-more__btn--ghost" (click)="collapse()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          Réduire
+        </button>
+      }
+    </div>
   }
 
 </section>

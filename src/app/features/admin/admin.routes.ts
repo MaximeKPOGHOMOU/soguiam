@@ -7,7 +7,8 @@ export const adminRoutes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./auth/login/login').then(m => m.LoginComponent)
+      import('./auth/login/login').then(m => m.LoginComponent),
+    title: 'Connexion — SOGUIAM Admin'
   },
   {
     path: '',
@@ -19,14 +20,16 @@ export const adminRoutes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./dashboard/dashboard/dashboard').then(m => m.DashboardComponent)
+          import('./dashboard/dashboard/dashboard').then(m => m.DashboardComponent),
+        title: 'Dashboard — SOGUIAM Admin'
       },
 
       // Biens (URL /admin/biens)
       {
         path: 'biens',
         loadComponent: () =>
-          import('./biens/biens-list/biens-list').then(m => m.BiensListComponent)
+          import('./biens/biens-list/biens-list').then(m => m.BiensListComponent),
+        title: 'Biens — SOGUIAM Admin'
       },
 
       // ✅ Clients (URL /admin/clients)
@@ -64,12 +67,15 @@ export const adminRoutes: Routes = [
             .then(m => m.TransactionsListComponent),
         title: 'Transactions — SOGUIAM Admin'
       },
+
       {
-  path: 'visites-terrain',
-  loadComponent: () =>
-    import('./visites-terrain/visites-terrain/visites-terrain')
-      .then(m => m.VisitesTerrainComponent)
-},
+        path: 'visites-terrain',
+        loadComponent: () =>
+          import('./visites-terrain/visites-terrain/visites-terrain')
+            .then(m => m.VisitesTerrainComponent),
+        title: 'Visites terrain — SOGUIAM Admin'
+      },
+
       {
         path: 'messages',
         loadComponent: () =>
@@ -78,22 +84,28 @@ export const adminRoutes: Routes = [
         title: 'Messages — SOGUIAM Admin'
       },
 
-      {
-        path: 'projets',
-        loadComponent: () =>
-          import('./projets/projets-list/projets-list').then(m => m.ProjetsListComponent)
-      },
-
+      // ✅ Réalisations (URL /admin/realisations)
       {
         path: 'realisations',
         loadComponent: () =>
-          import('./realisations/realisations-list/realisations-list').then(m => m.RealisationsListComponent)
+          import('./realisations/realisations-list/realisations-list')
+            .then(m => m.RealisationsListComponent),
+        title: 'Réalisations — SOGUIAM Admin'
+      },
+
+      // 🔁 Redirection : anciens liens /admin/projets → /admin/realisations
+      {
+        path: 'projets',
+        redirectTo: 'realisations',
+        pathMatch: 'full'
       },
 
       {
         path: 'utilisateurs',
         loadComponent: () =>
-          import('./utilisateurs/utilisateurs-list/utilisateurs-list').then(m => m.UtilisateursListComponent)
+          import('./utilisateurs/utilisateurs-list/utilisateurs-list')
+            .then(m => m.UtilisateursListComponent),
+        title: 'Utilisateurs — SOGUIAM Admin'
       }
     ]
   }

@@ -24,13 +24,12 @@
     h2 {
       font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
-      color: #0066B3;                /* ← Bleu SOGUIAM */
+      color: #0066B3;
       margin: 0 auto $space-3;
       position: relative;
       padding-bottom: $space-3;
       display: table;
 
-      /* Tiret rouge centré sous le titre */
       &::after {
         content: '';
         position: absolute;
@@ -66,48 +65,62 @@
     }
   }
 
+  // ===== Carte avec flip 3D =====
   &__card {
-    position: relative;
-    background: $color-white;
-    border: 1px solid #e5e7eb;
-    border-left: 4px solid transparent;
-    border-radius: $radius-lg;
-    padding: $space-6;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: transform .2s, box-shadow .2s, border-left-color .2s;
+    perspective: 1200px;
+    min-height: 320px;
+    cursor: pointer;
+  }
 
-    text-align: center;
+  &__card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.4, .2, .2, 1);
+    will-change: transform;
+  }
+
+  &__card:hover &__card-inner,
+  &__card:focus-within &__card-inner {
+    transform: rotateY(180deg);
+  }
+
+  // ===== Faces communes =====
+  &__card-face {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $space-6;
+    border-radius: $radius-lg;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow .3s ease;
+    overflow: hidden;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  // ----- Face avant -----
+  &__card-front {
+    background: $color-white;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid transparent;
+    transition: border-left-color .3s ease, box-shadow .3s ease;
+
+    .services__card:hover & {
       border-left-color: $color-accent;
-    }
-
-    .services__icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba($color-accent, .1);
-      color: $color-accent;
-      margin-bottom: $space-4;
-
-      svg {
-        width: 28px;
-        height: 28px;
-      }
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     h3 {
       font-size: 18px;
       font-weight: 700;
-      color: #0066B3;              /* ← Bleu SOGUIAM */
+      color: #0066B3;
       margin-bottom: $space-2;
     }
 
@@ -117,5 +130,301 @@
       color: $color-text-muted;
       margin: 0;
     }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    margin-bottom: $space-4;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  // ----- Face arrière (détails + boutons) — fond blanc -----
+  &__card-back {
+    background: $color-white;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid $color-accent;
+    color: $color-text;
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    gap: $space-2;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    // motifs décoratifs désactivés (plus de fond bleu)
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// ===== Contenu de l'overlay (face arrière) =====
+.services__overlay-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+  color: #0066B3;
+  letter-spacing: .3px;
+  position: relative;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: $color-accent;
+    border-radius: 2px;
+    margin: 6px auto 0;
+  }
+}
+
+.services__overlay-text {
+  font-size: 12.5px;
+  color: $color-text-muted;
+  margin: 0 0 $space-2;
+  line-height: 1.5;
+  max-width: 200px;
+  position: relative;
+  z-index: 1;
+}
+
+.services__overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 180px;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+
+// ===== Boutons de l'overlay =====
+.services__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: $radius-pill;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease,
+    color .2s ease;
+  border: 1.5px solid transparent;
+  width: 100%;
+  letter-spacing: .2px;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    transform: translateY(-1.5px);
+  }
+
+  &:active {
+    transform: translateY(0) scale(.98);
+  }
+
+  &--whatsapp {
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, .35);
+
+    &:hover {
+      background: #1ebe5b;
+      box-shadow: 0 5px 14px rgba(37, 211, 102, .45);
+    }
+  }
+
+  &--call {
+    background: #0066B3;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 102, 179, .3);
+
+    &:hover {
+      background: #0a4d8c;
+      box-shadow: 0 5px 14px rgba(0, 102, 179, .4);
+    }
+  }
+
+  &--contact {
+    background: transparent;
+    color: #0066B3;
+    border-color: #0066B3;
+
+    &:hover {
+      background: #0066B3;
+      color: #fff;
+      border-color: #0066B3;
+    }
+  }
+}
+
+// ===== CTA (fond blanc + effet élevé) =====
+.service-cta {
+  margin-top: $space-8;
+  margin-bottom: $space-8;
+  padding: 0 $space-5;
+
+  &__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: $space-7 $space-6;
+    background: $color-white;
+    border-radius: $radius-lg;
+    text-align: center;
+    color: $color-text;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 4px 6px rgba(15, 23, 42, .04),
+      0 12px 24px rgba(15, 23, 42, .08),
+      0 24px 48px rgba(15, 23, 42, .10);
+    border: 1px solid rgba(15, 23, 42, .06);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0066B3 0%, $color-accent 100%);
+      pointer-events: none;
+    }
+  }
+
+  &__title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0066B3;
+    margin: 0 0 $space-3;
+    position: relative;
+    z-index: 1;
+
+    @media (max-width: 600px) {
+      font-size: 22px;
+    }
+  }
+
+  &__text {
+    font-size: 15px;
+    color: $color-text-muted;
+    margin: 0 0 $space-5;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-3;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: $radius-pill;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+    border: 2px solid transparent;
+
+    svg { flex-shrink: 0; }
+
+    &:hover { transform: translateY(-2px); }
+    &:active { transform: translateY(0); }
+
+    &--whatsapp {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, .35);
+
+      &:hover {
+        background: #1ebe5b;
+        box-shadow: 0 10px 24px rgba(37, 211, 102, .45);
+      }
+    }
+
+    &--call {
+      background: #0066B3;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 102, 179, .35);
+
+      &:hover {
+        background: #0a4d8c;
+        box-shadow: 0 10px 24px rgba(0, 102, 179, .45);
+      }
+    }
+
+    &--contact {
+      background: transparent;
+      color: #0066B3;
+      border-color: #0066B3;
+
+      &:hover {
+        background: #0066B3;
+        color: #fff;
+        border-color: #0066B3;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 $space-3;
+
+    &__inner { padding: $space-6 $space-4; }
+
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// ===== Accessibilité : réduire les animations =====
+@media (prefers-reduced-motion: reduce) {
+  .services__card-inner {
+    transition: none;
+  }
+  .services__card:hover .services__card-inner,
+  .services__card:focus-within .services__card-inner {
+    transform: none;
+  }
+  .services__card-back {
+    display: none;
   }
 }

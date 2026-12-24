@@ -22,7 +22,6 @@
     z-index: 1;
     box-shadow: 0 20px 60px rgba(15, 23, 42, .12);
 
-    // ✅ Bordure animée qui fait le tour
     &::before {
       content: '';
       position: absolute;
@@ -40,7 +39,6 @@
       animation: rotateBorder 4s linear infinite;
     }
 
-    // ✅ Masque pour ne garder que la bordure (pas le remplissage)
     &::after {
       content: '';
       position: absolute;
@@ -96,10 +94,17 @@
       font-weight: 600;
       color: $color-text;
     }
+  }
+
+  // ===== Wrapper input + icône =====
+  &__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
 
     input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12px 44px 12px 44px; // place pour icône gauche + droite
       font-size: 14px;
       font-family: inherit;
       color: $color-text;
@@ -120,7 +125,71 @@
       &.is-invalid {
         background: #fef2f2;
         border-color: #dc2626;
+
+        &:focus {
+          box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
+        }
       }
+    }
+
+    // Focus sur l'icône quand l'input est focus
+    &:focus-within .login__input-icon {
+      color: $color-accent;
+    }
+  }
+
+  // ===== Icône à gauche =====
+  &__input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color .2s;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  // ===== Bouton œil à droite =====
+  &__toggle-pwd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      color: $color-accent;
+      background: rgba($color-accent, .08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
     }
   }
 
@@ -129,6 +198,7 @@
     color: #dc2626;
   }
 
+  // ===== Bouton submit =====
   &__submit {
     margin-top: $space-2;
     padding: 14px 24px;
@@ -140,6 +210,12 @@
     border-radius: $radius-pill;
     cursor: pointer;
     transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
 
     &:hover:not(:disabled) {
       background: transparent;
@@ -153,9 +229,13 @@
     }
 
     &:disabled {
-      opacity: .6;
+      opacity: .9;
       cursor: not-allowed;
     }
+  }
+
+  &__submit-text {
+    animation: pulseText 1.2s ease-in-out infinite;
   }
 
   &__global-error {
@@ -165,6 +245,22 @@
     padding: 10px 14px;
     border-radius: $radius-md;
     margin: 0;
+  }
+
+  // ===== 🕷️ Spider DANS le bouton =====
+  &__spider {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    --spider-body: #{$color-white};
+    --spider-leg: #{$color-white};
+    --spider-eye: #ef4444;
+    --spider-shadow: rgba(0, 0, 0, .25);
+
+    animation: spiderIdle 1.2s ease-in-out infinite alternate;
   }
 }
 
@@ -179,4 +275,122 @@
   to {
     --angle: 360deg;
   }
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: .7; }
+  50%      { opacity: 1;  }
+}
+
+/* =========================================================
+   🕷️ SPIDER — style veuve noire (dans le bouton)
+   ========================================================= */
+
+.spider__abdomen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 18px;
+  margin: -9px 0 0 -12px;
+  background: var(--spider-body);
+  border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+  box-shadow:
+    inset 0 -2px 0 var(--spider-shadow),
+    0 0 0 1px rgba(0, 0, 0, .08);
+  z-index: 1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 4px;
+    height: 6px;
+    margin: -3px 0 0 -2px;
+    background: var(--spider-eye);
+    border-radius: 50%;
+    opacity: .9;
+  }
+}
+
+.spider__cephalothorax {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -2px;
+  background: var(--spider-body);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+  z-index: 2;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 2.5px;
+    height: 2.5px;
+    background: var(--spider-eye);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 4px var(--spider-eye);
+  }
+  &::before { left: 1px; }
+  &::after  { right: 1px; }
+}
+
+.spider__leg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: var(--spider-leg);
+  border-radius: 1px;
+  transform-origin: 0 50%;
+  z-index: 0;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 12px;
+    height: 2px;
+    background: var(--spider-leg);
+    border-radius: 1px;
+    transform-origin: 0 50%;
+    transform: translateY(-50%) rotate(35deg);
+    display: block;
+  }
+
+  &--1 { transform: rotate(-155deg); animation-delay: 0s;    }
+  &--2 { transform: rotate(-130deg); animation-delay: .1s;   }
+  &--3 { transform: rotate(-105deg); animation-delay: .2s;   }
+  &--4 { transform: rotate(-80deg);  animation-delay: .3s;   }
+  &--5 { transform: rotate(80deg);   animation-delay: .3s;   }
+  &--6 { transform: rotate(105deg);  animation-delay: .2s;   }
+  &--7 { transform: rotate(130deg);  animation-delay: .1s;   }
+  &--8 { transform: rotate(155deg);  animation-delay: 0s;    }
+
+  &--5 i,
+  &--6 i,
+  &--7 i,
+  &--8 i {
+    transform: translateY(-50%) rotate(-35deg);
+  }
+
+  animation: legWalk .55s ease-in-out infinite alternate;
+}
+
+@keyframes legWalk {
+  from { margin-left: -1.5px; }
+  to   { margin-left: 1.5px;  }
+}
+
+@keyframes spiderIdle {
+  from { transform: translateY(-1px) scale(1);    }
+  to   { transform: translateY(1px)  scale(1.05); }
 }

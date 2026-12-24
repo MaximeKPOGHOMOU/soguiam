@@ -25,10 +25,24 @@ export interface VisiteTerrain {
   client?: any;
 }
 
+export interface EmailSendResult {
+  sent?: boolean;
+  skipped?: boolean;
+  reason?: string;
+  to?: string;
+  subject?: string;
+  resend_id?: string | null;
+  error?: string;
+  details?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class BienVisitesService {
-
   private supabase = inject(SupabaseService).supabase;
+
+  // ============================================================
+  // LISTES
+  // ============================================================
 
   async list(): Promise<VisiteTerrain[]> {
     const { data, error } = await this.supabase
@@ -45,7 +59,7 @@ export class BienVisitesService {
 
   async listByMonth(year: number): Promise<{ label: string; total: number }[]> {
     const start = `${year}-01-01T00:00:00.000Z`;
-    const end   = `${year + 1}-01-01T00:00:00.000Z`;
+    const end = `${year + 1}-01-01T00:00:00.000Z`;
 
     const { data, error } = await this.supabase
       .from('bien_visites_terrain')
@@ -54,7 +68,7 @@ export class BienVisitesService {
       .lt('date_visite', end);
     if (error) throw error;
 
-    const months = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+    const months = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
     const counts = new Array(12).fill(0);
     (data ?? []).forEach((v: any) => {
       const d = new Date(v.date_visite);
@@ -83,6 +97,14 @@ export class BienVisitesService {
     return data ?? [];
   }
 
+  // ============================================================
+  // CRUD
+  // ============================================================
+
+  /**
+   * Crée une visite. L'email de confirmation est envoyé en arrière-plan
+   * (fire-and-forget) — il n'empêche jamais la création.
+   */
   async create(visite: Partial<VisiteTerrain>): Promise<VisiteTerrain> {
     const { data, error } = await this.supabase
       .from('bien_visites_terrain')
@@ -91,9 +113,20 @@ export class BienVisitesService {
       .single();
     if (error) throw error;
 
-    this.sendEmail(data.id!, 'confirmation').catch(e =>
-      console.warn('[VisiteTerrain] confirmation email failed:', e)
-    );
+    // Envoi de la confirmation en arrière-plan (non bloquant)
+    if (data?.id) {
+      this.sendEmail(data.id, 'confirmation')
+        .then((res) => {
+          if (res.sent) {
+            console.info(`[Visites] 📧 Confirmation envoyée à ${res.to}`);
+          } else if (res.skipped) {
+            console.info(`[Visites] ↷ Confirmation ignorée (${res.reason})`);
+          } else {
+            console.warn(`[Visites] ✗ Confirmation échouée:`, res.error ?? res.details);
+          }
+        })
+        .catch((e) => console.warn('[Visites] confirmation email exception:', e));
+    }
 
     return data;
   }
@@ -117,10 +150,41 @@ export class BienVisitesService {
     if (error) throw error;
   }
 
-  private async sendEmail(visiteId: number, type: 'confirmation' | 'reminder'): Promise<void> {
-    const { error } = await this.supabase.functions.invoke('send-visite-email', {
-      body: { visite_id: visiteId, type }
-    });
-    if (error) throw error;
+  // ============================================================
+  // EMAILS
+  // ============================================================
+
+  /**
+   * Envoie un email de confirmation ou de rappel.
+   * Retourne toujours un résultat (ne throw jamais) pour permettre
+   * un fallback silencieux côté UI.
+   */
+  async sendEmail(
+    visiteId: number,
+    type: 'confirmation' | 'reminder'
+  ): Promise<EmailSendResult> {
+    try {
+      const { data, error } = await this.supabase.functions.invoke('send-visite-email', {
+        body: { visite_id: visiteId, type },
+      });
+
+      if (error) {
+        return { error: error.message ?? 'unknown' };
+      }
+
+      return (data as EmailSendResult) ?? {};
+    } catch (e: any) {
+      return { error: e?.message ?? 'unknown' };
+    }
+  }
+
+  /** Raccourci pour renvoyer manuellement un rappel */
+  async sendReminder(visiteId: number): Promise<EmailSendResult> {
+    return this.sendEmail(visiteId, 'reminder');
+  }
+
+  /** Raccourci pour renvoyer manuellement une confirmation */
+  async sendConfirmation(visiteId: number): Promise<EmailSendResult> {
+    return this.sendEmail(visiteId, 'confirmation');
   }
 }

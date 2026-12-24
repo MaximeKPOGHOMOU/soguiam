@@ -8,30 +8,87 @@
     <p>Connectez-vous pour accéder au back-office.</p>
 
     <form class="login__form" #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate>
+      <!-- Email -->
       <div class="login__field">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email"
-               [(ngModel)]="model.email" #email="ngModel"
-               required email placeholder="admin@soguiam.com"
-               [class.is-invalid]="email.invalid && email.touched" />
+        <div class="login__input-wrap">
+          <span class="login__input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+          </span>
+          <input id="email" name="email" type="email"
+                 [(ngModel)]="model.email" #email="ngModel"
+                 required email placeholder="admin@soguiam.com"
+                 autocomplete="email"
+                 [class.is-invalid]="email.invalid && email.touched" />
+        </div>
         @if (email.invalid && email.touched) {
           <small class="login__error">Email invalide.</small>
         }
       </div>
 
+      <!-- Mot de passe -->
       <div class="login__field">
         <label for="password">Mot de passe</label>
-        <input id="password" name="password" type="password"
-               [(ngModel)]="model.password" #password="ngModel"
-               required minlength="6" placeholder="••••••••"
-               [class.is-invalid]="password.invalid && password.touched" />
+        <div class="login__input-wrap">
+          <span class="login__input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </span>
+          <input id="password" name="password" type="password"
+                 [(ngModel)]="model.password" #password="ngModel"
+                 required minlength="6" placeholder="••••••••"
+                 autocomplete="current-password"
+                 [class.is-invalid]="password.invalid && password.touched" />
+          <button type="button" class="login__toggle-pwd"
+                  (click)="togglePassword()"
+                  [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+            @if (showPassword()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
         @if (password.invalid && password.touched) {
           <small class="login__error">Mot de passe requis (6 caractères min).</small>
         }
       </div>
 
+      <!-- Bouton submit -->
       <button type="submit" class="login__submit" [disabled]="loading()">
-        @if (loading()) { Connexion... } @else { Se connecter }
+        @if (loading()) {
+          <span class="login__spider" aria-hidden="true">
+            <span class="spider__abdomen"></span>
+            <span class="spider__cephalothorax"></span>
+            <span class="spider__leg spider__leg--1"><i></i></span>
+            <span class="spider__leg spider__leg--2"><i></i></span>
+            <span class="spider__leg spider__leg--3"><i></i></span>
+            <span class="spider__leg spider__leg--4"><i></i></span>
+            <span class="spider__leg spider__leg--5"><i></i></span>
+            <span class="spider__leg spider__leg--6"><i></i></span>
+            <span class="spider__leg spider__leg--7"><i></i></span>
+            <span class="spider__leg spider__leg--8"><i></i></span>
+          </span>
+          <span class="login__submit-text">Connexion...</span>
+        } @else {
+          Se connecter
+        }
       </button>
 
       @if (error()) {

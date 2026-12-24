@@ -1,10 +1,65 @@
+<div class="projects-head">
+  <h2>Nos réalisations & projets</h2>
+  <p>Découvrez nos projets d'aménagement et nos réalisations récentes en Guinée.</p>
+</div>
+
 <section class="projects">
+
+  <!-- Bloc gauche (long) -->
   <div class="projects__content">
-    <h2>Nos projets d'aménagement</h2>
+    <h3>Nos projets d'aménagement</h3>
     <p>SOGUIAM développe et aménage des espaces modernes pour un cadre de vie meilleur.</p>
-    <a href="/projets" class="projects__btn">Découvrir nos projets →</a>
+    <a routerLink="/realisations" class="projects__btn">Découvrir nos projets →</a>
   </div>
+
+  <!-- Image milieu inclinée à gauche -->
   <div class="projects__image">
-    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=70" alt="Engins de chantier au coucher du soleil" loading="lazy" />
+    <img
+      src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=70"
+      alt="Engins de chantier au coucher du soleil"
+      loading="lazy" />
   </div>
+
+  <!-- Cartes à droite (sans scroll, sans coupure) -->
+  <div class="projects__carousel">
+    @if (loading()) {
+      <div class="projects__track">
+        @for (i of [1, 2, 3]; track i) {
+          <figure class="projects__item projects__item--skeleton">
+            <span class="projects__skeleton-img"></span>
+            <figcaption><span class="projects__skeleton-line"></span></figcaption>
+          </figure>
+        }
+      </div>
+    } @else if (error()) {
+      <div class="projects__state projects__state--error">
+        <p>{{ error() }}</p>
+      </div>
+    } @else if (realisations().length === 0) {
+      <div class="projects__state">
+        <p>Aucune réalisation à afficher pour le moment.</p>
+      </div>
+    } @else {
+      <div class="projects__track">
+        @for (r of visible(); track r.id) {
+          <figure class="projects__item">
+            <a class="projects__media"
+               [routerLink]="r.slug ? ['/realisations', r.slug] : null">
+              <img [src]="imageOf(r)" [alt]="altOf(r)" loading="lazy" />
+              <span class="projects__badge" [ngClass]="statutClass(r.status)">
+                {{ statutLabel(r.status) }}
+              </span>
+            </a>
+            <figcaption>
+              <span class="projects__title">{{ r.title }}</span>
+              @if (r.location) {
+                <span class="projects__city">{{ r.location }}</span>
+              }
+            </figcaption>
+          </figure>
+        }
+      </div>
+    }
+  </div>
+
 </section>

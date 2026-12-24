@@ -1,21 +1,52 @@
+<!-- src/app/shared/components/realisations-carousel/realisations-carousel.html -->
 <section class="realisations">
-  <div class="realisations__header">
-    <div>
-      <h2>Nos réalisations</h2>
-      <p>Une expertise reconnue, des projets concrets.</p>
-    </div>
-    <div class="realisations__arrows">
-      <button (click)="prev()" aria-label="Précédent">←</button>
-      <button (click)="next()" aria-label="Suivant">→</button>
-    </div>
-  </div>
 
-  <div class="realisations__track">
-    @for (r of visible; track r.id) {
-      <figure class="realisations__item">
-        <img [src]="r.imageUrl" [alt]="r.imageAlt" loading="lazy" />
-        <figcaption>{{ r.title }}</figcaption>
-      </figure>
-    }
-  </div>
+  @if (loading()) {
+    <div class="realisations__track">
+      @for (i of [1, 2, 3]; track i) {
+        <figure class="realisations__item realisations__item--skeleton">
+          <span class="realisations__skeleton-img"></span>
+          <figcaption>
+            <span class="realisations__skeleton-line"></span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="realisations__state realisations__state--error">
+      <p>{{ error() }}</p>
+    </div>
+  } @else if (realisations().length === 0) {
+    <div class="realisations__state">
+      <p>Aucune réalisation à afficher pour le moment.</p>
+    </div>
+  } @else {
+    <div class="realisations__track">
+      @for (r of visible(); track r.id) {
+        <figure class="realisations__item">
+          <a
+            class="realisations__media"
+            [routerLink]="r.slug ? ['/realisations', r.slug] : null">
+            <img
+              [src]="imageOf(r)"
+              [alt]="altOf(r)"
+              loading="lazy" />
+
+            <span
+              class="realisations__badge"
+              [ngClass]="statutClass(r.status)">
+              {{ statutLabel(r.status) }}
+            </span>
+          </a>
+
+          <figcaption>
+            <span class="realisations__title">{{ r.title }}</span>
+            @if (r.location) {
+              <span class="realisations__city">{{ r.location }}</span>
+            }
+          </figcaption>
+        </figure>
+      }
+    </div>
+  }
 </section>

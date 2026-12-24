@@ -6,520 +6,599 @@
       <p>Programmation et suivi des visites physiques</p>
     </div>
     <button class="vt__btn vt__btn--primary" (click)="openCreate()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"/>
-        <line x1="5" y1="12" x2="19" y2="12"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
       </svg>
       Nouvelle visite
     </button>
   </header>
 
   @if (error()) {
-    <div class="vt__error">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" y1="8" x2="12" y2="12"/>
-        <line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
-      {{ error() }}
-    </div>
+  <div class="vt__error">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+    {{ error() }}
+  </div>
   }
 
   <!-- ===== Stats ===== -->
   <div class="vt__stats">
     @if (loading()) {
-      @for (i of [1,2,3,4]; track i) {
-        <div class="vt__stat vt__stat--skeleton">
-          <span class="skeleton skeleton--stat-icon"></span>
-          <div>
-            <span class="skeleton skeleton--stat-value"></span>
-            <span class="skeleton skeleton--stat-label"></span>
-          </div>
-        </div>
-      }
+    @for (i of [1,2,3,4]; track i) {
+    <div class="vt__stat vt__stat--skeleton">
+      <span class="skeleton skeleton--stat-icon"></span>
+      <div>
+        <span class="skeleton skeleton--stat-value"></span>
+        <span class="skeleton skeleton--stat-label"></span>
+      </div>
+    </div>
+    }
     } @else {
-      <div class="vt__stat">
-        <span class="vt__stat-icon vt__stat-icon--slate">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"/>
-            <line x1="16" y1="2" x2="16" y2="6"/>
-            <line x1="8" y1="2" x2="8" y2="6"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-        </span>
-        <div>
-          <span class="vt__stat-value">{{ stats().total }}</span>
-          <span class="vt__stat-label">Total</span>
-        </div>
+    <div class="vt__stat">
+      <span class="vt__stat-icon vt__stat-icon--slate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      </span>
+      <div>
+        <span class="vt__stat-value">{{ stats().total }}</span>
+        <span class="vt__stat-label">Total</span>
       </div>
+    </div>
 
-      <div class="vt__stat">
-        <span class="vt__stat-icon vt__stat-icon--blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-        </span>
-        <div>
-          <span class="vt__stat-value">{{ stats().planifiees }}</span>
-          <span class="vt__stat-label">Planifiées</span>
-        </div>
+    <div class="vt__stat">
+      <span class="vt__stat-icon vt__stat-icon--blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      </span>
+      <div>
+        <span class="vt__stat-value">{{ stats().planifiees }}</span>
+        <span class="vt__stat-label">Planifiées</span>
       </div>
+    </div>
 
-      <div class="vt__stat">
-        <span class="vt__stat-icon vt__stat-icon--green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-        </span>
-        <div>
-          <span class="vt__stat-value">{{ stats().realisees }}</span>
-          <span class="vt__stat-label">Réalisées</span>
-        </div>
+    <div class="vt__stat">
+      <span class="vt__stat-icon vt__stat-icon--green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      </span>
+      <div>
+        <span class="vt__stat-value">{{ stats().realisees }}</span>
+        <span class="vt__stat-label">Réalisées</span>
       </div>
+    </div>
 
-      <div class="vt__stat">
-        <span class="vt__stat-icon vt__stat-icon--accent">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </span>
-        <div>
-          <span class="vt__stat-value">{{ stats().ventes }}</span>
-          <span class="vt__stat-label">Ventes</span>
-        </div>
+    <div class="vt__stat">
+      <span class="vt__stat-icon vt__stat-icon--accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      </span>
+      <div>
+        <span class="vt__stat-value">{{ stats().ventes }}</span>
+        <span class="vt__stat-label">Ventes</span>
       </div>
+    </div>
     }
   </div>
 
   <!-- ===== Toolbar ===== -->
   <div class="vt__toolbar">
     <div class="vt__filters">
-      <button [class.is-active]="filterStatut() === 'ALL'"       (click)="filterStatut.set('ALL')">Toutes</button>
-      <button [class.is-active]="filterStatut() === 'PLANIFIEE'" (click)="filterStatut.set('PLANIFIEE')">Planifiées</button>
-      <button [class.is-active]="filterStatut() === 'REALISEE'"  (click)="filterStatut.set('REALISEE')">Réalisées</button>
-      <button [class.is-active]="filterStatut() === 'ANNULEE'"   (click)="filterStatut.set('ANNULEE')">Annulées</button>
+      <button [class.is-active]="filterStatut() === 'ALL'" (click)="setStatut('ALL')">Toutes</button>
+      <button [class.is-active]="filterStatut() === 'PLANIFIEE'" (click)="setStatut('PLANIFIEE')">Planifiées</button>
+      <button [class.is-active]="filterStatut() === 'REALISEE'" (click)="setStatut('REALISEE')">Réalisées</button>
+      <button [class.is-active]="filterStatut() === 'ANNULEE'" (click)="setStatut('ANNULEE')">Annulées</button>
     </div>
 
     <div class="vt__search-wrap">
-      <svg class="vt__search-icon" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <svg class="vt__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
-      <input
-        type="search"
-        class="vt__search"
-        placeholder="Rechercher un bien, un client…"
-        [value]="search()"
-        (input)="search.set($any($event.target).value)" />
+      <input type="search" class="vt__search" placeholder="Rechercher un bien, un client…" [value]="search()"
+        (input)="onSearchInput($event)" />
     </div>
   </div>
 
-  <!-- ===== Liste : 2 cartes par ligne ===== -->
+  <!-- ===== Liste ===== -->
   <div class="vt__list">
     @if (loading()) {
-      @for (i of [1,2,3,4]; track i) {
-        <article class="vt-card vt-card--skeleton">
-          <div class="vt-card__head">
-            <div style="flex:1;">
-              <div class="skeleton skeleton--title"></div>
-              <div class="skeleton skeleton--city"></div>
-            </div>
-            <span class="skeleton skeleton--badge"></span>
-          </div>
-          <div class="vt-card__body">
-            <div class="skeleton skeleton--line"></div>
-            <div class="skeleton skeleton--line" style="width:80%"></div>
-            <div class="skeleton skeleton--line" style="width:65%"></div>
-            <div class="skeleton skeleton--line" style="width:70%"></div>
-          </div>
-          <div class="vt-card__actions">
-            <span class="skeleton skeleton--action"></span>
-            <span class="skeleton skeleton--action"></span>
-          </div>
-        </article>
-      }
-    } @else if (filtered().length === 0) {
-      <div class="vt__empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <p>Aucune visite pour le moment.</p>
-        <button class="vt__btn vt__btn--primary" (click)="openCreate()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"/>
-            <line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Créer la première visite
-        </button>
+    @for (i of [1,2,3,4]; track i) {
+    <article class="vt-card vt-card--skeleton">
+      <div class="vt-card__head">
+        <div style="flex:1;">
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--city"></div>
+        </div>
+        <span class="skeleton skeleton--badge"></span>
       </div>
-    } @else {
-      @for (v of filtered(); track v.id) {
-        <article class="vt-card">
-          <div class="vt-card__head">
-            <div class="vt-card__title-wrap">
-              <h3 class="vt-card__title">{{ v.bien?.title ?? 'Bien #' + v.bien_id }}</h3>
-              <p class="vt-card__city">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                {{ v.bien?.city }}
-              </p>
-            </div>
-            <span class="badge" [class]="statutClass(v.statut)">
-              {{ statutLabel(v.statut) }}
-            </span>
-          </div>
-
-          <div class="vt-card__body">
-            <div class="vt-card__row">
-              <span class="vt-card__label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-                Client
-              </span>
-              <span class="vt-card__value">{{ v.client?.nom ?? v.client_nom ?? '—' }}</span>
-            </div>
-
-            @if (v.client_email) {
-              <div class="vt-card__row">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                  Email
-                </span>
-                <a class="vt-card__value" [href]="'mailto:' + v.client_email">{{ v.client_email }}</a>
-              </div>
-            }
-
-            @if (v.client_tel) {
-              <div class="vt-card__row">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                  Téléphone
-                </span>
-                <a class="vt-card__value" [href]="'tel:' + v.client_tel">{{ v.client_tel }}</a>
-              </div>
-            }
-
-            <div class="vt-card__row">
-              <span class="vt-card__label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                Date
-              </span>
-              <strong class="vt-card__value vt-card__value--strong">{{ formatDate(v.date_visite) }}</strong>
-            </div>
-
-            @if (v.confirmation_sent_at) {
-              <div class="vt-card__row vt-card__row--ok">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
-                  </svg>
-                  Confirmation
-                </span>
-                <span class="vt-card__value">Envoyée le {{ formatDate(v.confirmation_sent_at) }}</span>
-              </div>
-            }
-
-            @if (v.reminder_sent_at) {
-              <div class="vt-card__row vt-card__row--ok">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                  </svg>
-                  Rappel
-                </span>
-                <span class="vt-card__value">Envoyé le {{ formatDate(v.reminder_sent_at) }}</span>
-              </div>
-            }
-
-            @if (v.resultat) {
-              <div class="vt-card__row">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <circle cx="12" cy="12" r="6"/>
-                    <circle cx="12" cy="12" r="2"/>
-                  </svg>
-                  Résultat
-                </span>
-                <span class="badge" [class]="resultatClass(v.resultat)">
-                  {{ resultatLabel(v.resultat) }}
-                </span>
-              </div>
-            }
-
-            @if (v.notes) {
-              <div class="vt-card__row vt-card__row--notes">
-                <span class="vt-card__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                  </svg>
-                  Notes
-                </span>
-                <span class="vt-card__value">{{ v.notes }}</span>
-              </div>
-            }
-          </div>
-
-          <div class="vt-card__actions">
-            @if (v.statut === 'PLANIFIEE') {
-              <button class="vt__btn vt__btn--green" (click)="markRealisee(v)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Réalisée
-              </button>
-              <button class="vt__btn vt__btn--red" (click)="markAnnulee(v)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"/>
-                  <line x1="6" y1="6" x2="18" y2="18"/>
-                </svg>
-                Annulé
-              </button>
-            }
-
-            @if (v.statut === 'REALISEE' && !v.resultat) {
-              <select class="vt__select" (change)="setResultat(v, $any($event.target).value)">
-                <option value="">— Résultat —</option>
-                <option value="INTERESSE">Intéressé</option>
-                <option value="PAS_INTERESSE">Pas intéressé</option>
-                <option value="OFFRE">A fait une offre</option>
-                <option value="VENTE">Vente conclue</option>
-              </select>
-            }
-
-            <button class="vt__btn vt__btn--ghost vt__btn--icon-only" (click)="openEdit(v)" title="Modifier">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
-            </button>
-
-            <button class="vt__btn vt__btn--ghost vt__btn--icon-only" (click)="delete(v)" title="Supprimer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                <line x1="10" y1="11" x2="10" y2="17"/>
-                <line x1="14" y1="11" x2="14" y2="17"/>
-              </svg>
-            </button>
-          </div>
-        </article>
-      }
+      <div class="vt-card__body">
+        <div class="vt-card__body-main">
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line" style="width:80%"></div>
+          <div class="skeleton skeleton--line" style="width:65%"></div>
+          <div class="skeleton skeleton--line" style="width:70%"></div>
+        </div>
+      </div>
+      <div class="vt-card__actions">
+        <span class="skeleton skeleton--action"></span>
+        <span class="skeleton skeleton--action"></span>
+      </div>
+    </article>
     }
-  </div>
-
-  <!-- ===== Modal ===== -->
-  @if (showModal()) {
-    <div class="vt-modal" (click)="closeModal()">
-      <div class="vt-modal__content" (click)="$event.stopPropagation()">
-
-        <header class="vt-modal__head">
-          <div class="vt-modal__title-wrap">
-            <span class="vt-modal__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </span>
-            <div>
-              <h2>{{ editing() ? 'Modifier la visite' : 'Nouvelle visite' }}</h2>
-              <p>{{ editing() ? 'Mettre à jour les informations' : 'Programmer une visite terrain' }}</p>
-            </div>
-          </div>
-          <button class="vt-modal__close" (click)="closeModal()" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
+    } @else if (filtered().length === 0) {
+    <div class="vt__empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+      <p>Aucune visite pour le moment.</p>
+      <button class="vt__btn vt__btn--primary" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Créer la première visite
+      </button>
+    </div>
+    } @else {
+    @for (v of paginatedVisites(); track v.id) {
+    <article class="vt-card">
+      <div class="vt-card__head">
+        <div class="vt-card__title-wrap">
+          <h3 class="vt-card__title">{{ v.bien?.title ?? 'Bien #' + v.bien_id }}</h3>
+          <p class="vt-card__city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
             </svg>
-          </button>
-        </header>
+            {{ v.bien?.city }}
+          </p>
+        </div>
+        <span class="badge" [class]="statutClass(v.statut)">
+          {{ statutLabel(v.statut) }}
+        </span>
+      </div>
 
-        <div class="vt-modal__body">
+      <div class="vt-card__body">
+        <div class="vt-card__body-main">
 
-          <!-- Section : Bien & Client -->
-          <fieldset class="vt-form__section">
-            <legend class="vt-form__legend">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
+          <div class="vt-card__row">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
               </svg>
-              Bien &amp; client
-            </legend>
+              Client
+            </span>
+            <span class="vt-card__value">{{ v.client?.nom ?? v.client_nom ?? '—' }}</span>
+          </div>
 
-            <div class="vt-form__row">
-              <label>Bien <span class="vt-form__required">*</span></label>
-              <select [(ngModel)]="form.bien_id">
-                <option [ngValue]="null">— Choisir un bien —</option>
-                @for (b of biens(); track b.id) {
-                  <option [ngValue]="b.id">{{ b.title }} — {{ b.city }}</option>
-                }
-              </select>
-            </div>
-
-            <div class="vt-form__row">
-              <label>Client existant</label>
-              <select [(ngModel)]="form.client_id" (change)="onClientChange()">
-                <option [ngValue]="null">— Aucun —</option>
-                @for (c of clients(); track c.id) {
-                  <option [ngValue]="c.id">{{ c.nom }} — {{ c.email }}</option>
-                }
-              </select>
-            </div>
-          </fieldset>
-
-          <!-- Section : Coordonnées -->
-          <fieldset class="vt-form__section">
-            <legend class="vt-form__legend">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
+          @if (v.client_email) {
+          <div class="vt-card__row">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
               </svg>
-              Coordonnées du client
-            </legend>
+              Email
+            </span>
+            <a class="vt-card__value" [href]="'mailto:' + v.client_email">{{ v.client_email }}</a>
+          </div>
+          }
 
-            <div class="vt-form__grid">
-              <div class="vt-form__row">
-                <label>Nom complet</label>
-                <input type="text" [(ngModel)]="form.client_nom"
-                  placeholder="Ex. Ahmed Diallo" autocomplete="off" />
-              </div>
-              <div class="vt-form__row">
-                <label>Téléphone</label>
-                <input type="tel" [(ngModel)]="form.client_tel"
-                  placeholder="+224 620 00 00 00" autocomplete="off" />
-              </div>
-            </div>
-
-            <div class="vt-form__row">
-              <label>Email</label>
-              <input type="email" [(ngModel)]="form.client_email"
-                placeholder="client@exemple.com" autocomplete="off" />
-            </div>
-          </fieldset>
-
-          <!-- Section : Date & heure -->
-          <fieldset class="vt-form__section">
-            <legend class="vt-form__legend">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
+          @if (v.client_tel) {
+          <div class="vt-card__row">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              Date &amp; heure
-            </legend>
+              Téléphone
+            </span>
+            <a class="vt-card__value" [href]="'tel:' + v.client_tel">{{ v.client_tel }}</a>
+          </div>
+          }
 
-            <div class="vt-form__grid">
-              <div class="vt-form__row">
-                <label>Date <span class="vt-form__required">*</span></label>
-                <input type="date" [(ngModel)]="form.date_visite" />
-              </div>
-              <div class="vt-form__row">
-                <label>Heure</label>
-                <input type="time" [(ngModel)]="form.heure_visite" />
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- Section : Notes -->
-          <fieldset class="vt-form__section">
-            <legend class="vt-form__legend">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
+          <div class="vt-card__row">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              Notes (optionnel)
-            </legend>
+              Date
+            </span>
+            <strong class="vt-card__value vt-card__value--strong">{{ formatDate(v.date_visite) }}</strong>
+          </div>
 
-            <div class="vt-form__row">
-              <textarea rows="3" [(ngModel)]="form.notes"
-                placeholder="Remarques, points à vérifier…"></textarea>
-            </div>
-          </fieldset>
+          @if (v.confirmation_sent_at) {
+          <div class="vt-card__row vt-card__row--ok">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              Confirmation
+            </span>
+            <span class="vt-card__value">Envoyée le {{ formatDate(v.confirmation_sent_at) }}</span>
+          </div>
+          }
+
+          @if (v.reminder_sent_at) {
+          <div class="vt-card__row vt-card__row--ok">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              Rappel
+            </span>
+            <span class="vt-card__value">Envoyé le {{ formatDate(v.reminder_sent_at) }}</span>
+          </div>
+          }
+
+          @if (v.resultat) {
+          <div class="vt-card__row">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              Résultat
+            </span>
+            <span class="badge" [class]="resultatClass(v.resultat)">
+              {{ resultatLabel(v.resultat) }}
+            </span>
+          </div>
+          }
+
+          @if (v.notes) {
+          <div class="vt-card__row vt-card__row--notes">
+            <span class="vt-card__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Notes
+            </span>
+            <span class="vt-card__value">{{ v.notes }}</span>
+          </div>
+          }
 
         </div>
 
-        <footer class="vt-modal__foot">
-          <button class="vt__btn vt__btn--ghost" (click)="closeModal()" [disabled]="saving()">
-            Retour
-          </button>
-          <button class="vt__btn vt__btn--primary" (click)="save()" [disabled]="saving()">
-            @if (saving()) {
-              <span class="vt-spinner" aria-hidden="true"></span>
-              Enregistrement…
-            } @else {
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              {{ editing() ? 'Enregistrer' : 'Créer la visite' }}
+        <!-- ✅ Cercle compte à rebours (milieu à droite des infos client) -->
+        <div class="vt-ring" [ngClass]="'vt-ring--' + ringFor(v).color" [attr.title]="ringFor(v).label">
+          <svg viewBox="0 0 44 44" class="vt-ring__svg">
+            <circle class="vt-ring__track" cx="22" cy="22" r="18" />
+            <circle class="vt-ring__progress" cx="22" cy="22" r="18" [attr.stroke-dasharray]="ringFor(v).circumference"
+              [attr.stroke-dashoffset]="ringFor(v).offset" />
+          </svg>
+          <span class="vt-ring__text">
+            @for (line of ringFor(v).short.split('\n'); track $index) {
+            <span class="vt-ring__line">{{ line }}</span>
             }
-          </button>
-        </footer>
-
-        <!-- Overlay spinner pendant l'ajout -->
-        @if (saving()) {
-          <div class="vt-modal__loading" aria-live="polite">
-            <span class="vt-spinner vt-spinner--lg" aria-hidden="true"></span>
-            <p>Enregistrement en cours…</p>
-          </div>
-        }
+          </span>
+        </div>
       </div>
+
+      <div class="vt-card__actions">
+        @if (v.statut === 'PLANIFIEE') {
+        <button class="vt__btn vt__btn--green" (click)="markRealisee(v)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Réalisée
+        </button>
+        <button class="vt__btn vt__btn--red" (click)="markAnnulee(v)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+          Annulé
+        </button>
+        }
+
+        @if (v.statut === 'REALISEE' && !v.resultat) {
+        <select class="vt__select" (change)="setResultat(v, $any($event.target).value)">
+          <option value="">— Résultat —</option>
+          <option value="INTERESSE">Intéressé</option>
+          <option value="PAS_INTERESSE">Pas intéressé</option>
+          <option value="OFFRE">A fait une offre</option>
+          <option value="VENTE">Vente conclue</option>
+        </select>
+        }
+
+        @if (v.client_email && !v.confirmation_sent_at) {
+        <button class="vt__btn vt__btn--ghost" (click)="resendConfirmation(v)" [disabled]="emailingId() === v.id"
+          title="Renvoyer l'email de confirmation">
+          @if (emailingId() === v.id) {
+          <span class="vt-spinner" aria-hidden="true"></span>
+          } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Confirmer
+          }
+        </button>
+        }
+
+        @if (v.client_email && v.statut === 'PLANIFIEE' && !v.reminder_sent_at) {
+        <button class="vt__btn vt__btn--ghost" (click)="resendReminder(v)" [disabled]="emailingId() === v.id"
+          title="Envoyer un rappel par email">
+          @if (emailingId() === v.id) {
+          <span class="vt-spinner vt-spinner--dark" aria-hidden="true"></span>
+          } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          Rappel
+          }
+        </button>
+        }
+
+        <button class="vt__btn vt__btn--ghost vt__btn--icon-only" (click)="openEdit(v)" title="Modifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+        </button>
+
+        <button class="vt__btn vt__btn--ghost vt__btn--icon-only" (click)="delete(v)" title="Supprimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <line x1="10" y1="11" x2="10" y2="17" />
+            <line x1="14" y1="11" x2="14" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </article>
+    }
+    }
+  </div>
+
+  <!-- ===== CHARGER PLUS ===== -->
+  @if (!loading() && filtered().length > 0) {
+  <div class="vt__load-more">
+    <p class="vt__load-more-info">
+      <strong>{{ pagination().visible }}</strong> sur <strong>{{ pagination().total }}</strong>
+      visite{{ pagination().total > 1 ? 's' : '' }} affichée{{ pagination().visible > 1 ? 's' : '' }}
+      @if (pagination().remaining > 0) {
+      · <span class="vt__load-more-remaining">encore {{ pagination().remaining }} à découvrir</span>
+      }
+    </p>
+
+    @if (pagination().hasMore) {
+    <div class="vt__load-more-actions">
+      <button type="button" class="vt__btn vt__btn--primary" (click)="showMore()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+        Voir plus ({{ pagination().remaining }})
+      </button>
+
+      @if (pagination().remaining > pageSize()) {
+      <button type="button" class="vt__btn vt__btn--ghost" (click)="showAll()">
+        Tout afficher
+      </button>
+      }
     </div>
+    } @else if (pagination().total > pageSize()) {
+    <button type="button" class="vt__btn vt__btn--ghost" (click)="collapse()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+      Réduire
+    </button>
+    }
+  </div>
+  }
+
+  <!-- ===== Modal ===== -->
+  @if (showModal()) {
+  <div class="vt-modal" (click)="closeModal()">
+    <div class="vt-modal__content" (click)="$event.stopPropagation()">
+
+      <header class="vt-modal__head">
+        <div class="vt-modal__title-wrap">
+          <span class="vt-modal__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <div>
+            <h2>{{ editing() ? 'Modifier la visite' : 'Nouvelle visite' }}</h2>
+            <p>{{ editing() ? 'Mettre à jour les informations' : 'Programmer une visite terrain' }}</p>
+          </div>
+        </div>
+        <button class="vt-modal__close" (click)="closeModal()" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="vt-modal__body">
+
+        <fieldset class="vt-form__section">
+          <legend class="vt-form__legend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            Bien &amp; client
+          </legend>
+
+          <div class="vt-form__row">
+            <label>Bien <span class="vt-form__required">*</span></label>
+            <select [(ngModel)]="form.bien_id">
+              <option [ngValue]="null">— Choisir un bien —</option>
+              @for (b of biens(); track b.id) {
+              <option [ngValue]="b.id">{{ b.title }} — {{ b.city }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="vt-form__row">
+            <label>Client existant</label>
+            <select [(ngModel)]="form.client_id" (change)="onClientChange()">
+              <option [ngValue]="null">— Aucun —</option>
+              @for (c of clients(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nom }} — {{ c.email }}</option>
+              }
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="vt-form__section">
+          <legend class="vt-form__legend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Coordonnées du client
+          </legend>
+
+          <div class="vt-form__grid">
+            <div class="vt-form__row">
+              <label>Nom complet</label>
+              <input type="text" [(ngModel)]="form.client_nom" placeholder="Ex. Ahmed Diallo" autocomplete="off" />
+            </div>
+            <div class="vt-form__row">
+              <label>Téléphone</label>
+              <input type="tel" [(ngModel)]="form.client_tel" placeholder="+224 620 00 00 00" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="vt-form__row">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="form.client_email" placeholder="client@exemple.com" autocomplete="off" />
+          </div>
+        </fieldset>
+
+        <fieldset class="vt-form__section">
+          <legend class="vt-form__legend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Date &amp; heure
+          </legend>
+
+          <div class="vt-form__grid">
+            <div class="vt-form__row">
+              <label>Date <span class="vt-form__required">*</span></label>
+              <input type="date" [(ngModel)]="form.date_visite" />
+            </div>
+            <div class="vt-form__row">
+              <label>Heure</label>
+              <input type="time" [(ngModel)]="form.heure_visite" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="vt-form__section">
+          <legend class="vt-form__legend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Notes (optionnel)
+          </legend>
+
+          <div class="vt-form__row">
+            <textarea rows="3" [(ngModel)]="form.notes" placeholder="Remarques, points à vérifier…"></textarea>
+          </div>
+        </fieldset>
+
+      </div>
+
+      <footer class="vt-modal__foot">
+        <button class="vt__btn vt__btn--ghost" (click)="closeModal()" [disabled]="saving()">
+          Retour
+        </button>
+        <button class="vt__btn vt__btn--primary" (click)="save()" [disabled]="saving()">
+          @if (saving()) {
+          <span class="vt-spinner" aria-hidden="true"></span>
+          Enregistrement…
+          } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          {{ editing() ? 'Enregistrer' : 'Créer la visite' }}
+          }
+        </button>
+      </footer>
+
+      @if (saving()) {
+      <div class="vt-modal__loading" aria-live="polite">
+        <span class="vt-spinner vt-spinner--lg" aria-hidden="true"></span>
+        <p>Enregistrement en cours…</p>
+      </div>
+      }
+    </div>
+  </div>
   }
 </section>

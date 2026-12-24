@@ -1,95 +1,299 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-.projects {
-  background: $color-primary-dark;
-  color: $color-white;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  overflow: hidden;
+$blue: #1e40af;
 
+:host {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+/* ============================================================
+   TITRE DE SECTION
+   ============================================================ */
+.projects-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto $space-4;
+  padding: 0 $space-3;
+
+  h2 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 800;
+    color: $blue;
+    position: relative;
+    padding-bottom: $space-2;
+    display: table;
+    margin: 0 auto $space-2;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 4px;
+      background: $color-accent;
+      border-radius: 2px;
+    }
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $color-text-muted;
+    margin: 0 auto;
+  }
+}
+
+/* ============================================================
+   BLOC PROJETS — PLEINE LARGEUR
+   ============================================================ */
+.projects {
+  display: grid;
+  // ✅ gauche longue | image compacte | cartes = le reste
+  grid-template-columns: minmax(320px, 1.45fr) minmax(210px, 0.85fr) 2.2fr;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: 290px;
+  overflow: hidden;
+  background: #0A2540;              // ✅ fond bleu derrière l'inclinaison
+  box-shadow: 0 4px 18px rgba($blue, .08);
+
+  // ===== Bloc gauche (long) =====
   &__content {
-    padding: $space-5 $space-6;        /* ← Réduit (au lieu de $space-7) */
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    max-width: 600px;
-    margin-left: auto;
-    padding-right: $space-7;
+    padding: $space-4 calc(#{$space-4} + 28px) $space-4 $space-5;
+    background: #0A2540;
+    color: #fff;
+    min-width: 0;
 
-    h2 {
-      font-size: 24px;                  /* ← Réduit (au lieu de 28px) */
+    h3 {
+      font-size: clamp(18px, 1.7vw, 24px);
       font-weight: 800;
-      color: $color-white;
-      margin-bottom: $space-2;          /* ← Réduit */
+      line-height: 1.2;
+      margin: 0 0 $space-2;
     }
 
     p {
-      font-size: 14px;                  /* ← Réduit (au lieu de 15px) */
-      line-height: 1.6;
-      opacity: .9;
-      margin-bottom: $space-4;          /* ← Réduit */
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin: 0 0 $space-3;
+      max-width: 420px;
+      opacity: .92;
     }
   }
 
-  /* ===== BOUTON TRANSPARENT → REMPLI AU SURVOL ===== */
   &__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
     align-self: flex-start;
-    padding: 12px 22px;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: $font-body;
-    text-decoration: none;
-    background: transparent;
-    border: 2px solid $color-accent;
+    padding: 8px 18px;
+    border: 1px solid $color-accent;
     color: $color-accent;
     border-radius: $radius-pill;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
 
     &:hover {
       background: $color-accent;
-      color: $color-white;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba($color-accent, 0.3);
+      color: #fff;
     }
-    &:active { transform: translateY(0); }
   }
 
+  // ===== Image milieu — bord GAUCHE incliné =====
   &__image {
     position: relative;
-    min-height: 260px;                  /* ← Réduit (au lieu de 320px) */
-    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 2;
+    height: 100%;
+    min-width: 0;
+    margin-left: -36px;             // ✅ chevauche le bleu
+    overflow: hidden;
+
+    // ✅ pente à gauche : /  (haut décalé à droite, bas à gauche)
+    clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%);
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+      transform: scale(1.06);       // ✅ masque le bord coupé
     }
   }
 
+  // ===== Cartes à droite =====
+  &__carousel {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f8fafc;
+    display: flex;
+  }
+
+  // ✅ grille bornée en hauteur → plus de titres coupés
+  &__track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    grid-template-rows: minmax(0, 1fr);   // ✅ essentiel : empêche l'image de gonfler la ligne
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    box-sizing: border-box;               // ✅ le padding ne dépasse pas 100%
+    overflow: hidden;
+  }
+
+  &__item {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;                        // ✅ autorise le flex à rétrécir
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid $color-border;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+  }
+
+  &__media {
+    position: relative;                   // ✅ pour positionner le badge dans l'image
+    flex: 1 1 auto;
+    min-height: 0;
+    display: block;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+
+    &:hover img { transform: scale(1.05); }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    padding: 3px 8px;
+    border-radius: $radius-pill;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(10, 37, 64, .82);
+    line-height: 1.2;
+
+    &--en-cours { background: #0066B3; }
+    &--termine  { background: #16a34a; }
+    &--a-venir  { background: #2563eb; }
+  }
+
+  figcaption {
+    flex: 0 0 auto;
+    padding: 7px 10px 8px;
+    text-align: center;
+    background: #fff;
+    border-top: 1px solid $color-border;
+  }
+
+  &__title {
+    display: block;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #0A2540;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__city {
+    display: block;
+    font-size: 11px;
+    color: $color-text-muted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // ===== États & skeleton =====
+  &__state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: $space-4;
+    text-align: center;
+    font-size: 13px;
+    color: $color-text-muted;
+
+    &--error { color: #dc2626; }
+  }
+
+  &__item--skeleton {
+    background: #f1f5f9;
+
+    .projects__skeleton-img {
+      flex: 1;
+      background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .projects__skeleton-line {
+      display: block;
+      height: 10px;
+      width: 70%;
+      margin: 0 auto;
+      border-radius: 4px;
+      background: #e5e7eb;
+    }
+  }
+
+  // ===== Responsive =====
   @media (max-width: $bp-lg) {
     grid-template-columns: 1fr;
+    height: auto;
 
     &__content {
-      padding: $space-5;
-      margin: 0;
-      max-width: none;
+      padding: $space-4;
     }
 
     &__image {
-      min-height: 220px;
+      height: 220px;
+      margin-left: 0;
       clip-path: none;
+      transform: none;
     }
-  }
 
-  @media (max-width: $bp-sm) {
-    &__content h2 { font-size: 20px; }
-    &__btn { width: 100%; justify-content: center; }
+    &__carousel {
+      min-height: 240px;
+    }
+
+    &__track {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-rows: auto;
+    }
   }
 }
 
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

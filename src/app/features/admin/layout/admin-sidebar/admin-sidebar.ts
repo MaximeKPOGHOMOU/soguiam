@@ -29,12 +29,13 @@ export class AdminSidebarComponent {
   @Output() close = new EventEmitter<void>();
 
   readonly items: NavItem[] = [
-    { label: 'Tableau de bord',  path: '/admin/dashboard',               icon: 'dashboard' },
-    { label: 'Biens',            path: '/admin/biens',                   icon: 'bien' },
-    { label: 'Clients',          path: '/admin/clients',                 icon: 'client' },
-    { label: 'Visites terrain',  path: '/admin/visites-terrain',         icon: 'visite' },
-    { label: 'Messages',         path: '/admin/messages',                icon: 'message' },
-    { label: 'Comptabilité',     path: '/admin/comptabilite/transactions', icon: 'compta' },
+    { label: 'Tableau de bord',  path: '/admin/dashboard',                  icon: 'dashboard' },
+    { label: 'Biens',            path: '/admin/biens',                      icon: 'bien' },
+    { label: 'Réalisations',     path: '/admin/realisations',               icon: 'realisation' },
+    { label: 'Clients',          path: '/admin/clients',                    icon: 'client' },
+    { label: 'Visites terrain',  path: '/admin/visites-terrain',            icon: 'visite' },
+    { label: 'Messages',         path: '/admin/messages',                   icon: 'message' },
+    { label: 'Comptabilité',     path: '/admin/comptabilite/transactions',  icon: 'compta' },
   ];
 
   onToggle(): void { this.toggle.emit(); }

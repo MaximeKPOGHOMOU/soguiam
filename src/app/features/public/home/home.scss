@@ -316,3 +316,57 @@
 }
 
 }
+// ===== Section réalisations =====
+.realisations {
+  padding: 0 0 $space-5;
+  background: transparent;
+
+  // En-tête
+  &__head {
+    @include container;
+    text-align: center;
+    margin-bottom: $space-6;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      color: #0066B3;
+      position: relative;
+      padding-bottom: $space-2;
+      display: table;
+      margin: $space-4 auto $space-2;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 4px;
+        background: $color-accent;
+        border-radius: 2px;
+      }
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: $color-text-muted;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: rgba($color-accent, .1);
+    color: $color-accent;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+  }
+}

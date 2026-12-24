@@ -1,5 +1,5 @@
 // src/app/features/admin/messages/messages-list/messages-list.ts
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
@@ -30,9 +30,13 @@ export class MessagesListComponent implements OnInit {
   readonly busyId = signal<string | null>(null);
   readonly deletingId = signal<string | null>(null);
 
-  // ✅ Filtre
+  // ✅ Filtre + Recherche
   readonly filter = signal<MessageFilter>('all');
   readonly search = signal('');
+
+  // ✅ Affichage progressif (4 par 4)
+  readonly pageSize = signal(4);
+  readonly visibleCount = signal(4);
 
   // ✅ Labels exposés
   readonly LABELS_TYPE = LABELS_TYPE;
@@ -69,6 +73,33 @@ export class MessagesListComponent implements OnInit {
     });
   });
 
+  readonly totalFiltered = computed(() => this.filtered().length);
+
+  readonly paginatedMessages = computed(() =>
+    this.filtered().slice(0, this.visibleCount())
+  );
+
+  readonly pagination = computed(() => {
+    const total = this.totalFiltered();
+    const visible = Math.min(this.visibleCount(), total);
+
+    return {
+      total,
+      visible,
+      hasMore: visible < total,
+      remaining: Math.max(0, total - visible)
+    };
+  });
+
+  constructor() {
+    // Si le filtre ou la recherche change → on revient à 4 messages
+    effect(() => {
+      this.filter();
+      this.search();
+      this.visibleCount.set(4);
+    });
+  }
+
   async ngOnInit(): Promise<void> {
     await this.load();
   }
@@ -98,6 +129,7 @@ export class MessagesListComponent implements OnInit {
       if (error) throw error;
 
       this.messages.set((data ?? []) as Message[]);
+      this.visibleCount.set(4);
 
     } catch (e: any) {
       console.error('[MessagesList] Erreur :', e);
@@ -116,6 +148,29 @@ export class MessagesListComponent implements OnInit {
 
   onSearch(e: Event): void {
     this.search.set((e.target as HTMLInputElement).value);
+  }
+
+  // ============================================================
+  // AFFICHAGE PROGRESSIF — handlers
+  // ============================================================
+  showMore(): void {
+    this.visibleCount.update(n => n + this.pageSize());
+  }
+
+  showAll(): void {
+    this.visibleCount.set(this.totalFiltered());
+  }
+
+  collapse(): void {
+    this.visibleCount.set(this.pageSize());
+    this.scrollToList();
+  }
+
+  private scrollToList(): void {
+    setTimeout(() => {
+      const list = document.querySelector('.messages-list');
+      list?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
   }
 
   // ============================================================

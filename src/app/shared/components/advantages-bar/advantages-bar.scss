@@ -2,8 +2,7 @@
 @use 'mixins' as *;
 
 .advantages {
-  padding: $space-4 0;          // ✅ 32px au lieu de 48px
-
+ padding: $space-3 0; 
   // ===== En-tête =====
   &__head {
     @include container;
@@ -59,9 +58,10 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     background: $color-white;
-    border-radius: $radius-md;
+    // border-radius: $radius-md;
     padding: $space-4 $space-4;     // ✅ 32px au lieu de 40px
     box-shadow: $shadow-card;
+    max-width: 1200px; 
 
     @media (max-width: $bp-lg) {
       grid-template-columns: repeat(2, 1fr);

@@ -104,19 +104,18 @@ svg {
     }
   }
 
-  // ✅ 2 graphiques par ligne + pas d'étirement
- // ============ GRILLE GRAPHIQUES ============
-&__charts {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: $space-4;
-  margin-bottom: $space-4;
+  &__charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: $space-4;
+    margin-bottom: $space-4;
 
-  @media (max-width: $bp-lg) {
-    grid-template-columns: 1fr;
-    gap: $space-3;
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+      gap: $space-3;
+    }
   }
-}
+
   &__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -272,7 +271,6 @@ svg {
   }
 }
 
-// ✅ Ventes & Dépenses et Visites : côte à côte (2 par ligne)
 .chart-card--sales {
   grid-column: 1 / 2;
 
@@ -289,7 +287,7 @@ svg {
   }
 }
 
-// ============ LINE CHART (Activité mensuelle) ============
+// ============ LINE CHART ============
 .line-chart {
   display: flex;
   gap: 8px;
@@ -384,35 +382,19 @@ svg {
     @media (max-width: $bp-md) { display: none; }
   }
 
- // Dans .sales-line__x, .line-chart__x, .bar-chart__x
-&__x {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 3.33%;           // ✅ déjà correct (40/1200)
-  margin-top: 0;
-  min-width: 0;
-  gap: 2px;
-  height: 22px;
-  align-items: flex-start;
-  // ✅ Ajouter :
-  width: 100%;
-  box-sizing: border-box;
-}
+  &__x {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 3.33%;
+    margin-top: 0;
+    min-width: 0;
+    gap: 2px;
+    height: 22px;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+  }
 
-&__x-label {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: $color-text-muted;
-  // ✅ Retirer transform-origin / rotate sur mobile si ça décale
-  line-height: 1;
-  // ✅ Ajouter :
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
   &__x-label {
     flex: 1;
     min-width: 0;
@@ -427,6 +409,9 @@ svg {
     transform-origin: top center;
     transition: transform .2s ease;
     line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
 
     @media (max-width: $bp-md) {
       font-size: 9px;
@@ -1498,10 +1483,14 @@ svg {
     transition: height .5s cubic-bezier(.4, 0, .2, 1), filter .2s ease;
     cursor: pointer;
     animation: bar-grow .7s cubic-bezier(.4, 0, .2, 1) both;
+    position: relative;
+    transform-origin: bottom;
 
     &:hover {
       filter: brightness(1.08);
       box-shadow: 0 10px 22px rgba(99, 102, 241, .4);
+      transform: scaleY(1.03);
+      transform-origin: bottom;
     }
 
     &--empty {
@@ -1509,6 +1498,11 @@ svg {
       box-shadow: none;
       cursor: default;
       animation: none;
+      opacity: .6;
+    }
+
+    &--high {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
     }
   }
 
@@ -1616,28 +1610,6 @@ svg {
 }
 
 /* ============ BAR CHART VISITES — améliorations ============ */
-.bar-chart__bar {
-  position: relative;
-  animation: bar-grow .55s cubic-bezier(.4, 0, .2, 1) both;
-  transform-origin: bottom;
-  transition: filter .2s ease, transform .2s ease;
-}
-
-.bar-chart__bar:hover {
-  filter: brightness(1.08);
-  transform: scaleY(1.03);
-  transform-origin: bottom;
-}
-
-.bar-chart__bar--high {
-  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
-}
-
-.bar-chart__bar--empty {
-  background: #e2e8f0;
-  opacity: .6;
-}
-
 .bar-chart__tooltip {
   position: absolute;
   bottom: calc(100% + 8px);
@@ -1672,12 +1644,7 @@ svg {
   transform: translateX(-50%) translateY(0);
 }
 
-@keyframes bar-grow {
-  from { transform: scaleY(0); }
-  to   { transform: scaleY(1); }
-}
-
-/* ============ TOOLTIP SVG GÉNÉRIQUE (line charts) ============ */
+/* ============ TOOLTIP SVG GÉNÉRIQUE ============ */
 .chart-tooltip {
   opacity: 0;
   pointer-events: none;
@@ -1701,21 +1668,19 @@ svg {
   fill: #0f172a;
 }
 
-/* Affiche le tooltip au survol du point parent */
 .line-chart__point-group:hover .chart-tooltip,
 .sales-line__point-group:hover .chart-tooltip {
   opacity: 1;
   transform: translateY(-4px);
 }
 
-/* Agrandit légèrement le point au survol */
 .line-chart__point-group:hover .line-chart__point,
 .sales-line__point-group:hover .sales-line__point {
   r: 8;
   transition: r .15s ease;
 }
 
-/* ============ TOOLTIP DONUT (HTML flottant) ============ */
+/* ============ TOOLTIP DONUT ============ */
 .donut {
   position: relative;
 }
@@ -1761,4 +1726,66 @@ svg {
 @keyframes donut-tooltip-in {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+.chart-card__legend-dot--realisation {
+  background: #10b981;
+}
+
+// ============================================================
+// ✅ COMPTE À REBOURS TEXTE (badge gauche) — 3 COULEURS
+// ============================================================
+.visit-countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: $radius-pill;
+  background: rgba(#2563eb, .10);
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  flex-shrink: 0;
+  transition: background .25s ease, color .25s ease;
+
+  @media (max-width: $bp-sm) {
+    min-width: 34px;
+    height: 24px;
+    font-size: 10px;
+    padding: 0 6px;
+  }
+
+  // < 1h → orange
+  &--soon {
+    background: rgba(#f97316, .12);
+    color: #ea580c;
+  }
+
+  // Passée → gris
+  &--past {
+    background: rgba(#94a3b8, .15);
+    color: #64748b;
+  }
+}
+
+// ============================================================
+// ✅ LABEL DROITE (visit-panel) — 3 COULEURS SYNCHRONISÉES
+// Spécificité renforcée pour battre .terrain-item__price
+// ============================================================
+.visit-panel .terrain-item .terrain-item__price {
+  font-weight: 700;
+  color: #2563eb;
+  transition: color .25s ease;
+
+  &.terrain-item__price--soon {
+    color: #ea580c;
+  }
+
+  &.terrain-item__price--past {
+    color: #94a3b8;
+  }
 }

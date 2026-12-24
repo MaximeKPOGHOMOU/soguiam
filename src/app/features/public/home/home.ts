@@ -26,7 +26,7 @@ import { BienService } from '../../../shared/services/bien.service';
     AdvantagesBarComponent,
     PropertyCardComponent,
     ProjectsBlockComponent,
-    RealisationsCarouselComponent,
+    // RealisationsCarouselComponent,
     ValuesSectionComponent,
     TemoignagesSectionComponent,               // ✅ corrigé
     SectionDividerComponent,
